@@ -407,9 +407,9 @@
         </div>
         <div class="catalog-panel">
           <div class="catalog-stats">
-            <div><strong>122</strong><span>entries</span></div>
+            <div><strong>124</strong><span>entries</span></div>
             <div><strong>14</strong><span>categories</span></div>
-            <div><strong>76</strong><span>references</span></div>
+            <div><strong>78</strong><span>references</span></div>
           </div>
         </div>
       </header>
@@ -458,6 +458,7 @@
               <option>ISO</option>
               <option>Java</option>
               <option>Java SE</option>
+              <option>Khronos</option>
               <option>Kotlin 2.2</option>
               <option>LAPACK</option>
               <option>LZ4 1.10.0</option>
@@ -492,6 +493,7 @@
               <option>Test262</option>
               <option>TypeScript</option>
               <option>Unicode</option>
+              <option>W3C</option>
               <option>Windows</option>
               <option>XML 1.0</option>
               <option>Ziran</option>
@@ -508,7 +510,7 @@
             </select>
           </label>
           <output id="catalog-count" class="catalog-count" aria-live="polite"
-            >122 entries</output
+            >124 entries</output
           >
         </div>
         <div class="category-chips" role="group" aria-label="Capability category">
@@ -9452,9 +9454,175 @@
         <section class="catalog-group" id="languages">
           <span id="frontends" class="catalog-anchor" aria-hidden="true"></span>
           <h2 class="coverage-category">
-            Languages<span aria-label="9 entries">9</span>
+            Languages<span aria-label="11 entries">11</span>
           </h2>
           <div class="catalog-grid">
+            <article
+              id="glsl-card"
+              class="standard-card catalog-card"
+              data-category="Languages"
+              data-tags="Khronos"
+              data-search="glsl glsl languages khronos 4.60.8 · measured 2026-12-30"
+            >
+              <div class="card-heading">
+                <h3 id="glsl-card-title">GLSL</h3>
+                <a
+                  class="card-tag"
+                  href="https://registry.khronos.org/OpenGL/specs/gl/GLSLangSpec.4.60.pdf"
+                  title="reference: Khronos · GLSL 4.60.8"
+                  aria-label="reference: Khronos · GLSL 4.60.8"
+                  ><span class="tag-prefix">reference:</span> Khronos<span
+                    class="tag-arrow"
+                    aria-hidden="true"
+                    >↗</span
+                  ></a
+                >
+              </div>
+              <svg
+                class="coverage-ring"
+                viewBox="0 0 120 120"
+                role="img"
+                aria-labelledby="glsl-diagram-title"
+              >
+                <title id="glsl-diagram-title">
+                  GLSL · 223 passed, 0 failing, 0 untested
+                </title>
+                <circle class="ring-track" cx="60" cy="60" r="44" />
+                <circle
+                  class="ring-pass"
+                  cx="60"
+                  cy="60"
+                  r="44"
+                  stroke-dasharray="276.46015 276.46015"
+                  transform="rotate(-90 60 60)"
+                />
+                <circle
+                  class="ring-fail"
+                  cx="60"
+                  cy="60"
+                  r="44"
+                  stroke-dasharray="0.00000 276.46015"
+                  stroke-dashoffset="-276.46015"
+                  transform="rotate(-90 60 60)"
+                />
+                <text class="ring-value" x="60" y="58" text-anchor="middle">100%</text>
+                <text class="ring-label" x="60" y="73" text-anchor="middle">
+                  passed
+                </text>
+              </svg>
+              <ul class="chart-key" aria-label="GLSL">
+                <li>
+                  <i class="swatch pass" aria-hidden="true"></i>Passed<strong
+                    ><a href="/coverage/glsl?state=pass#glsl-features">223</a></strong
+                  >
+                </li>
+                <li>
+                  <i class="swatch fail" aria-hidden="true"></i>Failing<strong
+                    >0</strong
+                  >
+                </li>
+                <li>
+                  <i class="swatch untested" aria-hidden="true"></i>Untested<strong
+                    >0</strong
+                  >
+                </li>
+              </ul>
+              <div class="card-actions">
+                <small>4.60.8 · Measured 2026-12-30</small
+                ><a class="card-details" href="/coverage/glsl" aria-label="GLSL details"
+                  >Details</a
+                ><a
+                  class="card-link"
+                  href="https://git.waozi.xyz/ziran/ziran/src/branch/master/examples/module-libraries/entries/graphics_shader"
+                  title="Runnable examples in six languages"
+                  aria-label="GLSL examples in six languages"
+                  >Examples</a
+                >
+              </div>
+            </article>
+            <article
+              id="wgsl-card"
+              class="standard-card catalog-card"
+              data-category="Languages"
+              data-tags="W3C"
+              data-search="wgsl wgsl languages w3c crd 2026-11-28 · measured 2026-12-30"
+            >
+              <div class="card-heading">
+                <h3 id="wgsl-card-title">WGSL</h3>
+                <a
+                  class="card-tag"
+                  href="https://www.w3.org/TR/2026/CRD-WGSL-20261128/"
+                  title="reference: W3C · WGSL CRD 2026-11-28"
+                  aria-label="reference: W3C · WGSL CRD 2026-11-28"
+                  ><span class="tag-prefix">reference:</span> W3C<span
+                    class="tag-arrow"
+                    aria-hidden="true"
+                    >↗</span
+                  ></a
+                >
+              </div>
+              <svg
+                class="coverage-ring"
+                viewBox="0 0 120 120"
+                role="img"
+                aria-labelledby="wgsl-diagram-title"
+              >
+                <title id="wgsl-diagram-title">
+                  WGSL · 165 passed, 0 failing, 5 untested
+                </title>
+                <circle class="ring-track" cx="60" cy="60" r="44" />
+                <circle
+                  class="ring-pass"
+                  cx="60"
+                  cy="60"
+                  r="44"
+                  stroke-dasharray="268.32897 276.46015"
+                  transform="rotate(-90 60 60)"
+                />
+                <circle
+                  class="ring-fail"
+                  cx="60"
+                  cy="60"
+                  r="44"
+                  stroke-dasharray="0.00000 276.46015"
+                  stroke-dashoffset="-268.32897"
+                  transform="rotate(-90 60 60)"
+                />
+                <text class="ring-value" x="60" y="58" text-anchor="middle">97.1%</text>
+                <text class="ring-label" x="60" y="73" text-anchor="middle">
+                  passed
+                </text>
+              </svg>
+              <ul class="chart-key" aria-label="WGSL">
+                <li>
+                  <i class="swatch pass" aria-hidden="true"></i>Passed<strong
+                    ><a href="/coverage/wgsl?state=pass#wgsl-features">165</a></strong
+                  >
+                </li>
+                <li>
+                  <i class="swatch fail" aria-hidden="true"></i>Failing<strong
+                    >0</strong
+                  >
+                </li>
+                <li>
+                  <i class="swatch untested" aria-hidden="true"></i>Untested<strong
+                    ><a href="/coverage/wgsl?state=untested#wgsl-features">5</a></strong
+                  >
+                </li>
+              </ul>
+              <div class="card-actions">
+                <small>CRD 2026-11-28 · Measured 2026-12-30</small
+                ><a class="card-details" href="/coverage/wgsl" aria-label="WGSL details"
+                  >Details</a
+                ><a
+                  class="card-link"
+                  href="https://git.waozi.xyz/ziran/ziran/src/branch/master/examples/module-libraries/entries/graphics_shader"
+                  title="Runnable examples in six languages"
+                  aria-label="WGSL examples in six languages"
+                  >Examples</a
+                >
+              </div>
+            </article>
             <article
               id="c-card"
               class="standard-card catalog-card"

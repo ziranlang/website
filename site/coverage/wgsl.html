@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Ziran WGSL test results, searchable inventory, case evidence and pinned sources."
+    />
+    <link rel="canonical" href="https://ziran.run/coverage/wgsl" />
+    <link rel="icon" href="../assets/logo-capybara.png" type="image/png" />
+    <title>WGSL coverage · Ziran</title>
+    <script src="../assets/header.js?v=454920813960"></script>
+    <link rel="stylesheet" href="../assets/header.css?v=4228c33edbd0" />
+    <link rel="stylesheet" href="../assets/coverage.css?v=bed2cb050e1c" />
+    <link rel="stylesheet" href="../assets/behavior.css?v=413417faa512" />
+    <script defer src="../assets/coverage.js?v=76910c3e56d4"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="site-brand" href="../index.html" aria-label="Ziran home">
+          <img src="../assets/logo-capybara.png" width="42" height="42" alt="" />
+          <span>Ziran</span>
+        </a>
+        <button
+          type="button"
+          class="menu-button"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 6h18M3 12h18M3 18h18" />
+          </svg>
+          Menu
+        </button>
+        <nav class="header-nav" id="primary-nav" aria-label="Primary">
+          <a href="../get-started.html">Get started</a>
+          <a href="../docs.html">Docs</a>
+          <a href="../examples.html">Examples</a>
+          <a href="../core.html">Core</a>
+          <a href="../benchmarks.html">Benchmarks</a>
+          <details class="nav-more">
+            <summary>Explore</summary>
+            <div>
+              <a href="../ui.html">UI gallery</a>
+              <a href="../showcase.html">Showcase</a>
+              <a href="../coverage.html" aria-current="page">Coverage</a>
+              <a href="../zx.html">Specification</a>
+            </div>
+          </details>
+          <a class="external" href="https://git.waozi.xyz/ziran/ziran"
+            >Gitea <span aria-hidden="true">↗</span></a
+          >
+        </nav>
+        <div class="theme-switcher" role="radiogroup" aria-label="Color theme">
+          <label title="Light theme">
+            <input
+              type="radio"
+              name="site-theme"
+              value="light"
+              aria-label="Light theme"
+            />
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"
+              />
+            </svg>
+          </label>
+          <label title="Use system theme">
+            <input
+              type="radio"
+              name="site-theme"
+              value="system"
+              aria-label="System theme"
+              checked
+            />
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2.5" y="4" width="19" height="13" rx="2" />
+              <path d="M12 17v3m-4 0h8" />
+            </svg>
+          </label>
+          <label title="Dark theme">
+            <input
+              type="radio"
+              name="site-theme"
+              value="dark"
+              aria-label="Dark theme"
+            />
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z" />
+            </svg>
+          </label>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <nav class="section-nav" aria-label="Coverage reports">
+        <a href="/coverage">Overview</a>
+        <a href="/coverage/re">re</a>
+        <a href="/coverage/marked">Marked</a>
+        <a href="/coverage/commonmark">CommonMark</a>
+        <a href="/coverage/gfm">GFM</a>
+        <a href="/coverage/txt">Plain text</a>
+        <a href="/coverage/pdf">PDF</a>
+        <a href="/coverage/docx">DOCX</a>
+        <a href="/coverage/pptx">PPTX</a>
+        <a href="/coverage/odt">ODT</a>
+        <a href="/coverage/odp">ODP</a>
+        <a href="/coverage/numpy">NumPy</a>
+        <a href="/coverage/random">random</a>
+        <a href="/coverage/datetime">datetime</a>
+        <a href="/coverage/json">JSON</a>
+        <a href="/coverage/xml">XML</a>
+        <a href="/coverage/yaml">YAML</a>
+        <a href="/coverage/csv">CSV</a>
+        <a href="/coverage/tsv">TSV</a>
+        <a href="/coverage/struct">struct</a>
+        <a href="/coverage/gnumeric">Gnumeric XML</a>
+        <a href="/coverage/ods">ODS</a>
+        <a href="/coverage/xlsx">XLSX</a>
+        <a href="/coverage/compression">Compression</a>
+        <a href="/coverage/requests">requests</a>
+        <a href="/coverage/ip">IP addresses</a>
+        <a href="/coverage/tcpip">TCP/IP</a>
+        <a href="/coverage/pathlib">pathlib</a>
+        <a href="/coverage/collections">collections</a>
+        <a href="/coverage/itertools">itertools</a>
+        <a href="/coverage/three">Three.js</a>
+        <a href="/coverage/raylib">raylib</a>
+        <a href="/coverage/raygui">raygui</a>
+        <a href="/coverage/direct2d">Direct2D</a>
+        <a href="/coverage/cui">CUI</a>
+        <a href="/coverage/xterm">xterm.js</a>
+        <a href="/coverage/tkinter">Tkinter</a>
+        <a href="/coverage/love">LÖVE</a>
+        <a href="/coverage/libgdx">libGDX</a>
+        <a href="/coverage/react">React</a>
+        <a href="/coverage/react-native">React Native</a>
+        <a href="/coverage/mui">MUI</a>
+        <a href="/coverage/x-charts">MUI X Charts</a>
+        <a href="/coverage/html">HTML</a>
+        <a href="/coverage/css">CSS</a>
+        <a href="/coverage/glsl">GLSL</a>
+        <a href="/coverage/wgsl" aria-current="page">WGSL</a>
+        <a href="/coverage/c">C99</a>
+        <a href="/coverage/javascript">JavaScript</a>
+        <a href="/coverage/typescript">TypeScript</a>
+        <a href="/coverage/python">Python</a>
+        <a href="/coverage/java">Java</a>
+        <a href="/coverage/go">Go</a>
+        <a href="/coverage/kotlin">Kotlin</a>
+        <a href="/coverage/lua">Lua</a>
+        <a href="/coverage/pascalscript">Pascal Script</a>
+        <a href="/coverage/argparse">argparse</a>
+        <a href="/coverage/android">Android</a>
+        <a href="/coverage/linux">Linux</a>
+        <a href="/coverage/behavior">Behavior checks</a>
+        <a href="/coverage/conformance">Conformance</a>
+        <a href="/coverage/method">Measurement details</a>
+      </nav>
+      <section id="wgsl" aria-labelledby="wgsl-title">
+        <div class="suite-overview">
+          <div>
+            <h1 id="wgsl-title">WGSL module validation</h1>
+            <p>
+              <strong>Saved run · current inputs unverified</strong> · 2026-12-30 ·
+              <code>2ec04b11feec</code><br />Compiler hash unavailable · Runner hash
+              unavailable
+            </p>
+            <p>
+              These checks measure behavior. Portable adapter support is unverified.
+              <a href="/coverage/method">How to read the evidence</a>
+            </p>
+            <p>
+              <strong>165 / 170 inventory features passed.</strong> 0 failing · 5
+              untested.
+            </p>
+
+            <nav class="report-links" aria-label="WGSL evidence">
+              <a href="#wgsl-features">Search inventory</a>
+              <a href="#wgsl-failures">Inventory failures (0)</a>
+
+              <a href="#wgsl-inputs">Source hashes</a>
+            </nav>
+
+            <details>
+              <summary>Measurement details</summary>
+              <p>
+                Selected source rules and built-in names from the November 2026 W3C
+                draft. Native C99 acceptance is compared with wgpu-native shader module
+                creation through wgpu 0.28.1. Each row covers its listed inputs only.
+                Pipeline creation, rendering and runtime semantics are outside this
+                measurement.
+              </p>
+              <p>190 / 195 cases passed, 0 failed; 5 unresolved.</p>
+
+              <p class="depth-links">
+                <a href="/coverage/wgsl?depth=single#wgsl-features"
+                  >145 with one registered case</a
+                >
+              </p>
+              <p>Targets · c99/native</p>
+              <p>Changes · No previous comparable run</p>
+
+              <p class="measurement">
+                <time datetime="2026-12-30T17:16:53.171Z"
+                  >2026-12-30 17:16:53.171 UTC</time
+                >
+                ·
+                <a
+                  class="baseline"
+                  title="CRD 2026-11-28"
+                  href="https://www.w3.org/TR/2026/CRD-WGSL-20261128/"
+                  aria-label="WGSL reference, CRD 2026-11-28"
+                  >Reference · CRD 2026-11-28</a
+                >
+              </p>
+            </details>
+          </div>
+          <article
+            id="wgsl-card"
+            class="standard-card"
+            aria-labelledby="wgsl-card-title"
+          >
+            <div class="card-heading">
+              <h2 id="wgsl-card-title">Inventory</h2>
+              <a
+                class="card-reference"
+                href="https://www.w3.org/TR/2026/CRD-WGSL-20261128/"
+                title="WGSL reference, CRD 2026-11-28"
+                aria-label="WGSL reference, CRD 2026-11-28"
+                >CRD 2026-11-28<span aria-hidden="true">↗</span></a
+              >
+            </div>
+            <svg
+              class="coverage-ring"
+              viewBox="0 0 120 120"
+              role="img"
+              aria-labelledby="wgsl-diagram-title"
+            >
+              <title id="wgsl-diagram-title">
+                Inventory · 165 passed, 0 failing, 5 untested
+              </title>
+              <circle class="ring-track" cx="60" cy="60" r="44" />
+              <circle
+                class="ring-pass"
+                cx="60"
+                cy="60"
+                r="44"
+                stroke-dasharray="268.32897 276.46015"
+                transform="rotate(-90 60 60)"
+              />
+              <circle
+                class="ring-fail"
+                cx="60"
+                cy="60"
+                r="44"
+                stroke-dasharray="0.00000 276.46015"
+                stroke-dashoffset="-268.32897"
+                transform="rotate(-90 60 60)"
+              />
+              <text class="ring-value" x="60" y="58" text-anchor="middle">97.1%</text>
+              <text class="ring-label" x="60" y="73" text-anchor="middle">passed</text>
+            </svg>
+            <ul class="chart-key" aria-label="Inventory">
+              <li>
+                <i class="swatch pass" aria-hidden="true"></i>Passed<strong
+                  ><a href="/coverage/wgsl?state=pass#wgsl-features">165</a></strong
+                >
+              </li>
+              <li>
+                <i class="swatch fail" aria-hidden="true"></i>Failing<strong>0</strong>
+              </li>
+              <li>
+                <i class="swatch untested" aria-hidden="true"></i>Untested<strong
+                  ><a href="/coverage/wgsl?state=untested#wgsl-features">5</a></strong
+                >
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <h2>Inventory by category</h2>
+        <div class="table-wrap">
+          <table class="inventory" aria-label="WGSL inventory categories">
+            <thead>
+              <tr>
+                <th scope="col">Category</th>
+                <th scope="col">Total</th>
+                <th scope="col">Passing</th>
+                <th scope="col">Failing</th>
+                <th scope="col">Untested</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Stages</th>
+                <td data-label="Total">
+                  <a href="/coverage/wgsl?state=all&amp;category=Stages#wgsl-features"
+                    >3</a
+                  >
+                </td>
+                <td data-label="Passing">
+                  <a href="/coverage/wgsl?state=pass&amp;category=Stages#wgsl-features"
+                    >3</a
+                  >
+                </td>
+                <td data-label="Failing">0</td>
+                <td data-label="Untested">0</td>
+              </tr>
+              <tr>
+                <th scope="row">Types</th>
+                <td data-label="Total">
+                  <a href="/coverage/wgsl?state=all&amp;category=Types#wgsl-features"
+                    >8</a
+                  >
+                </td>
+                <td data-label="Passing">
+                  <a href="/coverage/wgsl?state=pass&amp;category=Types#wgsl-features"
+                    >8</a
+                  >
+                </td>
+                <td data-label="Failing">0</td>
+                <td data-label="Untested">0</td>
+              </tr>
+              <tr>
+                <th scope="row">Expressions</th>
+                <td data-label="Total">
+                  <a
+                    href="/coverage/wgsl?state=all&amp;category=Expressions#wgsl-features"
+                    >6</a
+                  >
+                </td>
+                <td data-label="Passing">
+                  <a
+                    href="/coverage/wgsl?state=pass&amp;category=Expressions#wgsl-features"
+                    >6</a
+                  >
+                </td>
+                <td data-label="Failing">0</td>
+                <td data-label="Untested">0</td>
+              </tr>
+              <tr>
+                <th scope="row">Declarations</th>
+                <td data-label="Total">
+                  <a
+                    href="/coverage/wgsl?state=all&amp;category=Declarations#wgsl-features"
+                    >6</a
+                  >
+                </td>
+                <td data-label="Passing">
+                  <a
+                    href="/coverage/wgsl?state=pass&amp;category=Declarations#wgsl-features"
+                    >6</a
+                  >
+                </td>
+                <td data-label="Failing">0</td>
+                <td data-label="Untested">0</td>
+              </tr>
+              <tr>
+                <th scope="row">Statements</th>
+                <td data-label="Total">
+                  <a
+                    href="/coverage/wgsl?state=all&amp;category=Statements#wgsl-features"
+                    >7</a
+                  >
+                </td>
+                <td data-label="Passing">
+                  <a
+                    href="/coverage/wgsl?state=pass&amp;category=Statements#wgsl-features"
+                    >7</a
+                  >
+                </td>
+                <td data-label="Failing">0</td>
+                <td data-label="Untested">0</td>
+              </tr>
+              <tr>
+                <th scope="row">Source</th>
+                <td data-label="Total">
+                  <a href="/coverage/wgsl?state=all&amp;category=Source#wgsl-features"
+                    >6</a
+                  >
+                </td>
+                <td data-label="Passing">
+                  <a href="/coverage/wgsl?state=pass&amp;category=Source#wgsl-features"
+                    >6</a
+                  >
+                </td>
+                <td data-label="Failing">0</td>
+                <td data-label="Untested">0</td>
+              </tr>
+              <tr>
+                <th scope="row">Built-in functions</th>
+                <td data-label="Total">
+                  <a
+                    href="/coverage/wgsl?state=all&amp;category=Built-in+functions#wgsl-features"
+                    >134</a
+                  >
+                </td>
+                <td data-label="Passing">
+                  <a
+                    href="/coverage/wgsl?state=pass&amp;category=Built-in+functions#wgsl-features"
+                    >129</a
+                  >
+                </td>
+                <td data-label="Failing">0</td>
+                <td data-label="Untested">
+                  <a
+                    href="/coverage/wgsl?state=untested&amp;category=Built-in+functions#wgsl-features"
+                    >5</a
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Execution backends</h3>
+        <div class="table-wrap">
+          <table aria-label="WGSL backend results">
+            <thead>
+              <tr>
+                <th scope="col">Backend</th>
+                <th scope="col">Passed</th>
+                <th scope="col">Failed</th>
+                <th scope="col">Unresolved</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">c99/native</th>
+                <td>
+                  <a href="/coverage/wgsl?outcome=c99%2Fnative%3Apass#wgsl-features"
+                    >190</a
+                  >
+                </td>
+                <td>0</td>
+                <td>
+                  <a
+                    href="/coverage/wgsl?outcome=c99%2Fnative%3Aunresolved#wgsl-features"
+                    >5</a
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details id="wgsl-failures" class="case-failures">
+          <summary>Observed failures · 0</summary>
+          <ul>
+            <li>None observed.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Unresolved reference results</summary>
+          <ul>
+            <li>
+              <code>builtin.bufferArrayView/97</code>
+              <pre>
+Reference reject, Ziran reject. @group(0) @binding(0) var&lt;storage,read&gt; a:buffer;@compute @workgroup_size(1) fn main(){let result=bufferArrayView&lt;array&lt;u32&gt;&gt;(&amp;a,0u,4u);}</pre>
+            </li>
+            <li>
+              <code>builtin.bufferLength/98</code>
+              <pre>
+Reference reject, Ziran reject. @group(0) @binding(0) var&lt;storage,read&gt; a:buffer;@compute @workgroup_size(1) fn main(){let result=bufferLength(&amp;a);}</pre>
+            </li>
+            <li>
+              <code>builtin.bufferView/99</code>
+              <pre>
+Reference reject, Ziran reject. @group(0) @binding(0) var&lt;storage,read&gt; a:buffer;@compute @workgroup_size(1) fn main(){let result=bufferView&lt;u32&gt;(&amp;a,0u);}</pre>
+            </li>
+            <li>
+              <code>builtin.subgroupElect/163</code>
+              <pre>
+Reference reject, Ziran accept. @compute @workgroup_size(1) fn main(){subgroupElect();}</pre>
+            </li>
+            <li>
+              <code>builtin.textureSampleBaseClampToEdge/179</code>
+              <pre>
+Reference reject, Ziran accept. @group(0) @binding(0) var t:texture_external;@group(0) @binding(1) var s:sampler;@fragment fn main(){textureSampleBaseClampToEdge(t,s,vec2f(0.));}</pre>
+            </li>
+          </ul>
+        </details>
+        <details id="wgsl-features" class="feature-explorer" data-suite="wgsl">
+          <summary>Explore all 170 WGSL inventory features</summary>
+
+          <div class="toolbar">
+            <label
+              >Find a feature<input
+                id="wgsl-query"
+                type="search"
+                placeholder="Feature, definition or case ID"
+            /></label>
+            <label
+              >Category<select id="wgsl-category">
+                <option value="all">All categories</option>
+                <option>Stages</option>
+                <option>Types</option>
+                <option>Expressions</option>
+                <option>Declarations</option>
+                <option>Statements</option>
+                <option>Source</option>
+                <option>Built-in functions</option>
+              </select></label
+            >
+            <label
+              >Evidence state<select id="wgsl-state">
+                <option value="all">All states</option>
+                <option value="pass">Passed</option>
+                <option value="fail">Failing</option>
+                <option value="untested">Untested</option>
+              </select></label
+            >
+            <label
+              >Case coverage<select id="wgsl-depth">
+                <option value="all">All cases</option>
+                <option value="single">With one registered case (145)</option>
+              </select></label
+            >
+            <label
+              >Case result<select id="wgsl-outcome">
+                <option value="all">All results</option>
+                <option value="pass">Passed</option>
+                <option value="fail">Failed</option>
+                <option value="c99/native:pass">c99/native · passed</option>
+                <option value="c99/native:unresolved">c99/native · unresolved</option>
+              </select></label
+            >
+            <button type="button" id="wgsl-reset">Reset</button
+            ><output id="wgsl-count" aria-live="polite"></output>
+          </div>
+          <div
+            class="table-wrap coverage-list"
+            role="region"
+            aria-label="WGSL feature matrix"
+            tabindex="0"
+          >
+            <table id="wgsl-table" class="feature-table">
+              <thead>
+                <tr>
+                  <th scope="col">Inventory feature / definition</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Evidence state / cases</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p id="wgsl-empty" hidden>No features match these filters.</p>
+          <noscript><p>Enable JavaScript to search the feature matrix.</p></noscript>
+        </details>
+        <details>
+          <summary>Pinned WGSL reference sources</summary>
+          <ul class="evidence">
+            <li>
+              <a href="https://www.w3.org/TR/2026/CRD-WGSL-20261128/"
+                >WebGPU Shading Language</a
+              ><code class="digest"
+                >SHA-256
+                a7b57bb37bf4912512211e1ee26b8c829a1a42f3c9f45b0970d61f5cf115f079</code
+              >
+            </li>
+          </ul>
+        </details>
+
+        <p class="muted">
+          Measured checkout base <code>2ec04b11feecd4dce8c83c1dd2f7ca3e3abfd80d</code>.
+          Local source changes, where present, are identified by exact input hashes
+          below. This is a saved local measurement, not a CI result.
+        </p>
+        <details id="wgsl-inputs">
+          <summary>WGSL inputs and source hashes</summary>
+          <ul class="evidence">
+            <li>
+              <a
+                href="https://git.waozi.xyz/ziran/ziran/src/commit/2ec04b11feecd4dce8c83c1dd2f7ca3e3abfd80d/Makefile"
+                >Makefile</a
+              ><code class="digest"
+                >SHA-256
+                ff96324d05db2f7f194ac941d44e28922afac79d6e38cf3805c8ac293f8a879a</code
+              >
+            </li>
+            <li>
+              <a
+                href="https://git.waozi.xyz/ziran/cpp/src/commit/2b5a6a59a364eb405e70368256c3bd18ac58bfbf/preprocess.h"
+                >modules/cpp/preprocess.h</a
+              ><code class="digest"
+                >SHA-256
+                92dea8da33f7670a62af5a185e863a4f89ef1ef06d27ae33f62ba4a164769742</code
+              >
+            </li>
+            <li>
+              <a
+                href="https://git.waozi.xyz/ziran/crypto/src/commit/a5d652406b4d6e829d4b04a9f6bab1c1027b9add/sha256.h"
+                >modules/crypto/sha256.h</a
+              ><code class="digest"
+                >SHA-256
+                cbafc06b535071f63acd4ecb6bb6a9272c57112d39bbdcc3b6e88d309155cfc1</code
+              >
+            </li>
+            <li>
+              <a
+                href="https://git.waozi.xyz/ziran/graphics/src/commit/f5b9517a289851caad8e396199ff5644f1327abf/glsl.h"
+                >modules/graphics/glsl.h</a
+              ><code class="digest"
+                >SHA-256
+                23cdbab1beaaea211a08a4dfdd49ffded7c88f2cc1759a79c13d17595cffa43f</code
+              >
+            </li>
+            <li>
+              <a
+                href="https://git.waozi.xyz/ziran/graphics/src/commit/f5b9517a289851caad8e396199ff5644f1327abf/shader.h"
+                >modules/graphics/shader.h</a
+              ><code class="digest"
+                >SHA-256
+                b857fdcf030a70699aa5929d3af5518b4c540a3e2a2324de575d9a3a841d4a95</code
+              >
+            </li>
+            <li>
+              <a
+                href="https://git.waozi.xyz/ziran/graphics/src/commit/f5b9517a289851caad8e396199ff5644f1327abf/shader_program.h"
+                >modules/graphics/shader_program.h</a
+              ><code class="digest"
+                >SHA-256
+                0d710c002d8689c0c74d61b5fc76531d6edf04d7d4d09efbf7ebd8a315470be1</code
+              >
+            </li>
+            <li>
+              <a
+                href="https://git.waozi.xyz/ziran/graphics/src/commit/f5b9517a289851caad8e396199ff5644f1327abf/wgsl.h"
+                >modules/graphics/wgsl.h</a
+              ><code class="digest"
+                >SHA-256
+                360157831c48c4020b8cec44f68f0752b091a9109c6ac11700dc000eb4bfb89f</code
+              >
+            </li>
+            <li>
+              <a
+                href="https://git.waozi.xyz/ziran/ziran/src/commit/2ec04b11feecd4dce8c83c1dd2f7ca3e3abfd80d/package-lock.json"
+                >package-lock.json</a
+              ><code class="digest"
+                >SHA-256
+                0ba08ad021e66a5dc8c686bffe80cc7c17b3d3bc3118679cbdb526359f64c72f</code
+              >
+            </li>
+            <li>
+              <a
+                href="https://git.waozi.xyz/ziran/ziran/src/commit/2ec04b11feecd4dce8c83c1dd2f7ca3e3abfd80d/package.json"
+                >package.json</a
+              ><code class="digest"
+                >SHA-256
+                51cfaa2e5be46424def15e0a3812fcc267fc8aa0b8a05e4b8b38a3f2e5fd44d0</code
+              >
+            </li>
+            <li>
+              <a
+                href="https://git.waozi.xyz/ziran/ziran/src/commit/2ec04b11feecd4dce8c83c1dd2f7ca3e3abfd80d/scripts/site_coverage.py"
+                >scripts/site_coverage.py</a
+              ><code class="digest"
+                >SHA-256
+                e8a5f7dbaa0883c6b164c2dfd5e23bd5ebcfea7bad4980ffc4ffa0c43c3d11c2</code
+              >
+            </li>
+            <li>
+              <a
+                href="https://git.waozi.xyz/ziran/ziran/src/commit/2ec04b11feecd4dce8c83c1dd2f7ca3e3abfd80d/tests/coverage/README.md"
+                >tests/coverage/README.md</a
+              ><code class="digest"
+                >SHA-256
+                fe6c7b14b3c8c784b7e7f63dcf4cf06794444bb028f6d207d050dca2a7029e18</code
+              >
+            </li>
+            <li>
+              <a
+                href="https://git.waozi.xyz/ziran/ziran/src/commit/2ec04b11feecd4dce8c83c1dd2f7ca3e3abfd80d/tests/coverage/compiler.ts"
+                >tests/coverage/compiler.ts</a
+              ><code class="digest"
+                >SHA-256
+                581cda674be922a850f2d2614b8a8ebb1409754705ce119ad5c373a5848b41ca</code
+              >
+            </li>
+            <li>
+              <a
+                href="https://git.waozi.xyz/ziran/ziran/src/commit/2ec04b11feecd4dce8c83c1dd2f7ca3e3abfd80d/tests/coverage/inventory.schema.json"
+                >tests/coverage/inventory.schema.json</a
+              ><code class="digest"
+                >SHA-256
+                639e0ebed6307281ec72e1fc2aa0566bd52a06ece8d007baf735e5f2e26f5e43</code
+              >
+            </li>
+            <li>
+              <code>tests/coverage/run.ts</code> · local source changes<code
+                class="digest"
+                >SHA-256
+                eeda3c4e22d76cea8652c31b3aae2e35f3dec2022c7f32bd3da5bbfbc61160a3</code
+              >
+            </li>
+            <li>
+              <a
+                href="https://git.waozi.xyz/ziran/ziran/src/commit/2ec04b11feecd4dce8c83c1dd2f7ca3e3abfd80d/tests/coverage/scoring.ts"
+                >tests/coverage/scoring.ts</a
+              ><code class="digest"
+                >SHA-256
+                d54c5ae1ad0e72bcad5fa04661ef1f5b1bc03b4b8ca5f117a3b26580c4fbc2d2</code
+              >
+            </li>
+            <li>
+              <a
+                href="https://git.waozi.xyz/ziran/ziran/src/commit/2ec04b11feecd4dce8c83c1dd2f7ca3e3abfd80d/tests/coverage/shaders/README.md"
+                >tests/coverage/shaders/README.md</a
+              ><code class="digest"
+                >SHA-256
+                efed331d470274d3365a6279d5adf5a0e27e6bae85e9821138eda0fa820ae913</code
+              >
+            </li>
+            <li>
+              <a
+                href="https://git.waozi.xyz/ziran/ziran/src/commit/2ec04b11feecd4dce8c83c1dd2f7ca3e3abfd80d/tests/coverage/shaders/inventory.py"
+                >tests/coverage/shaders/inventory.py</a
+              ><code class="digest"
+                >SHA-256
+                45fd043fe2d496677e093eb0002cb1fa3bd22c4e7be3efc00b18fbc37d935fb9</code
+              >
+            </li>
+            <li>
+              <a
+                href="https://git.waozi.xyz/ziran/ziran/src/commit/2ec04b11feecd4dce8c83c1dd2f7ca3e3abfd80d/tests/coverage/shaders/probe.c"
+                >tests/coverage/shaders/probe.c</a
+              ><code class="digest"
+                >SHA-256
+                6b168d23fb16d9244568602c17ad6dd2a364c70005b21ad94fa55279ffa7991f</code
+              >
+            </li>
+            <li>
+              <a
+                href="https://git.waozi.xyz/ziran/ziran/src/commit/2ec04b11feecd4dce8c83c1dd2f7ca3e3abfd80d/tests/coverage/shaders/run.py"
+                >tests/coverage/shaders/run.py</a
+              ><code class="digest"
+                >SHA-256
+                111299bac2acd067fef93aee1e3d7177b9c7dd0691cca03c01747e92e673cf4c</code
+              >
+            </li>
+            <li>
+              <a
+                href="https://git.waozi.xyz/ziran/ziran/src/commit/2ec04b11feecd4dce8c83c1dd2f7ca3e3abfd80d/tests/coverage/shaders/signatures.py"
+                >tests/coverage/shaders/signatures.py</a
+              ><code class="digest"
+                >SHA-256
+                a8974e0286c6a9b81e28c462375534f704cb4a62eee01ae1dce5a8b06d98d219</code
+              >
+            </li>
+            <li>
+              <a
+                href="https://git.waozi.xyz/ziran/ziran/src/commit/2ec04b11feecd4dce8c83c1dd2f7ca3e3abfd80d/tests/coverage/wgsl/inventory.json"
+                >tests/coverage/wgsl/inventory.json</a
+              ><code class="digest"
+                >SHA-256
+                dddac19744507a30f330484bdd2b86c198a8fc19b43887f2886f4f827acf0862</code
+              >
+            </li>
+            <li>
+              <code>ziran</code> · local source changes<code class="digest"
+                >SHA-256
+                4cdad1a41fc6c6702259176e8bcabb69c2dd62171913b9c2a40a1268531402d9</code
+              >
+            </li>
+          </ul>
+        </details>
+      </section>
+    </main>
+    <footer>
+      Saved local measurements · <a href="/coverage">All suites</a> ·
+      <a href="/modules">C99 modules</a> · <a href="#main">Back to top</a>
+    </footer>
+    <script type="application/json" id="snapshot-data">
+      {
+        "wgsl": {
+          "name": "wgsl",
+          "inventory_version": "CRD 2026-11-28",
+          "sources": [
+            {
+              "name": "WebGPU Shading Language",
+              "version": "CRD 2026-11-28",
+              "url": "https://www.w3.org/TR/2026/CRD-WGSL-20261128/",
+              "sha256": "a7b57bb37bf4912512211e1ee26b8c829a1a42f3c9f45b0970d61f5cf115f079",
+              "license": "W3C Document License"
+            }
+          ],
+          "excluded": [],
+          "summary": {
+            "features": 170,
+            "tested_features": 165,
+            "untested_features": 5,
+            "tested_feature_percent": 97.06,
+            "cases": 195,
+            "passed": 190,
+            "failed": 0,
+            "unresolved": 5,
+            "case_pass_percent": 97.44,
+            "inventory_complete": false,
+            "backends": {
+              "c99/native": {
+                "passed": 190,
+                "failed": 0,
+                "unresolved": 5
+              }
+            }
+          },
+          "categories": {
+            "Stages": {
+              "total": 3,
+              "tested": 3,
+              "passing": 3,
+              "failing": 0,
+              "untested": 0,
+              "tested_percent": 100
+            },
+            "Types": {
+              "total": 8,
+              "tested": 8,
+              "passing": 8,
+              "failing": 0,
+              "untested": 0,
+              "tested_percent": 100
+            },
+            "Expressions": {
+              "total": 6,
+              "tested": 6,
+              "passing": 6,
+              "failing": 0,
+              "untested": 0,
+              "tested_percent": 100
+            },
+            "Declarations": {
+              "total": 6,
+              "tested": 6,
+              "passing": 6,
+              "failing": 0,
+              "untested": 0,
+              "tested_percent": 100
+            },
+            "Statements": {
+              "total": 7,
+              "tested": 7,
+              "passing": 7,
+              "failing": 0,
+              "untested": 0,
+              "tested_percent": 100
+            },
+            "Source": {
+              "total": 6,
+              "tested": 6,
+              "passing": 6,
+              "failing": 0,
+              "untested": 0,
+              "tested_percent": 100
+            },
+            "Built-in functions": {
+              "total": 134,
+              "tested": 129,
+              "passing": 129,
+              "failing": 0,
+              "untested": 5,
+              "tested_percent": 96.27
+            }
+          },
+          "shards": {
+            "features": ["/assets/coverage/wgsl/features-0.json?v=1fac2704826dcf9d"],
+            "results": ["/assets/coverage/wgsl/results-0.json?v=5761ed5057f86d3c"]
+          }
+        },
+        "measurements": {
+          "wgsl": {
+            "suite": "wgsl",
+            "commit": "2ec04b11feecd4dce8c83c1dd2f7ca3e3abfd80d",
+            "inputs": [
+              {
+                "path": "Makefile",
+                "sha256": "ff96324d05db2f7f194ac941d44e28922afac79d6e38cf3805c8ac293f8a879a",
+                "modified": false,
+                "tracked": true
+              },
+              {
+                "path": "modules/cpp/preprocess.h",
+                "sha256": "92dea8da33f7670a62af5a185e863a4f89ef1ef06d27ae33f62ba4a164769742",
+                "modified": false,
+                "tracked": true,
+                "source_url": "https://git.waozi.xyz/ziran/cpp/src/commit/2b5a6a59a364eb405e70368256c3bd18ac58bfbf/preprocess.h"
+              },
+              {
+                "path": "modules/crypto/sha256.h",
+                "sha256": "cbafc06b535071f63acd4ecb6bb6a9272c57112d39bbdcc3b6e88d309155cfc1",
+                "modified": false,
+                "tracked": true,
+                "source_url": "https://git.waozi.xyz/ziran/crypto/src/commit/a5d652406b4d6e829d4b04a9f6bab1c1027b9add/sha256.h"
+              },
+              {
+                "path": "modules/graphics/glsl.h",
+                "sha256": "23cdbab1beaaea211a08a4dfdd49ffded7c88f2cc1759a79c13d17595cffa43f",
+                "modified": false,
+                "tracked": true,
+                "source_url": "https://git.waozi.xyz/ziran/graphics/src/commit/f5b9517a289851caad8e396199ff5644f1327abf/glsl.h"
+              },
+              {
+                "path": "modules/graphics/shader.h",
+                "sha256": "b857fdcf030a70699aa5929d3af5518b4c540a3e2a2324de575d9a3a841d4a95",
+                "modified": false,
+                "tracked": true,
+                "source_url": "https://git.waozi.xyz/ziran/graphics/src/commit/f5b9517a289851caad8e396199ff5644f1327abf/shader.h"
+              },
+              {
+                "path": "modules/graphics/shader_program.h",
+                "sha256": "0d710c002d8689c0c74d61b5fc76531d6edf04d7d4d09efbf7ebd8a315470be1",
+                "modified": false,
+                "tracked": true,
+                "source_url": "https://git.waozi.xyz/ziran/graphics/src/commit/f5b9517a289851caad8e396199ff5644f1327abf/shader_program.h"
+              },
+              {
+                "path": "modules/graphics/wgsl.h",
+                "sha256": "360157831c48c4020b8cec44f68f0752b091a9109c6ac11700dc000eb4bfb89f",
+                "modified": false,
+                "tracked": true,
+                "source_url": "https://git.waozi.xyz/ziran/graphics/src/commit/f5b9517a289851caad8e396199ff5644f1327abf/wgsl.h"
+              },
+              {
+                "path": "package-lock.json",
+                "sha256": "0ba08ad021e66a5dc8c686bffe80cc7c17b3d3bc3118679cbdb526359f64c72f",
+                "modified": false,
+                "tracked": true
+              },
+              {
+                "path": "package.json",
+                "sha256": "51cfaa2e5be46424def15e0a3812fcc267fc8aa0b8a05e4b8b38a3f2e5fd44d0",
+                "modified": false,
+                "tracked": true
+              },
+              {
+                "path": "scripts/site_coverage.py",
+                "sha256": "e8a5f7dbaa0883c6b164c2dfd5e23bd5ebcfea7bad4980ffc4ffa0c43c3d11c2",
+                "modified": false,
+                "tracked": true
+              },
+              {
+                "path": "tests/coverage/README.md",
+                "sha256": "fe6c7b14b3c8c784b7e7f63dcf4cf06794444bb028f6d207d050dca2a7029e18",
+                "modified": false,
+                "tracked": true
+              },
+              {
+                "path": "tests/coverage/compiler.ts",
+                "sha256": "581cda674be922a850f2d2614b8a8ebb1409754705ce119ad5c373a5848b41ca",
+                "modified": false,
+                "tracked": true
+              },
+              {
+                "path": "tests/coverage/inventory.schema.json",
+                "sha256": "639e0ebed6307281ec72e1fc2aa0566bd52a06ece8d007baf735e5f2e26f5e43",
+                "modified": false,
+                "tracked": true
+              },
+              {
+                "path": "tests/coverage/run.ts",
+                "sha256": "eeda3c4e22d76cea8652c31b3aae2e35f3dec2022c7f32bd3da5bbfbc61160a3",
+                "modified": true,
+                "tracked": true
+              },
+              {
+                "path": "tests/coverage/scoring.ts",
+                "sha256": "d54c5ae1ad0e72bcad5fa04661ef1f5b1bc03b4b8ca5f117a3b26580c4fbc2d2",
+                "modified": false,
+                "tracked": true
+              },
+              {
+                "path": "tests/coverage/shaders/README.md",
+                "sha256": "efed331d470274d3365a6279d5adf5a0e27e6bae85e9821138eda0fa820ae913",
+                "modified": false,
+                "tracked": true
+              },
+              {
+                "path": "tests/coverage/shaders/inventory.py",
+                "sha256": "45fd043fe2d496677e093eb0002cb1fa3bd22c4e7be3efc00b18fbc37d935fb9",
+                "modified": false,
+                "tracked": true
+              },
+              {
+                "path": "tests/coverage/shaders/probe.c",
+                "sha256": "6b168d23fb16d9244568602c17ad6dd2a364c70005b21ad94fa55279ffa7991f",
+                "modified": false,
+                "tracked": true
+              },
+              {
+                "path": "tests/coverage/shaders/run.py",
+                "sha256": "111299bac2acd067fef93aee1e3d7177b9c7dd0691cca03c01747e92e673cf4c",
+                "modified": false,
+                "tracked": true
+              },
+              {
+                "path": "tests/coverage/shaders/signatures.py",
+                "sha256": "a8974e0286c6a9b81e28c462375534f704cb4a62eee01ae1dce5a8b06d98d219",
+                "modified": false,
+                "tracked": true
+              },
+              {
+                "path": "tests/coverage/wgsl/inventory.json",
+                "sha256": "dddac19744507a30f330484bdd2b86c198a8fc19b43887f2886f4f827acf0862",
+                "modified": false,
+                "tracked": true
+              },
+              {
+                "path": "ziran",
+                "sha256": "4cdad1a41fc6c6702259176e8bcabb69c2dd62171913b9c2a40a1268531402d9",
+                "modified": true,
+                "tracked": true
+              }
+            ],
+            "generated_at": "2026-12-30T17:16:53.171Z"
+          }
+        },
+        "groups": {
+          "single": {
+            "title": "with one registered case",
+            "indices": [
+              0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
+              22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 38, 39, 40, 41, 43,
+              45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 56, 59, 60, 61, 62, 64, 65, 66,
+              67, 68, 69, 70, 71, 72, 73, 74, 77, 78, 79, 80, 82, 84, 85, 86, 87, 88,
+              89, 90, 91, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106,
+              107, 108, 109, 110, 111, 112, 113, 115, 116, 117, 119, 120, 124, 126, 127,
+              128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 143, 144,
+              145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159,
+              161, 162, 163, 164, 165, 166, 167, 168, 169
+            ]
+          }
+        }
+      }
+    </script>
+  </body>
+</html>

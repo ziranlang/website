@@ -47,6 +47,8 @@ from site_core_links import consumer_links
 
 SITE = ROOT / "website/site"
 SUITES = {
+    "glsl": ("GLSL", "GLSL 4.60.8 validation", "Selected source rules and built-in names from GLSL 4.60.8. Native C99 acceptance is compared with Khronos glslang. Each row covers its listed inputs only. Overloads, rendering and runtime semantics are outside this measurement."),
+    "wgsl": ("WGSL", "WGSL module validation", "Selected source rules and built-in names from the November 2026 W3C draft. Native C99 acceptance is compared with wgpu-native shader module creation through wgpu 0.28.1. Each row covers its listed inputs only. Pipeline creation, rendering and runtime semantics are outside this measurement."),
     "tcpip": ("TCP/IP", "Dual-stack packet and stream checks", "A TypeScript ZX client exercises lwIP 2.2.1 through Ziran’s packet interface. Independent checks inspect IPv4 and IPv6 headers, UDP checksums, TCP SYN retransmission, loopback data and close behavior. These selected tests use no external network and do not claim full RFC conformance."),
     "ip": ("IP addresses", "IPv4, IPv6 and CIDR notation", "Selected address grammar, rendering and prefix rules from RFCs 3986, 5952, 4291 and 4632. Six languages compare C99 literal parsing, canonical forms and prefix membership with Python ipaddress. This measures address notation only. It does not establish packet or transport conformance."),
     "json": ("JSON", "RFC 8259 grammar", "Every named RFC 8259 ABNF rule remains in the inventory. Cases compare accepted and rejected texts and generated values with Node JSON.parse and JSON.stringify. TypeScript, JavaScript, Lua, Python, Java and C call the same portable C99 parser API on the ZX interpreter, portable JavaScript runtime and compiled native runner. A program runs on the C/Wasm web runtime instead of the JavaScript one when a web build picks it, as for Lua and Python. These grammar cases do not establish every prose requirement or each language's standard-library JSON API."),
@@ -200,7 +202,7 @@ GROUPS = {
     'storage': ('Storage & data', ('pathlib', 'collections', 'itertools')),
     'ui': ('UI', tuple(json.loads((ROOT / 'tests/coverage/ui.json').read_text()))),
     'gpu': ('GPU', tuple(evidence_ui.GPU_APIS)),
-    'languages': ('Languages', ('c', 'javascript', 'typescript', 'python', 'java', 'go', 'kotlin', 'lua', 'pascalscript')),
+    'languages': ('Languages', ('glsl', 'wgsl', 'c', 'javascript', 'typescript', 'python', 'java', 'go', 'kotlin', 'lua', 'pascalscript')),
     'assembly': ('Assembly', site_assembly.KEYS),
     'system': ('System & platforms', ('argparse', 'android', 'android-ndk', 'linux', 'windows')),
 }
@@ -216,6 +218,7 @@ REPORTS.update(android='Android', linux='Linux', behavior='Behavior checks', con
 # The upstream project, language or specification each entry is measured
 # against. Shown as the entry's reference tag and offered as a filter.
 REFERENCE_TAGS = {
+    'glsl': 'Khronos', 'wgsl': 'W3C',
     'tcpip': 'IETF', 'ip': 'IETF', 'json': 'RFC 8259', 'xml': 'XML 1.0', 'c': 'C99', 'javascript': 'Test262',
     'typescript': 'TypeScript', 'python': 'CPython', 'java': 'Java SE', 'go': 'Go', 'go-stdlib': 'Go', 'kotlin': 'Kotlin 2.2', 'pascalscript': 'RemObjects',
     'lua': 'Lua', 'libgdx': 'libGDX', 'raygui': 'raygui', 'direct2d': 'Direct2D',
@@ -258,6 +261,7 @@ C_CLIENT_EXAMPLES = {
 }
 
 CORE_EXAMPLES = {
+    **dict.fromkeys(('glsl', 'wgsl'), 'https://git.waozi.xyz/ziran/ziran/src/branch/master/examples/module-libraries/entries/graphics_shader'),
     **dict.fromkeys(site_assembly.MODES, '/core/asm'),
     **{name: f'https://git.waozi.xyz/ziran/ziran/src/branch/master/examples/module-libraries/entries/{module}_{module}'
        for name, module in [('sqlite', 'sqlite'), ('sqlite-extensions', 'sqlite'), ('postgresql', 'libpq'), ('mysql', 'mysql'),
