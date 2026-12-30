@@ -127,11 +127,60 @@
             <code>ziran.toml</code>. Build one image for
             <a href="architecture.html#native-compilation">native</a>, web and Android.
           </p>
-          <pre><code class="language-sh">./ziran build examples/counter/main.tsx -o build/counter.zx
-./ziran build build/counter.zx --target native -o build/counter
-./ziran build build/counter.zx --target web -o build/counter-web
-./android/build.sh build build/counter.zx
+          <p>
+            For a standard Android APK, select the direct distribution when creating the
+            image. Use that same file for every target. If you already have a compatible
+            image, start with the converter commands.
+          </p>
+          <pre><code class="language-sh">ZIRAN_DISTRIBUTION=direct ./ziran build examples/counter/main.tsx -o build/counter.zx
+./ziran zx2native build/counter.zx -o build/counter
+./ziran zx2wasm build/counter.zx -o build/counter.wasm
+./ziran zx2apk build/counter.zx -o build/counter.apk
+./ziran zx2exe build/counter.zx -o build/counter.exe
 </code></pre>
+          <p>
+            Use <code>ziran run build/counter.zx</code> to run the image directly. Each
+            converter is also available as a standalone command after
+            <code>make install-cli</code>.
+          </p>
+          <p>
+            <code>zx2native</code>, <code>zx2wasm</code> and <code>zx2apk</code> take
+            one saved <code>.zx</code> and an optional <code>-o OUTPUT</code>. Relative
+            paths start in the caller’s directory. Omit <code>-o</code> for the
+            packager’s default name under <code>build/</code>.
+          </p>
+          <ul>
+            <li>
+              <code>zx2native</code> uses <code>ziran build --target native</code> for
+              the current host.
+            </li>
+            <li>
+              <code>zx2wasm</code> uses <code>ziran build --target web</code> with
+              <code>ZIRAN_WEB_AOT=1</code>. It compiles the saved program into the
+              WebAssembly engine. Serve the generated HTML, JavaScript,
+              <code>.wasm</code>, <code>-web.zx</code> and other companion files
+              together. The output name can be a stem or end in <code>.wasm</code>.
+              Whole-program compilation requires a fixed C engine and rejects websites,
+              resumable calls and native profiles.
+            </li>
+            <li>
+              <code>zx2exe</code> uses the
+              <a href="windows.html">Windows toolchain</a> and writes required DLLs
+              beside the executable. It also accepts a source file or project folder.
+            </li>
+            <li>
+              <code>zx2apk</code> runs <code>android/build.sh build</code> without
+              installing. Keep the image under a project with <code>ziran.toml</code> or
+              a Git root. The distribution and payment capability embedded in the image
+              must match the Android edition and settings. A mismatch fails the build.
+              Conversion never rewrites the image or recompiles its original source.
+            </li>
+          </ul>
+          <p>
+            Run <code>tests/zx-image/converters.sh</code> with the native, web and
+            Android toolchains available to exercise all three commands after deleting
+            the example source.
+          </p>
           <p>
             The Android script uses the SDK and NDK, builds the native providers listed
             by the linked app and signs a development APK by default. Projects can

@@ -53,7 +53,7 @@
     <script defer data-manual src="assets/syntax.js?v=f59475ff7be2"></script>
     <link rel="stylesheet" href="assets/home.css?v=fa96ce2077e5" />
     <link rel="stylesheet" href="assets/sampler.css?v=1eef92915da7" />
-    <script defer src="assets/sampler.js?v=2121adfc0e8f"></script>
+    <script defer src="assets/sampler.js?v=66d14bf182ad"></script>
     <script defer src="assets/gallery.js?v=e37eced7371a"></script>
     <script defer src="assets/landscape.js?v=4b3172b5bec7"></script>
   </head>
@@ -224,66 +224,13 @@
 cd ziran
 make
 <span data-command></span></code></pre>
-          <a href="get-started.html#outputs">Build a .zx image →</a>
+          <a href="get-started.html#outputs">Build once and choose a target →</a>
         </div>
-        <svg
+        <img
           class="diagram"
-          viewBox="0 0 560 420"
-          aria-hidden="true"
-          fill="none"
-          stroke-linejoin="round"
-          stroke-linecap="round"
-        >
-          <defs>
-            <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
-              <circle cx="9" cy="9" r="1.1" fill="currentColor" opacity=".25" />
-            </pattern>
-            <g id="layer" stroke="#104a39" stroke-width="2.5">
-              <path
-                fill="#16815d"
-                d="M127 145v18q0 6 8 10l133 64q12 6 24 0l133-64q8-4 8-10v-18"
-              />
-              <path fill="#104a39" d="M280 222v18l145-67q8-4 8-10v-18Z" />
-              <path
-                fill="currentColor"
-                d="M135 136l133-64q12-6 24 0l133 64q16 8 0 16l-133 64q-12 6-24 0l-133-64q-16-8 0-16Z"
-              />
-            </g>
-          </defs>
-          <rect width="560" height="420" fill="url(#dots)" />
-          <g stroke="currentColor" stroke-width="2.5">
-            <path d="M154 222l-66 33v54m192-36v50m126-101 66 33v54" />
-            <path
-              d="M70 90h32m-16-16v32m367-51h20m-10-10v20M44 192h14m-7-7v14m447-34h26m-13-13v26"
-            />
-          </g>
-          <use href="#layer" y="72" color="#63c099" />
-          <use href="#layer" y="36" color="#a4e7c8" />
-          <use href="#layer" color="#e0ffe8" />
-          <ellipse cx="280" cy="149" rx="76" ry="30" fill="#b1edcd" />
-          <image
-            href="assets/logo-capybara.png"
-            x="190"
-            y="0"
-            width="180"
-            height="180"
-          />
-          <g stroke="currentColor" stroke-width="3" fill="var(--surface)">
-            <rect x="49" y="301" width="78" height="48" rx="5" />
-            <path d="M88 349v11m-19 0h38m-37-43 8 7-8 7m16 0h14" />
-            <rect x="241" y="302" width="78" height="56" rx="5" />
-            <path
-              d="M241 316h78m-69-7h1m6 0h1m6 0h1m5 21-7 7 7 7m20-14 7 7-7 7m-7-16-6 18"
-            />
-            <rect x="453" y="294" width="38" height="68" rx="7" />
-            <path d="M467 354h10" />
-          </g>
-          <g fill="currentColor" text-anchor="middle" font-size="20" font-weight="700">
-            <text x="88" y="395">Linux</text>
-            <text x="280" y="395">Web</text>
-            <text x="472" y="395">Android</text>
-          </g>
-        </svg>
+          src="docs/ziran-architecture.svg"
+          alt="Source and modules become one app.zx. Run it directly or build for the native host, Windows, WebAssembly or Android."
+        />
       </section>
       <section id="why">
         <h2>Inside Ziran</h2>

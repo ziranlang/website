@@ -130,7 +130,7 @@
       ["[data-check]", `./ziran check ${path}\n${run.textContent}`],
       [
         "[data-build]",
-        `./ziran build ${path} -o build/sample.zx\n./ziran run build/sample.zx`
+        `ZIRAN_DISTRIBUTION=direct ./ziran build ${path} -o build/sample.zx\n./ziran run build/sample.zx`
       ]
     ]) {
       const node = document.querySelector(selector);

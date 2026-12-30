@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
-      content="Build the Ziran compiler and runtime from source, then check, run and bundle your first program on Linux, the browser and Android."
+      content="Build the Ziran compiler and runtime from source, then check, run and bundle your first program on Linux, Windows, the web and Android."
     />
     <title>Get started with Ziran</title>
     <link rel="canonical" href="https://ziran.run/get-started" />
@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="assets/syntax.css?v=2c735ba97d24" />
     <script defer data-manual src="assets/syntax.js?v=f59475ff7be2"></script>
     <link rel="stylesheet" href="assets/sampler.css?v=1eef92915da7" />
-    <script defer src="assets/sampler.js?v=2121adfc0e8f"></script>
+    <script defer src="assets/sampler.js?v=66d14bf182ad"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -164,17 +164,23 @@ make</code></pre>
             </p>
           </section>
           <section id="outputs">
-            <h2>3. Build one image</h2>
+            <h2>3. Build once and choose a target</h2>
+            <p>
+              Save the selected example as <code>sample.zx</code> and run it directly.
+              The <code>direct</code> setting makes the same image usable for a standard
+              Android APK.
+            </p>
             <pre><code data-build></code></pre>
+            <p>Choose any of these commands to package the saved image.</p>
             <details>
-              <summary>Build a native executable</summary>
+              <summary>Native executable · zx2native</summary>
               <img
                 src="docs/native-build.svg"
                 width="540"
                 height="208"
                 alt="emit-native writes LLVM IR. Clang compiles an object that links with the ZX runtime and providers."
               />
-              <pre><code class="language-sh">./ziran build build/sample.zx --target native -o build/sample</code></pre>
+              <pre><code class="language-sh">./ziran zx2native build/sample.zx -o build/sample</code></pre>
               <details>
                 <summary>Inspect the image and LLVM IR</summary>
                 <pre><code class="language-sh">./ziran inspect build/sample.zx
@@ -185,18 +191,27 @@ make</code></pre>
               </details>
             </details>
             <details>
-              <summary>Run in a browser</summary>
+              <summary>Windows executable · zx2exe</summary>
+              <p>
+                Install the <a href="docs/windows.html">Windows toolchain</a> and keep
+                the generated DLLs beside the executable.
+              </p>
+              <pre><code class="language-sh">./ziran zx2exe build/sample.zx -o build/sample.exe</code></pre>
+            </details>
+            <details>
+              <summary>Browser · zx2wasm</summary>
+              <p>Install Emscripten and serve all generated files together.</p>
               <pre><code class="language-sh">npm ci
-./ziran build build/sample.zx --target web -o build/sample-web
+./ziran zx2wasm build/sample.zx -o build/sample.wasm
 python3 -m http.server --bind 127.0.0.1 --directory build 8000</code></pre>
               <p>
-                Open <code>http://127.0.0.1:8000/sample-web.html</code>. Press Ctrl+C to
+                Open <code>http://127.0.0.1:8000/sample.html</code>. Press Ctrl+C to
                 stop the server.
               </p>
             </details>
             <details>
-              <summary>Build an Android APK</summary>
-              <pre><code class="language-sh">./android/build.sh build build/sample.zx</code></pre>
+              <summary>Android package · zx2apk</summary>
+              <pre><code class="language-sh">./ziran zx2apk build/sample.zx -o build/sample.apk</code></pre>
             </details>
           </section>
           <section id="packages">
@@ -219,6 +234,7 @@ ziran link PACKAGE DIRECTORY | unlink PACKAGE
 ziran clean [DIRECTORY]
 ziran check SOURCE
 ziran run SOURCE|IMAGE.zx [ARGUMENT...]
+ziran zx2native|zx2exe|zx2wasm|zx2apk IMAGE.zx [-o PATH]
 ziran build SOURCE|IMAGE.zx [--target zx|zx01|native|web|windows] [-o PATH]
   [--sdk-from SOURCE]
 ziran build IMAGE.zx --target aot -o FILE.so
