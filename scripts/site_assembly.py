@@ -280,7 +280,10 @@ def render_forms(site, catalog, suite):
         destination with the expected lanes. A result byte of 1 means every bit matched. In arithmetic tests that use
         SETC, SETO, SETZ, SETS and SETP together, bits 0 through 4 record carry, overflow, zero, sign
         and even parity respectively. For example, adding one to the largest signed byte produces
-        10 (overflow and sign).</p><h2>Frontend checks</h2><p>The portable frontend accepted {accepted:,} and rejected
+        10 (overflow and sign).</p><p>Rotate tests check the result byte, carry after a full turn,
+        overflow for a single step and preserved flags for a masked count of zero. Bit tests include
+        indices beyond the register width. For BSF and BSR with a zero input, the test reads only
+        the zero flag because the destination is undefined.</p><h2>Frontend checks</h2><p>The portable frontend accepted {accepted:,} and rejected
         {len(checks) - accepted:,} of {len(checks):,} encoding samples across both syntaxes. The explorer lists
         the exact source and diagnostic. The controlled programs can use different operands from the encoding
         samples. Acceptance alone never counts as execution. Forms without a controlled test stay untested,
