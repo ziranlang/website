@@ -162,7 +162,7 @@
           <div>
             <h1>x86-64 → ZX</h1>
             <p>
-              <strong>0 / 11 passed</strong> · Execution · ZX and native · 2026-12-30
+              <strong>11 / 11 passed</strong> · Execution · ZX and native · 2026-12-30
             </p>
             <p>
               Each entry is one small Linux x86-64 main routine using 32-bit registers.
@@ -188,7 +188,7 @@
             aria-labelledby="x86-zx-diagram-title"
           >
             <title id="x86-zx-diagram-title">
-              x86-64 → ZX · 0 passed, 11 failing, 0 untested
+              x86-64 → ZX · 11 passed, 0 failing, 0 untested
             </title>
             <circle class="ring-track" cx="60" cy="60" r="44" />
             <circle
@@ -196,7 +196,7 @@
               cx="60"
               cy="60"
               r="44"
-              stroke-dasharray="0.00000 276.46015"
+              stroke-dasharray="276.46015 276.46015"
               transform="rotate(-90 60 60)"
             />
             <circle
@@ -204,11 +204,11 @@
               cx="60"
               cy="60"
               r="44"
-              stroke-dasharray="276.46015 276.46015"
-              stroke-dashoffset="-0.00000"
+              stroke-dasharray="0.00000 276.46015"
+              stroke-dashoffset="-276.46015"
               transform="rotate(-90 60 60)"
             />
-            <text class="ring-value" x="60" y="58" text-anchor="middle">0%</text>
+            <text class="ring-value" x="60" y="58" text-anchor="middle">100%</text>
             <text class="ring-label" x="60" y="73" text-anchor="middle">passed</text>
           </svg>
         </div>
@@ -225,35 +225,35 @@
             <tbody>
               <tr>
                 <th scope="row">Arithmetic</th>
-                <td data-label="Passed">0</td>
-                <td data-label="Failing">
+                <td data-label="Passed">
                   <a
-                    href="/coverage/x86-zx?state=fail&amp;category=Arithmetic#x86-zx-features"
+                    href="/coverage/x86-zx?state=pass&amp;category=Arithmetic#x86-zx-features"
                     >3</a
                   >
                 </td>
+                <td data-label="Failing">0</td>
                 <td data-label="Untested">0</td>
               </tr>
               <tr>
                 <th scope="row">Branches</th>
-                <td data-label="Passed">0</td>
-                <td data-label="Failing">
+                <td data-label="Passed">
                   <a
-                    href="/coverage/x86-zx?state=fail&amp;category=Branches#x86-zx-features"
+                    href="/coverage/x86-zx?state=pass&amp;category=Branches#x86-zx-features"
                     >5</a
                   >
                 </td>
+                <td data-label="Failing">0</td>
                 <td data-label="Untested">0</td>
               </tr>
               <tr>
                 <th scope="row">Registers</th>
-                <td data-label="Passed">0</td>
-                <td data-label="Failing">
+                <td data-label="Passed">
                   <a
-                    href="/coverage/x86-zx?state=fail&amp;category=Registers#x86-zx-features"
+                    href="/coverage/x86-zx?state=pass&amp;category=Registers#x86-zx-features"
                     >3</a
                   >
                 </td>
+                <td data-label="Failing">0</td>
                 <td data-label="Untested">0</td>
               </tr>
             </tbody>
@@ -291,8 +291,8 @@
                 <option value="all">All results</option>
                 <option value="pass">Passed</option>
                 <option value="fail">Failed</option>
-                <option value="zx:unresolved">zx · unresolved</option>
-                <option value="native:unresolved">native · unresolved</option>
+                <option value="zx:pass">zx · passed</option>
+                <option value="native:pass">native · passed</option>
               </select></label
             >
             <button type="button" id="x86-zx-reset">Reset</button
@@ -326,29 +326,24 @@
                 <th scope="col">Cases by syntax</th>
                 <th scope="col">Passed</th>
                 <th scope="col">Failed</th>
-                <th scope="col">Unresolved</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <th scope="row">Saved ZX image</th>
-                <td>0</td>
-                <td>0</td>
                 <td>
-                  <a href="/coverage/x86-zx?outcome=zx%3Aunresolved#x86-zx-features"
-                    >22</a
-                  >
+                  <a href="/coverage/x86-zx?outcome=zx%3Apass#x86-zx-features">22</a>
                 </td>
+                <td>0</td>
               </tr>
               <tr>
                 <th scope="row">Native export</th>
-                <td>0</td>
-                <td>0</td>
                 <td>
-                  <a href="/coverage/x86-zx?outcome=native%3Aunresolved#x86-zx-features"
+                  <a href="/coverage/x86-zx?outcome=native%3Apass#x86-zx-features"
                     >22</a
                   >
                 </td>
+                <td>0</td>
               </tr>
             </tbody>
           </table>
@@ -370,112 +365,178 @@
             "move/AT&T": {
               "source": ".text\n.globl main\nmain:\nmovl $37, %eax\nret\n",
               "reference": 37,
-              "build": 1
+              "build": 0,
+              "zx": 37,
+              "export": 0,
+              "native": 37
             },
             "move/Intel": {
               "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov eax, 37\nret\n",
               "reference": 37,
-              "build": 1
+              "build": 0,
+              "zx": 37,
+              "export": 0,
+              "native": 37
             },
             "copy/AT&T": {
               "source": ".text\n.globl main\nmain:\nmovl $83, %ecx\nmovl %ecx, %eax\nret\n",
               "reference": 83,
-              "build": 1
+              "build": 0,
+              "zx": 83,
+              "export": 0,
+              "native": 83
             },
             "copy/Intel": {
               "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov ecx, 83\nmov eax, ecx\nret\n",
               "reference": 83,
-              "build": 1
+              "build": 0,
+              "zx": 83,
+              "export": 0,
+              "native": 83
             },
             "add/AT&T": {
               "source": ".text\n.globl main\nmain:\nmovl $24, %eax\naddl $29, %eax\nret\n",
               "reference": 53,
-              "build": 1
+              "build": 0,
+              "zx": 53,
+              "export": 0,
+              "native": 53
             },
             "add/Intel": {
               "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov eax, 24\nadd eax, 29\nret\n",
               "reference": 53,
-              "build": 1
+              "build": 0,
+              "zx": 53,
+              "export": 0,
+              "native": 53
             },
             "subtract/AT&T": {
               "source": ".text\n.globl main\nmain:\nmovl $90, %eax\nmovl $29, %ecx\nsubl %ecx, %eax\nret\n",
               "reference": 61,
-              "build": 1
+              "build": 0,
+              "zx": 61,
+              "export": 0,
+              "native": 61
             },
             "subtract/Intel": {
               "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov eax, 90\nmov ecx, 29\nsub eax, ecx\nret\n",
               "reference": 61,
-              "build": 1
+              "build": 0,
+              "zx": 61,
+              "export": 0,
+              "native": 61
             },
             "multiply/AT&T": {
               "source": ".text\n.globl main\nmain:\nmovl $7, %eax\nmovl $11, %ecx\nimull %ecx, %eax\nret\n",
               "reference": 77,
-              "build": 1
+              "build": 0,
+              "zx": 77,
+              "export": 0,
+              "native": 77
             },
             "multiply/Intel": {
               "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov eax, 7\nmov ecx, 11\nimul eax, ecx\nret\n",
               "reference": 77,
-              "build": 1
+              "build": 0,
+              "zx": 77,
+              "export": 0,
+              "native": 77
             },
             "xor/AT&T": {
               "source": ".text\n.globl main\nmain:\nmovl $45, %eax\nmovl $27, %ecx\nxorl %ecx, %eax\nret\n",
               "reference": 54,
-              "build": 1
+              "build": 0,
+              "zx": 54,
+              "export": 0,
+              "native": 54
             },
             "xor/Intel": {
               "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov eax, 45\nmov ecx, 27\nxor eax, ecx\nret\n",
               "reference": 54,
-              "build": 1
+              "build": 0,
+              "zx": 54,
+              "export": 0,
+              "native": 54
             },
             "jump/AT&T": {
               "source": ".text\n.globl main\nmain:\nmovl $71, %eax\njmp .Ldone\nmovl $19, %eax\n.Ldone:\nret\n",
               "reference": 71,
-              "build": 1
+              "build": 0,
+              "zx": 71,
+              "export": 0,
+              "native": 71
             },
             "jump/Intel": {
               "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov eax, 71\njmp .Ldone\nmov eax, 19\n.Ldone:\nret\n",
               "reference": 71,
-              "build": 1
+              "build": 0,
+              "zx": 71,
+              "export": 0,
+              "native": 71
             },
             "equal/AT&T": {
               "source": ".text\n.globl main\nmain:\nmovl $42, %eax\ncmpl $42, %eax\nje .Ldone\nmovl $17, %eax\n.Ldone:\nret\n",
               "reference": 42,
-              "build": 1
+              "build": 0,
+              "zx": 42,
+              "export": 0,
+              "native": 42
             },
             "equal/Intel": {
               "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov eax, 42\ncmp eax, 42\nje .Ldone\nmov eax, 17\n.Ldone:\nret\n",
               "reference": 42,
-              "build": 1
+              "build": 0,
+              "zx": 42,
+              "export": 0,
+              "native": 42
             },
             "unequal/AT&T": {
               "source": ".text\n.globl main\nmain:\nmovl $42, %eax\ncmpl $41, %eax\nje .Ldone\naddl $17, %eax\n.Ldone:\nret\n",
               "reference": 59,
-              "build": 1
+              "build": 0,
+              "zx": 59,
+              "export": 0,
+              "native": 59
             },
             "unequal/Intel": {
               "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov eax, 42\ncmp eax, 41\nje .Ldone\nadd eax, 17\n.Ldone:\nret\n",
               "reference": 59,
-              "build": 1
+              "build": 0,
+              "zx": 59,
+              "export": 0,
+              "native": 59
             },
             "signed/AT&T": {
               "source": ".text\n.globl main\nmain:\nmovl $68, %eax\nmovl $-3, %ecx\ncmpl $0, %ecx\njl .Ldone\nmovl $21, %eax\n.Ldone:\nret\n",
               "reference": 68,
-              "build": 1
+              "build": 0,
+              "zx": 68,
+              "export": 0,
+              "native": 68
             },
             "signed/Intel": {
               "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov eax, 68\nmov ecx, -3\ncmp ecx, 0\njl .Ldone\nmov eax, 21\n.Ldone:\nret\n",
               "reference": 68,
-              "build": 1
+              "build": 0,
+              "zx": 68,
+              "export": 0,
+              "native": 68
             },
             "loop/AT&T": {
               "source": ".text\n.globl main\nmain:\nmovl $5, %eax\nmovl $4, %ecx\n.Lagain:\naddl $5, %eax\nsubl $1, %ecx\ncmpl $0, %ecx\njne .Lagain\nret\n",
               "reference": 25,
-              "build": 1
+              "build": 0,
+              "zx": 25,
+              "export": 0,
+              "native": 25
             },
             "loop/Intel": {
               "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov eax, 5\nmov ecx, 4\n.Lagain:\nadd eax, 5\nsub ecx, 1\ncmp ecx, 0\njne .Lagain\nret\n",
               "reference": 25,
-              "build": 1
+              "build": 0,
+              "zx": 25,
+              "export": 0,
+              "native": 25
             }
           },
           "categories": ["Arithmetic", "Branches", "Registers"],
@@ -483,8 +544,8 @@
             "features": 11
           },
           "shards": {
-            "features": ["/assets/coverage/x86-zx/features-0.json?v=20914b487d144d28"],
-            "results": ["/assets/coverage/x86-zx/results-0.json?v=6a2a1d0776ceb93b"]
+            "features": ["/assets/coverage/x86-zx/features-0.json?v=3a384f9b193cc27b"],
+            "results": ["/assets/coverage/x86-zx/results-0.json?v=359a94303020fb04"]
           }
         },
         "groups": {}
