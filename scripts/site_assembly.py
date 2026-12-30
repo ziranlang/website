@@ -15,11 +15,12 @@ def validate(suite):
     observed = {row['id']: row['status'] for row in results}
     if not features or len({f['id'] for f in features}) != len(features) or len(observed) != len(results):
         raise ValueError('Empty inventory or duplicate feature or case ID')
-    if set(observed.values()) - {'pass', 'fail'} or set(observed) != {c for f in features for c in f['cases']}:
+    allowed = set(STATES) if suite.get('name') == FORMS else {'pass', 'fail'}
+    if set(observed.values()) - allowed or set(observed) != {c for f in features for c in f['cases']}:
         raise ValueError('Invalid or missing case evidence')
     for feature in features:
         states = [observed[c] for c in feature['cases']]
-        status = 'untested' if not states else 'fail' if 'fail' in states else 'pass'
+        status = 'fail' if 'fail' in states else 'pass' if set(states) == {'pass'} else 'untested'
         if feature['status'] != status:
             raise ValueError(f'Unsupported result for {feature["id"]}')
     suite['categories'] = sorted({row['category'] for row in features})
@@ -78,7 +79,8 @@ def render(site, catalog, key, suite):
 
 
 EXECUTION = 'x86-zx'
-KEYS = (EXECUTION, *MODES)
+FORMS = 'x86-zx-forms'
+KEYS = (FORMS, EXECUTION, *MODES)
 GNU = 'https://sourceware.org/binutils/docs/as/i386_002dVariations.html'
 PROBES = Path(__file__).resolve().parents[2] / 'tests/coverage/assembly/probes.json'
 
@@ -144,12 +146,105 @@ def render_execution(site, catalog, suite):
             'The separate encoding inventories check object bytes without running instructions.')
     table = site.evidence_ui.backend_table(suite, {'zx': 'Saved ZX image', 'native': 'Native export'},
                                           'Cases by syntax', 'Assembly', site.evidence_ui.count)
-    return report(site, catalog, EXECUTION, suite, 'Assembly', 'x86-64 → ZX', 'Execution · ZX and native',
+    return report(site, catalog, EXECUTION, suite, 'Assembly', 'x86-64 → ZX examples', 'Selected programs · ZX and native',
                   GNU, note, 'python3 -B tests/coverage/assembly/execution.py',
-                  related=(('64-bit encoding', '/coverage/x86-64'),), details=table)
+                  related=(('Instruction execution', '/coverage/' + FORMS), ('64-bit encoding', '/coverage/x86-64')),
+                  details=table)
 
 
 def refresh(site, catalog):
     for key in MODES:
         render(site, catalog, key, site.read_snapshot(key)[key])
     render_execution(site, catalog, site.read_snapshot(EXECUTION)[EXECUTION])
+    render_forms(site, catalog, site.read_snapshot(FORMS)[FORMS])
+
+
+def target_detail(batch, index):
+    # Each controlled output ends in putchar. Exclude the common frame and print code.
+    chunk = batch['source'].split('call putchar\n')[index]
+    intel = '.intel_syntax noprefix' in batch['source']
+    if index == 0:
+        chunk = chunk.split('mov rbp, rsp\n' if intel else 'movq %rsp, %rbp\n', 1)[1]
+    setup, body = chunk.split(f'.Ltarget{index}:\n')
+    instruction, tail = body.split(f'\n.Lafter{index}:\n')
+    tail = tail.removesuffix('movzx edi, al\n' if intel else 'movzbl %al, %edi\n')
+    tail = tail.replace('nop\n' * 128, '128 × nop\n')
+    return ' → '.join([*setup.splitlines(), f'[{instruction}]', *tail.splitlines()])
+
+
+def form_suite(inventory, checks, batches, targets, utc):
+    """Keep source acceptance independent of the observed effect of a controlled instruction."""
+    samples = {row['id']: row['detail'].split(' · ')[0] for row in inventory['results']}
+    if (len(inventory['features']) != TOTALS[64] or checks.keys() != samples.keys() or
+            len(checks) != 2 * TOTALS[64] or not targets.keys() <= checks.keys()):
+        raise ValueError('Incomplete x86-64 lowering inventory')
+    results, features = [], []
+    used = set()
+    for entry in inventory['features']:
+        cases = [entry['id'] + '/' + syntax for syntax in ('AT&T', 'Intel')]
+        if (entry['cases'] != cases or
+                len(targets.get(cases[0], [])) != len(targets.get(cases[1], []))):
+            raise ValueError(f'Unpaired instruction evidence for {entry["id"]}')
+        states = []
+        for case in cases:
+            diagnostic = checks[case]
+            details = [f'Encoding sample: {samples[case]} · Lowering: {diagnostic or "accepted"}']
+            examples = targets.get(case, [])
+            row = dict(id=case, diagnostic=diagnostic, targets=examples, status='untested')
+            if examples:
+                outcomes = {'zx': 'pass', 'native': 'pass'}
+                for key, index, raw in examples:
+                    batch = batches[key]
+                    if (key.split('/')[-1] != case.split('/')[-1] or (key, index) in used or
+                            batch['reference'] != 0 or not 0 <= index < len(batch['reference_output'])):
+                        raise ValueError(f'Invalid instruction position for {case}')
+                    used.add((key, index))
+                    source = target_detail(batch, index)
+                    expected = ord(batch['reference_output'][index])
+                    detail = f'{source} · GNU bytes {raw} · GNU result byte {expected}'
+                    for backend, build in [('zx', 'build'), ('native', 'export')]:
+                        output = batch.get(backend + '_output', '')
+                        value = ord(output[index]) if index < len(output) else None
+                        if (batch.get(build) != 0 or batch.get(backend) != 0 or
+                                len(output) != len(batch['reference_output']) or value != expected):
+                            outcomes[backend] = 'fail'
+                        detail += f' · {backend} {value if value is not None else "missing"}'
+                    details.append(detail)
+                row.update(backends=outcomes, status='fail' if 'fail' in outcomes.values() else 'pass')
+            else:
+                details.append('No execution test')
+            row['detail'] = '\n'.join(details)
+            results.append(row)
+            states.append(row['status'])
+        status = 'fail' if 'fail' in states else 'pass' if set(states) == {'pass'} else 'untested'
+        features.append(dict(entry, status=status))
+    if not used or len(used) != sum(len(b['reference_output']) for b in batches.values()):
+        raise ValueError('Incomplete program output mapping')
+    suite = dict(name=FORMS, utc=utc, features=features, results=results, batches=batches)
+    validate(suite)
+    return suite
+
+
+def render_forms(site, catalog, suite):
+    checks = {r['id']: r['diagnostic'] for r in suite['results']}
+    targets = {r['id']: r['targets'] for r in suite['results'] if r['targets']}
+    inventory = site.read_snapshot('x86-64')['x86-64']
+    if form_suite(inventory, checks, suite['batches'], targets, suite['utc']) != suite:
+        raise ValueError('Inconsistent x86-64 instruction evidence')
+    accepted = sum(not error for error in checks.values())
+    note = ('The denominator includes every 64-bit instruction form in iced-x86 1.21.0. '
+            'For each controlled test, the GNU assembler identifies the target bytes and iced decodes the form. '
+            'Both AT&T and Intel must produce the expected result byte on GNU, the saved ZX image and its native export. '
+            'The brackets mark the tested instruction. Each result is the low byte of EAX after the shown steps. '
+            'These tests sample specific inputs and effects, including '
+            'both outcomes of conditional instructions. They do not verify every operand or processor state.')
+    details = f'''<h2>Frontend checks</h2><p>The portable frontend accepted {accepted:,} and rejected
+        {len(checks) - accepted:,} of {len(checks):,} encoding samples across both syntaxes. The explorer lists
+        the exact source and diagnostic. Many samples use memory operands while the controlled programs use
+        registers. Acceptance alone never counts as execution. Forms without a controlled test stay untested,
+        including those with rejected samples.</p>'''
+    command = ('uv run --no-project --with iced-x86==1.21.0 --with pyelftools==0.32 '
+               'python -B tests/coverage/assembly/forms.py --require-complete')
+    return report(site, catalog, FORMS, suite, 'Assembly', 'x86-64 → ZX', 'Instruction execution',
+                  REFERENCE, note, command, related=(('Program examples', '/coverage/' + EXECUTION),
+                                                     ('Encoding', '/coverage/x86-64')), details=details)

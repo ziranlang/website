@@ -407,7 +407,7 @@
         </div>
         <div class="catalog-panel">
           <div class="catalog-stats">
-            <div><strong>124</strong><span>entries</span></div>
+            <div><strong>125</strong><span>entries</span></div>
             <div><strong>14</strong><span>categories</span></div>
             <div><strong>78</strong><span>references</span></div>
           </div>
@@ -510,7 +510,7 @@
             </select>
           </label>
           <output id="catalog-count" class="catalog-count" aria-live="polite"
-            >124 entries</output
+            >125 entries</output
           >
         </div>
         <div class="category-chips" role="group" aria-label="Capability category">
@@ -10372,23 +10372,108 @@
         </section>
         <section class="catalog-group" id="assembly">
           <h2 class="coverage-category">
-            Assembly<span aria-label="4 entries">4</span>
+            Assembly<span aria-label="5 entries">5</span>
           </h2>
           <div class="catalog-grid">
+            <article
+              id="x86-zx-forms-card"
+              class="standard-card catalog-card"
+              data-category="Assembly"
+              data-tags="iced-x86 1.21.0"
+              data-search="x86-zx-forms x86-64 → zx assembly instruction execution iced-x86 1.21.0"
+            >
+              <div class="card-heading">
+                <h3 id="x86-zx-forms-card-title">x86-64 → ZX</h3>
+                <a
+                  class="card-tag"
+                  href="https://github.com/icedland/iced/blob/v1.21.0/src/UnitTests/Intel/Encoder/OpCodeInfos.txt"
+                  title="reference: iced-x86 1.21.0 · x86-64 → ZX"
+                  aria-label="reference: iced-x86 1.21.0 · x86-64 → ZX"
+                  ><span class="tag-prefix">reference:</span> iced-x86 1.21.0<span
+                    class="tag-arrow"
+                    aria-hidden="true"
+                    >↗</span
+                  ></a
+                >
+              </div>
+              <svg
+                class="coverage-ring"
+                viewBox="0 0 120 120"
+                role="img"
+                aria-labelledby="x86-zx-forms-diagram-title"
+              >
+                <title id="x86-zx-forms-diagram-title">
+                  x86-64 → ZX · 304 passed, 0 failing, 4,386 untested
+                </title>
+                <circle class="ring-track" cx="60" cy="60" r="44" />
+                <circle
+                  class="ring-pass"
+                  cx="60"
+                  cy="60"
+                  r="44"
+                  stroke-dasharray="17.91981 276.46015"
+                  transform="rotate(-90 60 60)"
+                />
+                <circle
+                  class="ring-fail"
+                  cx="60"
+                  cy="60"
+                  r="44"
+                  stroke-dasharray="0.00000 276.46015"
+                  stroke-dashoffset="-17.91981"
+                  transform="rotate(-90 60 60)"
+                />
+                <text class="ring-value" x="60" y="58" text-anchor="middle">6.5%</text>
+                <text class="ring-label" x="60" y="73" text-anchor="middle">
+                  passed
+                </text>
+              </svg>
+              <ul class="chart-key" aria-label="x86-64 → ZX">
+                <li>
+                  <i class="swatch pass" aria-hidden="true"></i>Passed<strong
+                    ><a href="/coverage/x86-zx-forms?state=pass#x86-zx-forms-features"
+                      >304</a
+                    ></strong
+                  >
+                </li>
+                <li>
+                  <i class="swatch fail" aria-hidden="true"></i>Failing<strong
+                    >0</strong
+                  >
+                </li>
+                <li>
+                  <i class="swatch untested" aria-hidden="true"></i>Untested<strong
+                    ><a
+                      href="/coverage/x86-zx-forms?state=untested#x86-zx-forms-features"
+                      >4,386</a
+                    ></strong
+                  >
+                </li>
+              </ul>
+              <div class="card-actions">
+                <small>Instruction execution</small
+                ><a
+                  class="card-link"
+                  href="/coverage/x86-zx-forms"
+                  aria-label="x86-64 → ZX details"
+                  >Details</a
+                >
+              </div>
+            </article>
             <article
               id="x86-zx-card"
               class="standard-card catalog-card"
               data-category="Assembly"
               data-tags="GNU as"
-              data-search="x86-zx x86-64 → zx assembly execution · zx and native gnu as"
+              data-search="x86-zx x86-64 → zx examples assembly selected programs · zx and native gnu as"
             >
               <div class="card-heading">
-                <h3 id="x86-zx-card-title">x86-64 → ZX</h3>
+                <h3 id="x86-zx-card-title">x86-64 → ZX examples</h3>
                 <a
                   class="card-tag"
                   href="https://sourceware.org/binutils/docs/as/i386_002dVariations.html"
-                  title="reference: GNU as · x86-64 → ZX"
-                  aria-label="reference: GNU as · x86-64 → ZX"
+                  title="reference: GNU as · x86-64 → ZX examples"
+                  aria-label="reference: GNU as · x86-64 → ZX examples"
                   ><span class="tag-prefix">reference:</span> GNU as<span
                     class="tag-arrow"
                     aria-hidden="true"
@@ -10403,7 +10488,7 @@
                 aria-labelledby="x86-zx-diagram-title"
               >
                 <title id="x86-zx-diagram-title">
-                  x86-64 → ZX · 31 passed, 0 failing, 0 untested
+                  x86-64 → ZX examples · 31 passed, 0 failing, 0 untested
                 </title>
                 <circle class="ring-track" cx="60" cy="60" r="44" />
                 <circle
@@ -10428,7 +10513,7 @@
                   passed
                 </text>
               </svg>
-              <ul class="chart-key" aria-label="x86-64 → ZX">
+              <ul class="chart-key" aria-label="x86-64 → ZX examples">
                 <li>
                   <i class="swatch pass" aria-hidden="true"></i>Passed<strong
                     ><a href="/coverage/x86-zx?state=pass#x86-zx-features"
@@ -10448,11 +10533,11 @@
                 </li>
               </ul>
               <div class="card-actions">
-                <small>Execution · ZX and native</small
+                <small>Selected programs · ZX and native</small
                 ><a
                   class="card-link"
                   href="/coverage/x86-zx"
-                  aria-label="x86-64 → ZX details"
+                  aria-label="x86-64 → ZX examples details"
                   >Details</a
                 >
               </div>

@@ -239,6 +239,7 @@ REFERENCE_TAGS = {
 
 REFERENCE_TAGS.update(dict.fromkeys(evidence_ui.GPU_APIS, 'DOM'))
 REFERENCE_TAGS.update(site_databases.TAGS)
+REFERENCE_TAGS[site_assembly.FORMS] = 'iced-x86 1.21.0'
 REFERENCE_TAGS[site_assembly.EXECUTION] = 'GNU as'
 REFERENCE_TAGS.update(dict.fromkeys(site_assembly.MODES, 'iced-x86 1.21.0'))
 REFERENCE_TAGS.update({key: value[2] for key, value in COMPRESSION.items()})
