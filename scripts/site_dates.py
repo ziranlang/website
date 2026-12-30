@@ -10,8 +10,8 @@ import subprocess
 
 import site_evidence
 
-ROOT = Path(__file__).resolve().parents[1]
-SITE = ROOT / "site"
+from site_paths import SDK as ROOT
+SITE = ROOT / "website/site"
 DATA = ROOT / "tests/coverage/dates"
 SOURCE = "https://git.waozi.xyz/ziran/ziran/src/branch/master/tests/coverage/dates"
 PY = "https://docs.python.org/3.13/library/"
@@ -481,7 +481,7 @@ def publish(catalog, card, tag, page, ring):
 
 
 def refresh():
-    import site_coverage as site
+    import site_reports as site
 
     index = SITE / "coverage.html"
     catalog = site.saved_catalog()

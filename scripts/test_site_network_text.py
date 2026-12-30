@@ -9,10 +9,10 @@ import site_network_text as reports
 
 class PublicationTest(unittest.TestCase):
     def test_published(self):
-        self.assertEqual(reports.publication_problems(reports.ROOT / 'site'), [])
+        self.assertEqual(reports.publication_problems(reports.ROOT / 'website/site'), [])
 
     def test_unformatted_website_build(self):
-        import site_coverage as site
+        import site_reports as site
         cards = {}
         reports.publish(cards, site.catalog_card, site.reference_tag_anchor,
                         lambda *args: None, site.coverage_ring)
@@ -42,6 +42,6 @@ class PublicationTest(unittest.TestCase):
             return original(path).replace('network-text.json?v=', 'network-text.json?v=old-')
 
         with patch.object(Path, 'read_text', stale):
-            errors = reports.publication_problems(reports.ROOT / 'site')
+            errors = reports.publication_problems(reports.ROOT / 'website/site')
         self.assertEqual(len(errors), len(reports.INFO))
         self.assertTrue(all(error.endswith('report') for error in errors))

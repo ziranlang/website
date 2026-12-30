@@ -11,7 +11,7 @@ import subprocess
 from html import escape
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+from site_paths import SDK as ROOT
 keep_stale = False
 stale = {}
 
@@ -29,8 +29,9 @@ def verified_day(report):
     for key in ('utc', 'generated_at', 'timestamp'):
         if isinstance(data.get(key), str):
             return datetime.date.fromisoformat(data[key][:10]).isoformat()
-    day = subprocess.check_output(['git', 'log', '-1', '--format=%cs', '--', report],
-                                  cwd=ROOT, text=True).strip()
+    owner = ROOT / 'website' if str(report).startswith('website/') else ROOT
+    day = subprocess.check_output(['git', 'log', '-1', '--format=%cs', '--',
+                                   str((ROOT / report).relative_to(owner))], cwd=owner, text=True).strip()
     if not day:
         raise ValueError(f'No recorded date for {report}')
     return day

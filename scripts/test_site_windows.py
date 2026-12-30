@@ -4,7 +4,7 @@ from functools import partial
 import json
 import unittest
 
-import site_coverage as site
+import site_reports as site
 import site_windows as windows
 
 

@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 
-import site_coverage as site
+import site_reports as site
 
 
 RING = re.compile(r'<title\s+id="[\w-]+-diagram-title">[^<]*?'

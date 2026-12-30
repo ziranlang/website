@@ -8,17 +8,15 @@ import subprocess
 from tempfile import NamedTemporaryFile
 from zipfile import BadZipFile, ZipFile
 
-ROOT = Path(__file__).resolve().parent.parent
+from site_paths import SDK as ROOT
 # Include complete SDK trees (including gitlinks), the generator of temporary
 # entries, and every external source imported by those entries. Never key on
 # checkout paths, timestamps, generated HTML or coverage results.
 INPUTS = (
     'src', 'modules', 'spec', 'zx-runtime', 'zx-runner', 'tools', 'types',
     'Makefile', 'VERSION', 'ziran', 'package.json', 'package-lock.json', 'tsconfig.json',
-    'examples', 'site/assets/mui-preview.css', '.clang-format', '.gitmodules',
-    'scripts/gallery-examples.js', 'scripts/site_mui.py', 'scripts/site_cui.py',
-    'scripts/site_frameworks.py', 'scripts/site_gallery.py', 'scripts/site_preview_cache.py',
-    'scripts/site_ccache.sh', '.gitea/workflows/site.yml',
+    'examples', 'website', '.clang-format', '.gitmodules',
+    '.gitea/workflows/site.yml',
 )
 SUFFIXES = ('.js', '-web.zx', '-native-module.mjs', '.wasm',
             '-native-derive-worker.js', '-native-theora-licenses.txt')
@@ -38,7 +36,12 @@ def runner_cache():
 
     if read('git', 'rev-parse', 'HEAD').decode().strip() != revision:
         return None
-    if read('git', 'status', '--porcelain', '--ignore-submodules=none', '--', *INPUTS):
+    if read('git', 'status', '--porcelain', '--ignore-submodules=none', '--',
+            *(item for item in INPUTS if item != 'website')):
+        return None
+    if read('git', 'rev-parse', 'HEAD:website') != read('git', '-C', 'website', 'rev-parse', 'HEAD'):
+        return None
+    if read('git', '-C', 'website', 'status', '--porcelain', '--', 'scripts', 'site/assets/mui-preview.css'):
         return None
     tree = read('git', 'ls-tree', '-z', 'HEAD', '--', *INPUTS)
     versions = [read(tool, '--version') for tool in (os.environ['EMCC'], 'node', os.environ['CLANG_FORMAT'])]

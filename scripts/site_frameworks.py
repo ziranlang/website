@@ -67,7 +67,7 @@ def build_example(name):
         filename = f'{name}-licenses.txt'
         (ASSETS / 'framework-runtime' / filename).write_text('\n\n'.join(p.read_text() for p in NOTICES[name]))
         licenses = f'<a href="/assets/framework-runtime/{filename}">Licenses</a>'
-    page = Template((ROOT / 'scripts/framework.html').read_text())
+    page = Template((ROOT / 'website/scripts/framework.html').read_text())
     html = page.substitute(header=site_header(f'/examples/{name}'), navigation='\n'.join(nav),
                            name=name, label=label, note=escape(note), runtime=runtimes['tsx'],
                            panel=panel, licenses=licenses, instructions=instructions)

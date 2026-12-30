@@ -8,8 +8,8 @@ import math
 from pathlib import Path
 from statistics import median
 
-ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ROOT / 'site/assets'
+from site_paths import SDK as ROOT
+ASSETS = ROOT / 'website/site/assets'
 SOURCE = ROOT / 'tests/benchmarks/suites/omega-20261226/zx01.json'
 OUTPUT = ASSETS / 'benchmark-pairs.json'
 

@@ -18,6 +18,11 @@ from string import Template
 from urllib.parse import urlencode, urljoin
 
 import coverage_evidence as evidence_ui
+from site_paths import SDK as ROOT, WEBSITE, website_git
+from site_coverage import (PY_LIB_SUITES, SPREADSHEET_FORMATS, capture, capture_inputs,
+                           compiler_sources, digest, directory_inputs, git, javascript_inputs,
+                           package_sources, python_library_sources)
+from coverage_validation import validated_capture
 import coverage_validation as validation
 import coverage_shards
 import coverage_go
@@ -40,8 +45,7 @@ from site_header import site_header
 from site_core_links import consumer_links
 
 
-ROOT = Path(__file__).resolve().parent.parent
-SITE = ROOT / "site"
+SITE = ROOT / "website/site"
 SUITES = {
     "tcpip": ("TCP/IP", "Dual-stack packet and stream checks", "A TypeScript ZX client exercises lwIP 2.2.1 through Ziran’s packet interface. Independent checks inspect IPv4 and IPv6 headers, UDP checksums, TCP SYN retransmission, loopback data and close behavior. These selected tests use no external network and do not claim full RFC conformance."),
     "ip": ("IP addresses", "IPv4, IPv6 and CIDR notation", "Selected address grammar, rendering and prefix rules from RFCs 3986, 5952, 4291 and 4632. Six languages compare C99 literal parsing, canonical forms and prefix membership with Python ipaddress. This measures address notation only. It does not establish packet or transport conformance."),
@@ -117,11 +121,6 @@ SUITES.update({
             'Presentations and shared OpenDocument declarations. Reading slide content does not establish drawing or animation fidelity.'),
 })
 
-PY_LIB_SUITES = {
-    "re", "pathlib", "collections", "datetime", "struct",
-    "random", "requests", "numpy", "itertools", "argparse", "tkinter",
-}
-
 for name in PY_LIB_SUITES - {"tkinter"}:
     label, scope, _ = SUITES[name]
     SUITES[name] = (label, scope,
@@ -178,7 +177,7 @@ def python_library_examples(name):
     )
 
 
-SPREADSHEET_FORMATS = ('gnumeric', 'ods', 'xlsx')
+
 
 
 # One saved native run backs four independently filterable standards.
@@ -510,7 +509,7 @@ def render(refresh_all=True, *, seed_history=False, inventories_only=False):
         data = read_snapshot(name)
         suite, measured = data[name], data['measurements'][name]
         if seed_history and 'comparison' not in measured:
-            evidence_ui.previous_run(name, suite, measured, git)
+            evidence_ui.previous_run(name, suite, measured, website_git)
         saved_count = len(suite['features'])
         if not inventories_only and not expand_for_render(suite, measured, previous, catalog):
             continue
@@ -572,7 +571,7 @@ def date_kept_pages(kept):
     """Date every page whose numbers are older than the current sources."""
     reports = {'tests/coverage/databases/sqlite/results.json': ['sqlite'],
                'tests/coverage/databases/sqlite/extensions.json': ['sqlite-extensions'],
-               'site/assets/numerics.json': site_numerics.INFO,
+               'website/site/assets/numerics.json': site_numerics.INFO,
                'tests/coverage/dates/results.json': site_dates.TOTALS,
                'tests/benchmarks/coverage/windows.json': ['windows']}
     for report, message in site_evidence.stale.items():
@@ -585,489 +584,8 @@ def date_kept_pages(kept):
         print(f'Kept the committed {key} card and page: {message}')
         if not page.is_file():
             continue
-        day = git('log', '-1', '--format=%cs', '--', str(page.relative_to(ROOT)))
+        day = website_git('log', '-1', '--format=%cs', '--', str(page.relative_to(WEBSITE)))
         site_evidence.note(page, day, 'A newer report could not be verified.')
-
-
-def git(*args):
-    return subprocess.check_output(["git", *args], cwd=ROOT).decode().strip()
-
-
-def digest(path):
-    with path.open("rb") as source:
-        return hashlib.file_digest(source, "sha256").hexdigest()
-
-
-def javascript_inputs():
-    # Query the compiler's existing dependency target and preprocess the exact
-    # runner and its dynamically loaded HTML provider with their production flags.
-    runner_rule = ("coverage-javascript-inputs:\n"
-                   "\t@$(CC) -std=gnu11 -O2 -Isrc $(ZX_RUN_FLAGS) "
-                   "$(shell pkg-config --cflags libxml-2.0) -MM -MT coverage-javascript "
-                   "-DZX_DIRECT_CLIB modules/host/clib.c $(ZX_RUN_SRCS) $(ZX_POSIX_HOST)\n"
-                   "\t@$(CC) -std=gnu11 -O2 -Isrc $(ZX_RUN_FLAGS) -pthread -fPIC -shared "
-                   "$(shell pkg-config --cflags libxml-2.0) -MM -MG -MT coverage-javascript-html "
-                   "$(ZX_HTML_SRCS) src/ui/html/css_host.c $(ZX_DOM_CSS)\n"
-                   "\t@$(CC) $(COMPILER_FLAGS) -MM -MT coverage-javascript-native "
-                   "$(ZX_CORE) src/zx/execute.c src/zx/compiled.c src/zx/compiled_main.c $(ZX_POSIX_HOST)\n")
-    paths = set()
-    for args in (["make", "-s", "ziran-compiler-inputs"],
-                 ["make", "-s", "--eval=" + runner_rule, "coverage-javascript-inputs"]):
-        text = subprocess.check_output(args, cwd=ROOT, text=True)
-        for rule in text.replace("\\\n", " ").splitlines():
-            paths.update(shlex.split(rule.split(":", 1)[1]))
-    # The build makes this header of the page engine from JavaScript.
-    paths.remove("web-library.inc")
-    paths.update(str(path.relative_to(ROOT)) for path in (ROOT / "src/ui/html/library").glob("*.js"))
-    paths.add("tools/web-library.py")
-    # Read esbuild's actual input graph, including the pinned installed reference
-    # modules. No generated bundle or metafile is written to the checkout.
-    script = r"""
-      import {buildSync} from 'esbuild';
-      const options = {bundle:true, write:false, metafile:true, logLevel:'silent'};
-      const worker = buildSync({...options, entryPoints:['tests/coverage/conformance/execute.ts'], platform:'node', format:'esm'});
-      const reference = buildSync({...options, entryPoints:['tests/coverage/conformance/reference.cjs'], format:'iife'});
-      const engine262 = buildSync({...options, entryPoints:['tests/coverage/conformance/engine262.ts'], platform:'node', format:'esm'});
-      console.log(JSON.stringify([worker, reference, engine262].flatMap(build=>Object.keys(build.metafile.inputs)).filter(path=>path!=='<stdin>')));
-    """
-    paths.update(json.loads(subprocess.check_output(
-        ["node", "--input-type=module", "-e", script], cwd=ROOT, text=True)))
-    # Compiler dependency lists can spell the same header via multiple ../ paths.
-    return {os.path.normpath(path) for path in paths}
-
-
-def compiler_sources(name):
-    # Use the same preprocessor inputs as the package publisher. The compiler
-    # also opens the selected language's SDK files at program compile time.
-    rules = subprocess.check_output(["make", "-s", "--no-print-directory", "ziran-compiler-inputs"],
-                                    cwd=ROOT, text=True)
-    paths = set()
-    for rule in rules.replace("\\\n", " ").splitlines():
-        target, separator, sources = rule.partition(":")
-        if not separator or target != "ziran-compile":
-            raise ValueError(f"Invalid compiler dependency: {rule}")
-        paths.update(os.path.normpath(file) for file in shlex.split(sources))
-    # The portable Go compiler links the SDK HTML parser. Follow the actual
-    # includes, including the shared text implementation, without pulling in
-    # the separate DOM provider, host Go compiler or unrelated test programs.
-    if name in {'go', 'go-stdlib'}:
-        paths = {p for p in paths if p.startswith(('src/', 'modules/'))}
-    else:
-        paths = {p for p in paths if p.startswith("src/compiler/")}
-    if not any(p.startswith('src/compiler/') for p in paths):
-        raise ValueError("Missing compiler dependencies")
-    paths.add("src/compiler/tools/sources.list")
-    paths.update(directory_inputs(ROOT, "src/compiler/frontends/c99/include"))
-    if name == "java" or name in PY_LIB_SUITES:
-        paths.add("src/compiler/shared/jvm/tables.bin")
-    if name == "java":
-        paths.update({"src/compiler/frontends/java/archives.c", "src/compiler/frontends/java/numeric.c",
-                      "src/compiler/shared/jvm/calendar.c"})
-    return paths
-
-
-def python_library_sources(compiler):
-    # Imports resolve to packages, so freeze whole packages: those the compiler
-    # names itself and everything their manifests depend on. The compiler reads
-    # the same manifests, so there is no separate import list to maintain.
-    modules = ROOT / "modules"
-    named = set()
-    for path in compiler:
-        file = ROOT / path
-        if file.suffix in {".c", ".h"}:
-            text = file.read_text()
-            named.update(re.findall(r'"([\w-]+)/[\w./-]+"', text))
-            # SDK headers also include module headers by relative path.
-            named.update(re.findall(r'#include\s+"(?:\.\./)+modules/([\w-]+)/', text))
-    pending = [name for name in named if (modules / name / "zx-package.json").is_file()]
-    if "python" not in pending:
-        raise ValueError("The compiler sources name no Python library package")
-    yield from package_sources(pending)
-
-
-def package_sources(packages):
-    modules = ROOT / "modules"
-    pending = list(packages)
-    seen = set()
-    while pending:
-        package = pending.pop()
-        if package in seen:
-            continue
-        seen.add(package)
-        manifest = json.loads((modules / package / "zx-package.json").read_text())
-        pending.extend(name.removeprefix("ziran/") for name in manifest.get("dependencies", ())
-                       if name.startswith("ziran/"))
-        files = subprocess.check_output(["git", "-C", str(modules / package), "ls-files"], text=True)
-        yield from (f"modules/{package}/{file}" for file in files.splitlines()
-                    if not file.endswith(".md") and "tests" not in Path(file).parts)
-
-
-def directory_inputs(root, directory):
-    excluded = {'.git', '.kanban', 'build', 'node_modules', '__pycache__'}
-    for path in (root / directory).rglob('*'):
-        relative = path.relative_to(root)
-        if excluded.isdisjoint(relative.parts) and path.is_file():
-            yield str(relative)
-
-
-def capture(name):
-    paths = {"Makefile", "package.json", "package-lock.json", "ziran",
-             "tests/coverage/run.ts", "tests/coverage/compiler.ts", "tests/coverage/scoring.ts",
-             "tests/coverage/inventory.schema.json", "tests/coverage/README.md",
-             "scripts/site_coverage.py", "modules/crypto/sha256.h"}
-    directories = [f"tests/coverage/{name}"]
-    compiler = (compiler_sources(name) if name in {"c", "java", "python", "typescript", "go", "go-stdlib"}
-                or name in PY_LIB_SUITES else None)
-    if name in {'go', 'go-stdlib'}:
-        # The lowered Go programs also import these value operations at link time.
-        paths.update('modules/javascript/' + file for file in (
-            'zx-package.json', 'parents.c', 'string-number.c', 'operands.c', 'operators.c'))
-        paths.update(str(p.relative_to(ROOT)) for p in (ROOT / 'modules/javascript').glob('*.h'))
-    if name == "go-stdlib":
-        paths.update({"modules/bytes/bytes.c", "modules/bytes/bytes.c.d.ts", "modules/bytes/ziran_bytes.h"})
-        paths.update(f"modules/process/{file}" for file in ("streams.c", "system.c", "inspection.c", "facts.h", "arguments.h",
-            "file-host.h", "path-host.h", "command-host.c", "service.json", "descriptor-ops.h",
-            "child-host.h", "child-ops.h", "node-descriptors.c"))
-        paths.update(f"modules/json/{file}" for file in ("reader.c", "reader.c.d.ts", "reader.d.ts",
-            "reader.h", "tree.h", "strings.h", "scan.h", "bytes.h"))
-        paths.update({"modules/text/rope.h", "modules/text/encoding.h"})
-        paths.update({"tools/native-env", "tools/runner/register.c", "tools/runner/sources.py", "src/platform/posix/node-host.ts"})
-        paths.update(f"modules/time/{file}" for file in ("clock-host.c", "clock-host.h", "zone-file.h", "native.json",
-            "gregorian.h", "tzif.h", "zone.h", "instants.c", "clock.c", "clock.c.d.ts", "clock.d.ts"))
-        paths.update({"modules/math/special.c", "modules/math/special.h", "modules/math/ziran_bessel.h"})
-    if name == 'typescript' or (name == 'javascript' and (ROOT / 'tests/coverage/console.ts').exists()):
-        paths.update({'tests/coverage/console.ts', 'tests/coverage/web-engine.ts'})
-    if name in SPREADSHEET_FORMATS:
-        directories += ["tests/coverage/standards", "modules/gnumeric"]
-        paths.update({"modules/formula/decimal.h", "tools/native-env", "tools/compiler-cache.py"})
-        paths.update(f"modules/process/{file}" for file in
-                     ("native.json", "process.ts", "process.c", "arguments.h", "zx-package.json"))
-    if name == "ip":
-        paths.update({"tests/coverage/standards/run.ts", "tests/coverage/standards/lua-portable.ts", "tests/coverage/json/cases.ts", "tests/coverage/xml/cases.ts"})
-    if name in {"json", "xml"}:
-        directories += ["tests/coverage/standards", "tests/coverage/json"]
-    if name in {"ip", "json", "xml"}:
-        directories.append("modules/host")
-        paths.update({"tests/coverage/freeze.ts", "tests/coverage/native.ts",
-                      "tests/coverage/portable.ts", "tools/web/reader.c",
-                      "tools/native-env", "tools/compiler-cache.py"})
-    if name in {"ip", "tcpip"}:
-        paths.add("tests/coverage/network_inventories.py")
-    if name == "tcpip":
-        directories += ["modules/tcpip", "tools/runner"]
-    if name == "ip":
-        directories.append("modules/ip")
-    if name in {"json", "ip"}:
-        paths.add("modules/text/rope.h")
-        directories += ["modules/math", "modules/json", "tools/runner",
-                        "tools/web", "src/platform/web"]
-    if name in {"direct2d", "raylib", "raygui"}:
-        paths.add("tests/coverage/graphics.ts")
-    if name in {"raylib", "raygui"}:
-        directories.append("modules/raylib")
-        paths.update({"modules/bytes/binary.h", "modules/bytes/ziran_bytes.h", "modules/bytes/ieee754.h",
-                      "modules/crypto/digest32.h", "modules/crypto/ziran_crypto.h"})
-        paths.update({"modules/raster/encode.h", "modules/raster/gif.h", "modules/raster/truetype.h"})
-        paths.update("modules/zip/" + source for source in (
-            "archive.h", "codecs.c", "codecs.h", "deflate.c", "deflate.h"))
-        directories += ["tools/runner", "tools/web"]
-        paths.add("tools/native-env")
-    if name in {"raylib", "raygui", "javascript", "typescript", "react", "cui", "love", "mui", "x-charts"}:
-        # Browser probes load the installed driver at run time.
-        paths.update(str(p.relative_to(ROOT)) for p in
-                     (ROOT / "node_modules/playwright-core/lib").rglob("*") if p.is_file())
-        paths.add("node_modules/playwright-core/package.json")
-        paths.add("node_modules/playwright-core/index.js")
-    if name == "raylib":
-        directories += ["modules/audio", "modules/files"]
-        # The window provider includes the X11 device implementation directly.
-        paths.update({"src/platform/x11/gpu.c", "src/platform/x11/gpu.h", "src/platform/x11/present.h"})
-    if name == "raygui":
-        paths.update({"tests/coverage/raylib/run.ts", "tests/coverage/raylib/reference.py",
-                      "tests/coverage/raylib/browser.ts"})
-    if name == "direct2d":
-        directories.append("modules/direct2d")
-    if name == "java":
-        paths.update({"modules/time/gregorian.h", "tools/web/reader.mjs", "tools/web/reader.flags"})
-        # The Java archive helper includes both codec implementations directly.
-        paths.update("modules/zip/" + source for source in (
-            "archive.h", "codecs.c", "codecs.h", "deflate.c", "deflate.h"))
-        # Java reads module bindings and lazily links value helpers. Larger SDK
-        # probes also pull in operators and the RegExp implementation.
-        paths.update(str(p.relative_to(ROOT)) for p in (ROOT / "modules").glob("*/java.bindings"))
-        paths.update("modules/javascript/" + source for source in (
-            "zx-package.json", "parents.c", "string-number.c", "operands.c", "operators.c",
-            "regexp.c", "regexp-pattern.c"))
-        paths.update(str(p.relative_to(ROOT)) for p in (ROOT / "modules/javascript").glob("*.h"))
-        paths.update("modules/math/" + header for header in (
-            "bigint.h", "decimal.h", "digits.h", "ziran_bessel.h"))
-    if name == "python":
-        paths.update({"modules/csv/csv.c", "tools/runner/sources.py", "tools/runner/register.c", "tools/native-env"})
-        # Programs that need the C executor on the web run as a built page.
-        directories.extend(["tools/web", "modules/pcre2/ziran", "modules/pcre2/src"])
-        paths.update({"tests/zx-image/web_browser.mjs", "tests/coverage/web-engine.ts",
-                      "src/platform/window.h", "src/platform/image.h", "src/platform/image_file.h",
-                      "src/pcre2.c"})
-        paths.update({"modules/text/unicode.h", "modules/text/zx-package.json"})
-        paths.update({"modules/bytes/utf8.h", "modules/crypto/sha512.h"})
-        paths.update("modules/http/" + source for source in (
-            "service.json", "protocol.c", "protocol.h", "request.h", "validation.h", "curl.c"))
-        paths.update("modules/zip/" + source for source in (
-            "archive.h", "codecs.c", "codecs.h", "deflate.c", "deflate.h"))
-        paths.update("modules/process/" + source for source in (
-            "arguments.h", "command-host.c", "command-web.ts", "file-host.h", "service.json"))
-        paths.update(python_library_sources(compiler))
-    if name == "javascript":
-        directories += ["tests/coverage/conformance", "modules/javascript"]
-        # JavaScript consumes the shared behavior tables and the independent
-        # reference emitter. The portable API worker also hosts DOM programs.
-        paths.update(str(p.relative_to(ROOT)) for p in (ROOT / "tests/coverage/typescript").glob("*.ts"))
-        paths.update({"tests/coverage/portable.ts", "node_modules/playwright-core/browsers.json",
-                      "node_modules/typescript-reference/package.json", "node_modules/typescript-reference/lib/tsc.js"})
-    if name in {"html", "react", "typescript", "cui", "love", "mui", "x-charts"}:
-        # The compiler builds the shared parser through src/ui/html wrappers.
-        directories.append("modules/text/html")
-    if name in {"cui", "love", "mui", "x-charts"}:
-        paths.update({"tests/coverage/freeze.ts", "tests/coverage/native.ts"})
-    if name in {"react", "typescript", "cui", "love", "mui", "x-charts"}:
-        paths.add("node_modules/playwright-core/browsers.json")
-    if name == "typescript":
-        paths.update(["tests/coverage/conformance/adapter.ts", "tests/coverage/conformance/sources.json"])
-        # TypeScript also compiles the original sources of the JavaScript API fixtures.
-        paths.update(str(p.relative_to(ROOT)) for p in (ROOT / "tests/coverage/javascript").glob("*.ts"))
-    if name in {"typescript", "javascript"}:
-        # Both compilers load the ECMAScript library and its transitive C99
-        # imports when lowering user programs, after building the host tools.
-        paths.update(package_sources(["javascript"]))
-        paths.update({"tools/web/reader.mjs", "tools/web/reader.flags"})
-        directories.append("src/compiler/frontends/c99/include")
-        paths.update({"tests/coverage/conformance/corpus.py", "tools/native-env",
-                      "tools/runner/register.c", "tools/runner/sources.py"})
-        paths.update(f"modules/time/{file}" for file in ("native.json", "clock-host.c", "clock-host.h",
-                                                        "zone-file.h", "tzif.h"))
-    if name in {"c", "java", "go", "go-stdlib", "kotlin", "python", "raylib", "raygui", "direct2d", "typescript", "javascript"}:
-        paths.add("tests/coverage/freeze.ts")
-        if name in {"go", "go-stdlib", "kotlin"}:
-            paths.add("tests/coverage/grammar.ts")
-    if name in {"c", "java", "go", "go-stdlib", "kotlin", "python", "raylib", "raygui", "direct2d", "typescript", "javascript"}:
-        paths.add("tools/web/reader.c")
-    if name in {"c", "java", "go", "go-stdlib", "kotlin", "python", "raylib", "raygui", "direct2d", "typescript"}:
-        paths.add("tests/coverage/portable.ts")
-    if name in {"c", "java", "go", "go-stdlib", "kotlin", "python", "raylib", "raygui", "direct2d", "typescript", "javascript", "three"}:
-        paths.update({"tests/coverage/native.ts", "zx-runtime/portable.mk", "zx-runner/desktop.mk"})
-    if name in {"c", "java", "go", "go-stdlib", "kotlin", "python", "raylib", "raygui", "direct2d", "typescript", "javascript", "html"}:
-        paths.add("tools/compiler-cache.py")
-        paths.update(f"modules/host/{file}" for file in ("services.c", "services.h", "c_service.c", "c_service.h"))
-    if name == "c":
-        paths.update({"tests/coverage/python/providers.c", "tools/native-env",
-                      "tools/runner/register.c", "tools/runner/sources.py"})
-        for module in ("process", "host", "time"):
-            paths.update(str(p.relative_to(ROOT)) for p in (ROOT / "modules" / module).iterdir()
-                         if p.suffix in {".c", ".h"} or p.name == "native.json")
-    if name == "html":
-        paths.update({"tests/coverage/freeze.ts", "tests/coverage/native.ts", "modules/ip/ip.h",
-                      "tools/runner/register.c", "tools/runner/sources.py"})
-        # Temporal uses the shared native module provider beside the HTML host.
-        for module in ("math", "json", "host", "lua", "time"):
-            paths.update(str(p.relative_to(ROOT)) for p in (ROOT / "modules" / module).iterdir()
-                         if p.suffix in {".c", ".h"} or p.name == "native.json")
-    if name in {"html", "css"}:
-        paths.add("tests/coverage/refresh.py")
-    if name == "css":
-        directories += ["src/ui/css"]
-        paths.update(["src/app.h", "src/bundle_format.h", "src/numeric_text.h"])
-    elif name in {"marked", "xterm"}:
-        paths.update(str(p.relative_to(ROOT)) for p in (ROOT / "src").glob("*.h"))
-        directories += ["src/compiler", "src/zx", "src/platform/posix", "src/ui/html",
-                        "modules/text", "modules/host"]
-        paths.update(["tools/compiler-cache.py", "node_modules/typescript/lib/typescript.js"])
-        if name == "marked":
-            paths.add("tests/coverage/lua/native.ts")
-            paths.update(f"node_modules/marked/{file}" for file in
-                         ("package.json", "lib/marked.d.ts", "lib/marked.esm.js"))
-        else:
-            directories.append("modules/terminal")
-            paths.update(["modules/ui/components.h", "node_modules/@xterm/xterm/css/xterm.css",
-                          "node_modules/@xterm/xterm/src/common/InputHandler.ts",
-                          "node_modules/@xterm/xterm/src/common/data/Charsets.ts"])
-            for package in ("xterm", "headless"):
-                directory = f"node_modules/@xterm/{package}"
-                manifest = json.loads((ROOT / directory / "package.json").read_text())
-                paths.update(f"{directory}/{file}" for file in
-                             ("package.json", manifest["main"], manifest["types"]))
-    elif name == "txt":
-        paths.update(f"modules/text/{p.name}" for p in (ROOT / "modules/text").iterdir()
-                     if p.suffix in {".h", ".c", ".ts", ".json"})
-        paths.add("src/compiler/frontends/c99/include/ziran_value.h")
-    elif name == "three":
-        directories.append("src/platform/posix")
-        paths.update(str(p.relative_to(ROOT)) for p in (ROOT / "src").glob("*.h"))
-        directories += ["src/compiler", "src/zx", "src/ui/html", "modules/three", "modules/host"]
-        paths.update(f"modules/math/{header}" for header in (
-            "random.h", "ziran_math.h", "ziran_rotation3.h", "ziran_vector.h", "ziran_vector3.h"))
-        paths.update(["modules/ui/components.h", "modules/color/ziran_color.h", "tools/compiler-cache.py",
-                      "node_modules/three/build/three.module.js", "node_modules/three/build/three.core.js"])
-    elif name in {"react", "react-native", "mui", "x-charts", "cui"}:
-        paths.add("tools/compiler-cache.py")
-        paths.update(str(p.relative_to(ROOT)) for p in (ROOT / "src").glob("*.h"))
-        directories += ["src/compiler", "src/zx",
-                        "src/platform/web", "src/ui/html", "tools/web",
-                        "modules/host"]
-        if name == "cui":
-            directories.append("modules/cui")
-        else:
-            paths.add("modules/ui/components.h")
-            directories += ["tests/coverage/components", "modules/react"]
-        if name == "x-charts":
-            directories.append("modules/charts")
-            paths.add("node_modules/@mui/x-charts/index.mjs")
-        if name == "mui":
-            directories.append("modules/mui")
-            paths.add("node_modules/@mui/material/index.mjs")
-        if name == "react-native":
-            directories.append("src/platform/x11")
-            paths.add("tests/coverage/compatibility/exports.json")
-    elif name == "pascalscript":
-        paths.update({"tools/compiler-cache.py", "tools/runner/sources.py", "tools/runner/register.c"})
-        directories += ["src/compiler", "src/zx", "src/platform/posix", "modules/host"]
-    elif name in {"ip", "tcpip", "java", "go", "go-stdlib", "kotlin", "python", "raylib", "raygui", "direct2d"}:
-        paths.update(str(p.relative_to(ROOT)) for p in (ROOT / "src").glob("*.h"))
-        directories += ["src/compiler", "src/zx", "src/ui/html", "src/platform/posix",
-                        "src/platform/web", "modules/host"]
-    elif name in PY_LIB_SUITES:
-        if name in {"pathlib", "numpy", "argparse"}:
-            paths.update({"tests/coverage/python/providers.c", "modules/time/clock-host.c",
-                          "modules/process/command-host.c"})
-        paths.update({"modules/bytes/utf8.h", "modules/crypto/sha512.h"})
-        paths.update({"modules/text/unicode.h", "modules/text/zx-package.json"})
-        paths.update(python_library_sources(compiler))
-        paths.update(str(p.relative_to(ROOT)) for p in (ROOT / "src").glob("*.h"))
-        paths.update(["tests/coverage/native.ts", "tests/coverage/freeze.ts",
-                      "tests/coverage/portable.ts", "tools/native-env"])
-        directories += ["tests/coverage/pylibs", "src/compiler", "src/zx",
-                        "src/ui/html", "src/platform/posix", "modules/host", "modules/lua"]
-        if name == "requests":
-            directories += ["tools/runner", "modules/http"]
-    elif name == "libgdx":
-        paths.update({"examples/gdx/Catch.java", "tools/compiler-cache.py",
-                      "tests/coverage/portable.ts", "tools/native-env"})
-        paths.update(str(p.relative_to(ROOT)) for p in (ROOT / "src").glob("*.h"))
-        directories += ["src/compiler", "src/zx", "src/ui/html", "src/platform/posix",
-                        "src/platform/web", "tools/web", "modules/bytes",
-                        "modules/math", "modules/ui", "modules/gdx", "modules/host"]
-    elif name == "love":
-        paths.discard("tests/coverage/README.md")
-        paths.update({"tests/coverage/raylib/drop.c", "tools/private-display",
-                      "tools/compiler-cache.py", "tools/native-env"})
-        paths.update(str(p.relative_to(ROOT)) for p in (ROOT / "src").glob("*.h"))
-        directories += ["src/zx", "src/compiler", "src/platform/web", "tools/web",
-                        "modules/love", "modules/math", "modules/audio", "modules/lua", "modules/json",
-                        "modules/files", "modules/host", "modules/raster",
-                        "modules/bytes", "modules/zip", "modules/crypto", "src/ui/html"]
-    elif name == "javascript":
-        paths.update(javascript_inputs())
-    elif name == "lua":
-        paths.update({'zx-runtime/portable.mk', 'zx-runner/desktop.mk', 'tools/compiler-cache.py'})
-        paths.update({'tools/native-env', 'tools/runner/register.c', 'tools/runner/sources.py'})
-        directories += ['modules/lua', 'modules/math', 'modules/text', 'modules/json']
-        # Pure Lua links the compiler and non-UI runtime, not native UI layout.
-        # Keep the HTML parser because it is part of the compiler executable,
-        # and the host module because the production ZX runner links it.
-        paths.update(str(p.relative_to(ROOT)) for p in (ROOT / "src").glob("*.h"))
-        directories += ["src/compiler", "src/zx", "src/platform/posix",
-                        "src/platform/web", "src/ui/html", "tools/web",
-                        "modules/host"]
-    else:
-        directories += ["src"]
-    if name in {"cui", "love", "mui", "x-charts"}:
-        # These apps use the browser DOM. The compiler links HTML_DOCUMENT_SRCS,
-        # while dom.c and its private headers belong to the separate zx-html.so.
-        directories.remove("src/ui/html")
-        paths.update(p for p in directory_inputs(ROOT, "src/ui/html")
-                     if not re.fullmatch(r"src/ui/html/(?:dom\w*\.[ch]|css_host\.c|provider\.c)", p))
-        # The web engine always links the JSON host (tools/web/natives.ts).
-        if "modules/json" not in directories:
-            directories.append("modules/json")
-    if name in {'go', 'go-stdlib'}:
-        directories.remove('src/ui/html')  # compiler_sources includes the linked parser
-    for directory in directories:
-        if compiler is None or directory != "src/compiler":
-            paths.update(directory_inputs(ROOT, directory))
-    if compiler is not None:
-        paths = {p for p in paths if not p.startswith("src/compiler/")} | compiler
-    if name in {"mui", "x-charts"}:
-        # The browser probes import React and React DOM. The separate native
-        # entry and its private headers are compiled only for React Native.
-        paths = {p for p in paths if not re.fullmatch(
-            r"modules/react/native(?:\.c|\.d\.ts|\.css|_\w+\.h)", p)}
-    if name in {"ip", "tcpip", "re", "requests"}:
-        # These programs are headless. ZX_RUN_SRCS links timers, while the
-        # other UI implementations belong to ZX_WINDOW_SRCS and web views.
-        # Retain headers, including headers used by the native linker.
-        paths = {p for p in paths if not p.startswith("src/zx/ui/")
-                 or not p.endswith(".c") or p == "src/zx/ui/timers.c"}
-    if name in {"love", "lua"}:
-        paths = {p for p in paths if not p.startswith("src/zx/ui/")}
-        if name == "lua":
-            paths.add("src/zx/ui/timers.c")
-    return capture_inputs(name, paths)
-
-
-def capture_inputs(name, paths):
-    commit = git("rev-parse", "HEAD")
-    compiler = {}
-    origins = {}
-    if any(path.startswith("src/compiler/") for path in paths):
-        compiler = validation.pinned_files("src/compiler", git("rev-parse", commit + ":src/compiler"))
-    modified = set(git("diff", commit, "--name-only").splitlines())
-    tracked = set(git("ls-files").splitlines())
-    inputs = []
-    modules = {}
-    for p in sorted(paths):
-        if p.startswith("src/compiler/"):
-            file = ROOT / p
-            data = file.read_bytes()
-            item = dict(path=p, sha256=hashlib.sha256(data).hexdigest(), modified=True, tracked=p in compiler)
-            if p in compiler:
-                repo, pin, relative, mode, oid = compiler[p]
-                # Compare the same bytes we captured, even if a checkout moved past its pin.
-                blob = hashlib.sha1(f"blob {len(data)}\0".encode(), usedforsecurity=False)
-                blob.update(data)
-                live_mode = "100755" if file.stat().st_mode & 0o100 else "100644"
-                if not file.is_symlink() and mode == live_mode and blob.hexdigest() == oid:
-                    if repo not in origins:
-                        origins[repo] = git("-C", repo, "remote", "get-url", "origin").removesuffix(".git")
-                    origin = origins[repo]
-                    if not origin.startswith("https://git.waozi.xyz/"):
-                        raise ValueError(f"Unexpected compiler origin: {origin}")
-                    item.update(modified=False, source_url=f"{origin}/src/commit/{pin}/{relative}")
-            inputs.append(item)
-            continue
-        item = {"path": p, "sha256": digest(ROOT / p),
-                "modified": p in modified or p not in tracked, "tracked": p in tracked}
-        parts = Path(p).parts
-        if len(parts) > 2 and parts[0] == "modules":
-            module = ROOT / parts[0] / parts[1]
-            relative = str(Path(*parts[2:]))
-            if module not in modules:
-                def module_git(*args):
-                    return subprocess.check_output(["git", "-C", str(module), *args]).decode().strip()
-                modules[module] = {
-                    "changes": set(module_git("diff", "HEAD", "--name-only").splitlines()),
-                    "tracked": set(module_git("ls-files").splitlines()),
-                    "origin": module_git("remote", "get-url", "origin").removesuffix(".git"),
-                    "commit": module_git("rev-parse", "HEAD"),
-                }
-            metadata = modules[module]
-            module_tracked = relative in metadata["tracked"]
-            item.update(modified=relative in metadata["changes"] or not module_tracked, tracked=module_tracked)
-            if not item["modified"]:
-                origin = metadata["origin"]
-                if not origin.startswith("https://git.waozi.xyz/"):
-                    raise ValueError(f"Unexpected module origin: {origin}")
-                item["source_url"] = f'{origin}/src/commit/{metadata["commit"]}/{relative}'
-        inputs.append(item)
-    return {"suite": name, "commit": commit, "inputs": inputs}
 
 
 def inventory_reference(name, suite):
@@ -2537,163 +2055,31 @@ def section(name, suite, measured, *, grammar=None, packages=None):
     </section>'''
 
 
-def python_uses_input_engine(results, inputs):
-    """Match the selected programs' Stdin headers in tests/coverage/python/verify.ts."""
-    # Historical input reports also require the full engine evidence.
-    if any(row["feature"] == "builtin.input" for row in results):
-        return True
-    programs = {row["id"].removesuffix("-" + row["feature"]) for row in results if "id" in row}
-    hashes = {item["path"]: item["sha256"] for item in inputs}
-    for name in sorted(programs):
-        path = "tests/coverage/python/programs/" + name
-        if not re.fullmatch(r"[\w.-]+\.py", name) or path not in hashes:
-            raise ValueError("Missing captured Python program")
-        source = (ROOT / path).read_bytes()
-        if hashlib.sha256(source).hexdigest() != hashes[path]:
-            raise ValueError(f"Python program differs from frozen input: {name}")
-        lines = source.decode("utf8").splitlines()
-        if len(lines) > 1 and lines[1].startswith("# Stdin: "):
-            stdin = json.loads(lines[1].removeprefix("# Stdin: "))
-            if not isinstance(stdin, str):
-                raise ValueError("Stdin must be a JSON string")
-            if stdin:
-                return True
-    return False
-
-
-def validated_capture(suite):
-    measurement = suite.get("measurement")
-    if measurement is None:
-        return None
-    expected_artifacts = {
-        "lua": {"compiler", "runner", "zx-modules.so", "reference", "web_module", "web_wasm", "web_bridge", "native_host", "native_runtime", "native", "expected"},
-        **{name: {"compiler", "runner", "worker", "reference", "native_runtime", "native_headers", "zx-modules.so"}
-           for name in PY_LIB_SUITES},
-        "requests": {"compiler", "runner", "worker", "reference", "native_runtime", "native_headers", "zx-http.so", "zx-modules.so"},
-        "ip": {"compiler", "runner", "worker", "reference", "native_runtime", "native_headers", "zx-modules.so", "lua_worker", "lua_module", "lua_wasm"},
-        "json": {"compiler", "runner", "worker", "reference", "native_runtime", "native_headers", "zx-modules.so", "lua_worker", "lua_module", "lua_wasm"},
-        "xml": {"compiler", "reference"},
-        **{name: {"compiler", "reference"} for name in ("cui", "love", "mui", "x-charts")},
-        "html": {"compiler", "runner", "zx-html.so", "zx-modules.so", "input_probe", "markup_probe", "reference"},
-        "javascript": {"compiler", "runner", "worker", "reference", "engine262", "native_runtime",
-                       "native_headers", "zx-html.so", "web_worker", "web_module", "web_wasm"},
-        "python": {"compiler", "runner", "worker", "reference", "native_runtime", "native_headers", "zx-http.so"},
-        "raygui": {"compiler", "runner", "worker", "reference", "native_runtime", "native_headers"},
-        "raylib": {"compiler", "runner", "worker", "reference", "native_runtime", "native_headers"},
-        "direct2d": {"compiler", "runner", "worker", "reference", "native_runtime", "native_headers"},
-        "c": {"compiler", "runner", "worker", "reference", "native_runtime", "native_headers"},
-        "go": {"compiler", "runner", "worker", "reference", "native_runtime", "native_headers"},
-        "go-stdlib": {"compiler", "runner", "worker", "reference", "native_runtime", "native_headers"},
-        "kotlin": {"compiler", "runner", "worker", "reference", "native_runtime", "native_headers"},
-        "java": {"compiler", "runner", "worker", "reference", "native_runtime", "native_headers"},
-        "typescript": {"compiler", "runner", "worker", "reference", "native_runtime", "native_headers"},
-        "three": {"compiler", "runner", "module", "image", "reference", "native_runtime", "native_headers"},
-    }.get(suite["name"])
-    if suite["name"] == "javascript":
-        inputs = {item["path"] for item in measurement.get("capture", {}).get("inputs", [])}
-        if "tools/runner/register.c" in inputs:
-            expected_artifacts.add("zx-modules.so")
-        if "modules/javascript/temporal.c" in inputs:
-            expected_artifacts.add("library_worker")
-        if "tests/coverage/javascript/api-worker.ts" in inputs:
-            expected_artifacts.add("api_worker")
-        if any(row["id"].startswith("api/") for row in suite["results"]):
-            expected_artifacts.update({"library_worker", "library_programs"})
-            required = {"tests/coverage/javascript/library.ts", "tests/coverage/typescript/programs.ts",
-                        "tests/coverage/typescript/oracle.ts", "tests/coverage/portable.ts"}
-            if not required <= inputs:
-                raise ValueError("Missing JavaScript API measurement inputs")
-    if suite["name"] in {"javascript", "typescript", "java"} and any(
-            row["path"] == "tools/web/reader.mjs" for row in measurement.get("capture", {}).get("inputs", [])):
-        expected_artifacts.add("image_reader")
-    if suite["name"] == "c" and any(item["path"] == "tests/coverage/python/providers.c"
-            for item in measurement.get("capture", {}).get("inputs", [])):
-        expected_artifacts.add("zx-process.so")
-    if suite["name"] == "python":
-        # Input fixtures use the bundled web engine. Older captures and runs
-        # limited to other fixtures did not build these three artifacts.
-        inputs = {item["path"] for item in measurement.get("capture", {}).get("inputs", [])}
-        if "tests/coverage/python/providers.c" in inputs:
-            expected_artifacts.add("python_host")
-        if "modules/process/command-host.c" in inputs:
-            expected_artifacts.add("zx-process.so")
-        if "tools/runner/register.c" in inputs:
-            expected_artifacts.update({"zx-modules.so", "zx-html.so"})
-        if "tests/coverage/web-engine.ts" in inputs and python_uses_input_engine(
-                suite["results"], measurement["capture"]["inputs"]):
-            expected_artifacts.update({"web_worker", "web_module", "web_wasm"})
-    if suite["name"] == "go-stdlib" and any(item["path"] == "modules/process/node-descriptors.c"
-            for item in measurement.get("capture", {}).get("inputs", [])):
-        expected_artifacts.add("descriptors.node")
-    if suite["name"] == "go-stdlib" and any(item["path"] == "modules/process/system.c"
-            for item in measurement.get("capture", {}).get("inputs", [])):
-        expected_artifacts.add("zx-process.so")
-    if suite["name"] == "go-stdlib" and any(item["path"] == "modules/time/instants.c"
-            for item in measurement.get("capture", {}).get("inputs", [])):
-        expected_artifacts.add("zx-modules.so")
-    if suite["name"] == "typescript":
-        # Use the frozen build inputs to identify older runs. A missing artifact
-        # must never downgrade a measurement to an earlier set of requirements.
-        inputs = {item["path"] for item in measurement.get("capture", {}).get("inputs", [])}
-        if "tests/coverage/web-engine.ts" in inputs or "tools/native-env" in inputs:
-            expected_artifacts.update({"web_worker", "web_module", "web_wasm"})
-        if "tools/native-env" in inputs:
-            expected_artifacts.add("zx-html.so")
-        if "tools/runner/register.c" in inputs:
-            expected_artifacts.add("zx-modules.so")
-    if suite["name"] == "ip":
-        for language in ("typescript", "javascript", "java", "c"):
-            if language + "_wasm" in measurement.get("artifacts", {}):
-                expected_artifacts.update(language + suffix for suffix in ("_worker", "_module", "_wasm"))
-    if suite["name"] in {"ip", "json"} and "python_wasm" in measurement.get("artifacts", {}):
-        expected_artifacts |= {"python_worker", "python_module", "python_wasm"}
-    if suite["name"] == "raygui" and any(
-            "browser" in result.get("backends", {}) for result in suite["results"]):
-        expected_artifacts |= {"browser_worker", "controls_image", "controls_web_html",
-                               "controls_web_js", "controls_web_image"}
-    if suite["name"] == "raylib" and any(
-            "browser" in result.get("backends", {}) for result in suite["results"]):
-        expected_artifacts |= {
-            "audio_provider", "audio_browser_worker", "audio_image", "audio_web_html",
-            "audio_web_js", "audio_web_image", "audio_web_module", "audio_web_wasm"}
-    if suite["name"] == "raylib":
-        if any(result["id"].startswith("cases.c-") and "browser" in result.get("backends", {})
-               for result in suite["results"]):
-            expected_artifacts |= {"graphics_image", "graphics_web_html", "graphics_web_js",
-                                   "graphics_web_image"}
-        for program in ("window", "managed", "borderless"):
-            if any(result["id"].startswith(f"{program}.c-") for result in suite["results"]):
-                expected_artifacts.add("window_provider")
-                expected_artifacts.update(f"{program}_{suffix}" for suffix in
-                                          ("image", "web_html", "web_js", "web_image"))
-    if (expected_artifacts is None
-            or measurement.get("validated_before_and_after_freeze") is not True
-            or measurement.get("artifacts_stable") is not True
-            or set(measurement.get("artifacts", {})) != expected_artifacts
-            or not all(re.fullmatch("[a-f0-9]{64}", value) for value in measurement["artifacts"].values())):
-        raise ValueError("Invalid frozen coverage measurement")
-    capture = measurement["capture"]
-    canonical = json.dumps(capture, separators=(",", ":"), ensure_ascii=False).encode()
-    if hashlib.sha256(canonical).hexdigest() != measurement.get("capture_sha256"):
-        raise ValueError("Frozen capture digest mismatch")
-    if (capture.get("suite") != suite["name"] or not capture.get("inputs")
-            or len({item["path"] for item in capture["inputs"]}) != len(capture["inputs"])
-            or not all(re.fullmatch("[a-f0-9]{64}", item["sha256"]) for item in capture["inputs"])):
-        raise ValueError("Invalid frozen source inputs")
-    if suite["name"] in {"javascript", "typescript"}:
-        # Older captures predate the shared SDK import inventory. Once both
-        # kinds are captured, omitting the digest must not bypass the check.
-        paths = {item["path"] for item in capture["inputs"]}
-        required = {"modules/javascript/parents.c", "src/compiler/frontends/c99/include/math.h"}
-        if required <= paths or "frozen_imports_sha256" in measurement:
-            if not required <= paths:
-                raise ValueError("Missing ECMAScript SDK imports")
-            validation.verified_sdk_imports(suite, capture)
-    if suite["name"] == "java" and ("image_reader" in expected_artifacts or "frozen_imports_sha256" in measurement):
-        if "image_reader" not in expected_artifacts:
-            raise ValueError("Missing Java image reader")
-        validation.verified_sdk_imports(suite, capture)
-    return capture
+def validate_publication(report):
+    # Called before registry credentials are read. No network access is needed.
+    suites = report['suites']
+    if (len(suites) != len(SUITES) or {s['name'] for s in suites} != set(SUITES)
+            or report['commit'] != git('rev-parse', 'HEAD')):
+        raise ValueError('Incomplete coverage or stale checkout')
+    for suite in suites:
+        name = suite['name']
+        if suite['summary'].get('backends', {}) != validation.backends(suite):
+            raise ValueError(f'{name}: backend totals disagree with observations')
+        if name in validation.UI_REPORTS:
+            validation.validate_scores(suite)
+        elif name in validation.FRONTENDS:
+            frozen = validated_capture(suite)
+            if name in validation.FROZEN and not frozen:
+                raise ValueError(f'{name}: missing frozen artifacts')
+            if frozen:
+                validation.validate(report, suite, frozen, capture(name))
+            else:
+                # Live CLI runners have no artifact freeze. Only its
+                # behavior scores can be checked against the clean publish tree.
+                validation.validate_scores(suite)
+        else:
+            inventory = json.loads((ROOT / 'tests/coverage' / name / 'inventory.json').read_text())
+            validation.validate_inventory(suite, inventory)
 
 
 def update_documents(report_path, only=None):
@@ -2764,9 +2150,6 @@ def main():
     rebuild.add_argument("--keep-stale", action="store_true",
                          help="Website build: keep the last verified numbers of an outdated report, with their date")
     rebuild.add_argument("--seed-history", action="store_true", help="Compare each suite with its previous published run")
-    before = commands.add_parser("capture", help="Capture inputs immediately before running a suite")
-    before.add_argument("suite", choices=SUITES)
-    before.add_argument("--output", type=Path, required=True)
     platform = commands.add_parser('platform', help='Refresh one platform from saved measurements')
     platform.add_argument('name', help='Platform inventory name, for example android')
     documents = commands.add_parser("documents", help="Refresh reader pages from coverage:documents")
@@ -2779,12 +2162,7 @@ def main():
     after.add_argument("--runtime-revision", nargs=2, action="append", metavar=("RUNTIME", "COMMIT"),
                        help="Verify an archived library run against a published runtime commit")
     args = parser.parse_args()
-    if args.command == "capture":
-        if args.output.resolve().is_relative_to(ROOT):
-            parser.error("Write measurement inputs outside the checkout")
-        args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(json.dumps(capture(args.suite), indent=2) + "\n")
-    elif args.command == 'platform':
+    if args.command == 'platform':
         catalog = saved_cards()
         entry = next((row for row in site_compatibility.platform_inventories() if row[0] == args.name), None)
         if entry is None:

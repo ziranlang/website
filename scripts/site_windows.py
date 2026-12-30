@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import site_evidence
 
-ROOT = Path(__file__).resolve().parents[1]
+from site_paths import SDK as ROOT
 SUITE = ROOT / 'tests/coverage/compatibility'
 REPORT = ROOT / 'tests/benchmarks/coverage/windows.json'
 SOURCE = 'https://git.waozi.xyz/ziran/ziran/src/branch/master/tests'

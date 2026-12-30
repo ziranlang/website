@@ -660,7 +660,7 @@ def explore_examples(work: Path, write=False):
             if write:
                 path.write_bytes(data)
             elif not path.exists() or path.read_bytes() != data:
-                raise SystemExit(f'Stale compiler example: {path}; run scripts/site_zx_examples.py --write-explore')
+                raise SystemExit(f'Stale compiler example: {path}; run website/scripts/site_zx_examples.py --write-explore')
 
 
 def appendix(vector, write_explore=False):
@@ -683,7 +683,7 @@ def appendix(vector, write_explore=False):
         if rejection.returncode == 0:
             raise SystemExit('The reference-vector reject case was accepted')
         reader = work / 'descriptor-index'
-        subprocess.run(['cc', '-std=c99', '-I', PUBLIC, ROOT / 'scripts/site_zx_descriptors.c',
+        subprocess.run(['cc', '-std=c99', '-I', PUBLIC, ROOT / 'website/scripts/site_zx_descriptors.c',
                         '-o', reader], check=True)
         hello = Page('hello.zx', *images['hello.zx'], reader)
         guest = Page('guest.zx', *images['guest.zx'], reader)

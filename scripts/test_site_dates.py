@@ -4,7 +4,7 @@ from collections import Counter
 import re
 import unittest
 
-import site_coverage as coverage
+import site_reports as coverage
 import site_dates as dates
 
 

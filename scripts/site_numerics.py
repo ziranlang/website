@@ -5,8 +5,8 @@ import json
 from pathlib import Path
 import site_evidence
 
-ROOT = Path(__file__).resolve().parents[1]
-ASSET = ROOT / 'site/assets/numerics.json'
+from site_paths import SDK as ROOT
+ASSET = ROOT / 'website/site/assets/numerics.json'
 IEEE = 'https://standards.ieee.org/ieee/754/6210/'
 C99 = 'https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1256.pdf'
 INFO = {
@@ -46,7 +46,7 @@ def validate(data):
     for path, digest in data['inputs'].items():
         source = (ROOT / path).resolve()
         if not source.is_relative_to(ROOT) or not source.is_file() or hashlib.sha256(source.read_bytes()).hexdigest() != digest:
-            site_evidence.changed('site/assets/numerics.json', f'Rerun python3 tests/coverage/numerics/run.py after changes to {path}')
+            site_evidence.changed('website/site/assets/numerics.json', f'Rerun python3 tests/coverage/numerics/run.py after changes to {path}')
     return results
 
 

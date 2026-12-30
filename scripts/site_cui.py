@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 
 from site_gallery import ASSETS, CUI_REFERENCE, ROOT, Gallery, compile_preview, gallery_runtimes, language_examples, slug, source_panel
 
-TEMPLATES = ROOT / 'scripts/cui'
+TEMPLATES = ROOT / 'website/scripts/cui'
 EXAMPLES = ROOT / 'examples/cui-gallery/examples.tsx'
 CATEGORIES = {
     'Surface': 'Create a drawing surface and mount it in a Ziran view.',

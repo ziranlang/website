@@ -4,7 +4,7 @@ from functools import lru_cache
 import json
 from pathlib import Path
 
-COVERAGE = Path(__file__).resolve().parents[1] / 'tests/coverage'
+COVERAGE = Path(__file__).resolve().parents[2] / 'tests/coverage'
 CORPORA = {
     **dict.fromkeys(('test262', 'async', 'parse', 'throws'), ('javascript', 'test/')),
     **dict.fromkeys(('typescript', 'ts-corpus', 'diagnostics'), ('typescript', 'tests/cases/conformance/')),

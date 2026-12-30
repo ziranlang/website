@@ -10,7 +10,7 @@ import unittest
 from unittest.mock import Mock
 
 import site_compatibility as compatibility
-import site_coverage as site
+import site_reports as site
 import site_ndk
 import site_windows
 

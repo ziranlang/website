@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 from site_gallery import ASSETS, ROOT, Gallery, compile_preview, gallery_runtimes, language_examples, slug, source_panel
 
 EXAMPLES = ROOT / 'examples/material-gallery'
-TEMPLATES = ROOT / 'scripts/mui'
+TEMPLATES = ROOT / 'website/scripts/mui'
 CATEGORIES = {
     'Inputs': ('Buttons, selection controls and text fields.', 'M5 4v7m0 4v5M12 4v3m0 4v9M19 4v9m0 4v3M2 11h6v4H2zM9 7h6v4H9zM16 13h6v4h-6z'),
     'Data display': ('Tables, lists, avatars and typography.', 'M3 4h18v16H3zM3 9h18M3 14h18M10 9v11'),

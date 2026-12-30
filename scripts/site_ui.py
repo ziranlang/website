@@ -104,7 +104,7 @@ def live_frameworks() -> set[str]:
             raise SystemExit('the preview check server did not start')
         pages = [page for _, page in PREVIEW_PAGES.values()]
         check = subprocess.run(
-            ['node', str(ROOT / 'scripts/ui_preview_check.mjs'), base, *pages],
+            ['node', str(ROOT / 'website/scripts/ui_preview_check.mjs'), base, *pages],
             capture_output=True, text=True)
         if check.returncode != 0:
             raise SystemExit(f'preview render check failed: {check.stderr.strip() or check.stdout.strip()}')

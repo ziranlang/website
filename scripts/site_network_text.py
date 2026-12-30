@@ -6,8 +6,8 @@ from pathlib import Path
 import re
 import subprocess
 
-ROOT = Path(__file__).resolve().parents[1]
-ASSET = ROOT / 'site/assets/network-text.json'
+from site_paths import SDK as ROOT
+ASSET = ROOT / 'website/site/assets/network-text.json'
 GROUPS = {'networking': ('wire', 'web-protocols', 'network-peers', 'international-hosts'), 'text': ('unicode', 'text-operations')}
 INFO = {
     'international-hosts': ('IDNA and URI resolution', 'Unicode', 'https://www.unicode.org/Public/idna/15.1.0/', 'Unicode 15.1 and RFC 3986',
@@ -127,10 +127,10 @@ def publication_problems(site):
 
 
 if __name__ == '__main__':
-    import site_coverage
+    import site_reports
     from site_assets import version_assets, SITE
-    site_coverage.render(refresh_all=False)
-    pages = [SITE / 'coverage.html', *(SITE / 'coverage' / (name + '.html') for name in ('linux', 'android', *INFO, *site_coverage.site_numerics.INFO, *site_coverage.site_dates.INFO))]
+    site_reports.render(refresh_all=False)
+    pages = [SITE / 'coverage.html', *(SITE / 'coverage' / (name + '.html') for name in ('linux', 'android', *INFO, *site_reports.site_numerics.INFO, *site_reports.site_dates.INFO))]
     version_assets(pages)
     subprocess.run(['node_modules/.bin/prettier', '--write', *pages], cwd=ROOT, check=True)
     errors = publication_problems(SITE)

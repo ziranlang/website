@@ -49,13 +49,15 @@ class PreviewCacheTest(unittest.TestCase):
                                'CLANG_FORMAT': 'clang-format', 'EMCC': 'emcc'}, clear=True)
     @patch('subprocess.check_output')
     def test_only_clean_pinned_builds_share_entries(self, read):
-        def lookup(head=b'abc', dirty=b'', tree=b'sdk tree', compiler=b'emcc'):
+        def lookup(head=b'abc', dirty=b'', tree=b'sdk tree', compiler=b'emcc', website=b'pin', changes=b''):
             runner_cache.cache_clear()
-            read.side_effect = [head, dirty, tree, compiler, b'node', b'format']
+            read.side_effect = [head, dirty, b'pin', website, changes, tree, compiler, b'node', b'format']
             return runner_cache()
 
         self.assertIsNone(lookup(head=b'other'))
         self.assertIsNone(lookup(dirty=b' M src/compiler'))
+        self.assertIsNone(lookup(website=b'other'))
+        self.assertIsNone(lookup(changes=b' M scripts/site_gallery.py'))
         first = lookup()
         self.assertEqual(first.key, lookup().key)
         self.assertNotEqual(first.key, lookup(tree=b'new pin').key)

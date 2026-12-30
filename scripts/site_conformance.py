@@ -11,10 +11,10 @@ import re
 import sys
 
 import coverage_profiles
-from site_coverage import write_page
+from site_reports import write_page
 
-ROOT = Path(__file__).resolve().parent.parent
-SITE = ROOT / 'site'
+from site_paths import SDK as ROOT
+SITE = ROOT / 'website/site'
 MANIFEST = ROOT / 'tests/coverage/conformance/sources.json'
 LABELS = {
     'test262': 'Test262 · JavaScript',

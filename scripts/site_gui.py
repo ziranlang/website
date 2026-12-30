@@ -17,10 +17,10 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
+ROOT = os.path.dirname(os.path.dirname(HERE))
 SUITES = os.path.join(ROOT, "tests", "benchmarks", "suites")
 CATALOG = os.path.join(ROOT, "tests", "benchmarks", "gui", "apps.json")
-OUT = os.path.join(ROOT, "site", "assets", "gui-benchmarks.json")
+OUT = os.path.join(ROOT, "website", "site", "assets", "gui-benchmarks.json")
 
 CURRENT = os.path.join(SUITES, "omega-20261226", "gui.json")
 

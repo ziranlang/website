@@ -14,7 +14,7 @@ import tempfile
 from html import escape
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+from site_paths import SDK as ROOT
 LIBRARY = 'export function add(a: number, b: number): number {\n  return a + b;\n}\n'
 MARKER = re.compile(r'<!-- zx-figure: ([a-z]+) -->')
 NONE = 0xFFFFFFFF

@@ -10,10 +10,12 @@ import re
 import subprocess
 from datetime import datetime, timezone
 
+from site_paths import SDK
+import site_coverage as inputs_api
 import coverage_validation as evidence
 import coverage_profiles
 import coverage_shards
-import site_coverage as site
+import site_reports as site
 
 
 class CoverageEvidenceTest(unittest.TestCase):
@@ -139,11 +141,11 @@ class CoverageEvidenceTest(unittest.TestCase):
         suites = [site.read_snapshot(name)[name] for name in sorted(evidence.UI_REPORTS)]
         report = dict(commit=site.git('rev-parse', 'HEAD'), suites=suites)
         with patch.object(site, 'SUITES', evidence.UI_REPORTS):
-            evidence.validate_publication(report)
+            site.validate_publication(report)
             for suite in suites:
                 suite['summary']['passed'] += 1
                 with self.subTest(name=suite['name']), self.assertRaisesRegex(ValueError, 'summary'):
-                    evidence.validate_publication(report)
+                    site.validate_publication(report)
                 suite['summary']['passed'] -= 1
 
     def test_react_requires_one_execution_and_matching_observations(self):
@@ -254,9 +256,9 @@ class CoverageEvidenceTest(unittest.TestCase):
     def test_coverage_publish_sizes(self):
         # Include unpublished coverage shards, but keep unrelated ignored gallery
         # builds out of the size budget for checked-in site content.
-        paths = site.git('ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', 'site')
+        paths = site.website_git('ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', 'site')
         for relative in paths.rstrip('\0').split('\0'):
-            path = site.ROOT / relative
+            path = site.WEBSITE / relative
             self.assertLess(path.stat().st_size, 5_000_000, path)
         for page in (site.SITE / 'coverage').glob('*.html'):
             html = page.read_text()
@@ -1131,7 +1133,7 @@ class CoverageEvidenceTest(unittest.TestCase):
             measurement = dict(capture=baseline, capture_sha256=digest, imports_stable=True, artifacts_stable=True,
                                validated_before_and_after_freeze=True, artifacts=artifacts)
             suite = dict(name='javascript', measurement=measurement, results=[])
-            with patch.object(site, 'validated_capture', return_value=baseline):
+            with patch.object(evidence, 'validated_capture', return_value=baseline):
                 return evidence.archived_toolchain(suite, baseline, current)
 
         for path in edited:
@@ -1382,7 +1384,7 @@ class CoverageEvidenceTest(unittest.TestCase):
             site.validated_capture(suite)
 
     def test_frontend_capture_uses_both_pins_and_detects_local_changes(self):
-        with TemporaryDirectory() as tmp, patch.object(site, 'ROOT', Path(tmp)), \
+        with TemporaryDirectory() as tmp, patch.object(inputs_api, 'ROOT', Path(tmp)), \
                 patch.object(evidence, 'ROOT', Path(tmp)):
             root = Path(tmp)
             compiler = root / 'src/compiler'
@@ -1559,18 +1561,18 @@ class CoverageEvidenceTest(unittest.TestCase):
     def test_python_input_header_is_bound_to_capture(self):
         results = [dict(id='case.py-builtin.license', feature='builtin.license')]
         path = 'tests/coverage/python/programs/case.py'
-        with TemporaryDirectory() as directory, patch.object(site, 'ROOT', Path(directory)):
-            program = site.ROOT / path
+        with TemporaryDirectory() as directory, patch.object(evidence, 'ROOT', Path(directory)):
+            program = evidence.ROOT / path
             program.parent.mkdir(parents=True)
             for value, needed in [('', False), ('q\n', True), (' ', True)]:
                 program.write_text('# Covers: builtin.license\n# Stdin: ' + json.dumps(value) + '\nlicense()\n')
                 inputs = [dict(path=path, sha256=hashlib.sha256(program.read_bytes()).hexdigest())]
-                self.assertEqual(site.python_uses_input_engine(results, inputs), needed)
+                self.assertEqual(evidence.python_uses_input_engine(results, inputs), needed)
             program.write_text('license()\n')
             with self.assertRaisesRegex(ValueError, 'differs from frozen'):
-                site.python_uses_input_engine(results, inputs)
+                evidence.python_uses_input_engine(results, inputs)
             with self.assertRaisesRegex(ValueError, 'Missing captured'):
-                site.python_uses_input_engine(results, [])
+                evidence.python_uses_input_engine(results, [])
 
     def test_typescript_frozen_artifacts(self):
         base = {'compiler', 'runner', 'worker', 'reference', 'native_runtime', 'native_headers'}
@@ -1652,7 +1654,7 @@ class CoverageEvidenceTest(unittest.TestCase):
 
     def test_partial_publication(self):
         with self.assertRaisesRegex(ValueError, 'Incomplete coverage'):
-            evidence.validate_publication(dict(suites=[]))
+            site.validate_publication(dict(suites=[]))
 
 
 if __name__ == '__main__':

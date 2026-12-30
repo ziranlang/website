@@ -7,12 +7,12 @@ and /cui down. This refuses unless:
 
 - the tracked files in site/ are committed, with the core pages rendered from
   the current module pins,
-- every generated output from scripts/site_assets.py is present,
+- every generated output from website/scripts/site_assets.py is present,
 - every runtime file a committed page or script names exists,
 - every local stylesheet and script a committed page links carries ?v= with
   the hash of its current contents, so a browser never pairs a new page with
   an old cached asset,
-- scripts/site_links.py passes.
+- website/scripts/site_links.py passes.
 
 Both kinds of deploy publish only commits that are on origin/master, record the
 commit in /build.json and never replace a newer commit's pages with older ones.
@@ -22,8 +22,8 @@ commit, so changed files under site/ are the build itself, and every file
 outside site/ must still be exactly as committed. An outdated report keeps its
 last verified numbers there instead of blocking the other pages.
 
-    python3 scripts/site_deploy.py --check   # checks only
-    python3 scripts/site_deploy.py           # checks, then deploys
+    python3 website/scripts/site_deploy.py --check   # checks only
+    python3 website/scripts/site_deploy.py           # checks, then deploys
 """
 import argparse
 from functools import cache
@@ -42,17 +42,17 @@ import site_network_text
 import site_numerics
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-SITE = ROOT / 'site'
+from site_paths import SDK as ROOT, WEBSITE, website_git
+SITE = ROOT / 'website/site'
 ORIGIN = 'https://ziran.run'
 BUILD_RECORD = ORIGIN + '/build.json'
 COVERAGE = ORIGIN + '/coverage'
 WRANGLER = 'wrangler@4.152.0'
-# Written by scripts/site_assets.py and ignored by Git.
+# Written by website/scripts/site_assets.py and ignored by Git.
 GENERATED = ['mui.html', 'cui.html', 'mui', 'cui', 'examples',
              'assets/mui-runtime', 'assets/cui-runtime', 'assets/framework-runtime']
 RUNTIME = re.compile(r'assets/(?:mui|cui|framework)-runtime/[A-Za-z0-9._-]+')
-# The same links that scripts/site_assets.py versions.
+# The same links that website/scripts/site_assets.py versions.
 ASSET = re.compile(r'(?:href|src|data-runtime)="([^"?#]+\.(?:css|js))(?:\?v=([0-9a-f]+))?(?:[?#][^"]*)?"')
 
 
@@ -64,30 +64,33 @@ def git(*args):
 def problems(from_commit=False):
     found = site_network_text.publication_problems(SITE) + site_numerics.publication_problems(SITE)
     if found:
-        found.append('Regenerate the coverage pages with python3 scripts/site_network_text.py')
+        found.append('Regenerate the coverage pages with python3 website/scripts/site_network_text.py')
     # A page rendered again here differs only when its committed copy is outdated.
-    subprocess.run([sys.executable, 'scripts/site_core.py'], cwd=ROOT, check=True,
+    subprocess.run([sys.executable, 'website/scripts/site_core.py'], cwd=ROOT, check=True,
                    stdout=subprocess.DEVNULL)
+    if git('rev-parse', 'HEAD:website').strip() != website_git('rev-parse', 'HEAD'):
+        found.append('The SDK must pin the website revision being published')
     if from_commit:
         dirty = git('status', '--porcelain', '--untracked-files=no', '--ignore-submodules=untracked',
-                    '--', '.', ':(exclude)site')
+                    '--', '.', ':(exclude)website')
+        dirty += website_git('status', '--porcelain', '--untracked-files=no', '--', '.', ':(exclude)site')
         label = 'the build changed files outside site/'
     else:
-        dirty = git('status', '--porcelain', '--untracked-files=no', '--', 'site')
+        dirty = website_git('status', '--porcelain', '--untracked-files=no')
         label = 'uncommitted site files'
     if dirty:
         found.append(f'{label}:\n' + dirty.rstrip())
     for name in GENERATED:
         path = SITE / name
         if not path.exists() or (path.is_dir() and not any(path.iterdir())):
-            found.append(f'site/{name} is missing; run python3 scripts/site_assets.py')
+            found.append(f'site/{name} is missing; run python3 website/scripts/site_assets.py')
     named = set()
     # Check each link against the final bytes, independently of the build.
     version_of = cache(asset_version)
-    for name in git('ls-files', '--', 'site').splitlines():
+    for name in website_git('ls-files', '--', 'site').splitlines():
         if not name.endswith(('.html', '.js', '.mjs', '.json')):
             continue
-        page = ROOT / name
+        page = WEBSITE / name
         html = name.endswith('.html')
         text = page.read_text(errors='replace')
         named.update((match, name) for match in RUNTIME.findall(text))
@@ -101,14 +104,14 @@ def problems(from_commit=False):
                 continue  # site_links.py names missing files
             if version != version_of(asset.resolve()):
                 found.append(f'{name} links {path} without its current ?v= hash; '
-                             'run python3 scripts/site_assets.py and commit the pages')
+                             'run python3 website/scripts/site_assets.py and commit the pages')
     for runtime, page in sorted(named):
         if not (SITE / runtime).is_file():
             found.append(f'{page} names site/{runtime}, which is missing')
-    links = subprocess.run([sys.executable, str(ROOT / 'scripts/site_links.py')],
+    links = subprocess.run([sys.executable, str(ROOT / 'website/scripts/site_links.py')],
                            capture_output=True, text=True)
     if links.returncode:
-        found.append('scripts/site_links.py failed:\n' + (links.stdout + links.stderr).strip()[-2000:])
+        found.append('website/scripts/site_links.py failed:\n' + (links.stdout + links.stderr).strip()[-2000:])
     return found
 
 
@@ -247,7 +250,7 @@ def main():
     head = git('rev-parse', 'HEAD').strip()
     if superseded(head):
         return
-    (SITE / 'build.json').write_text(json.dumps({'commit': head}) + '\n')
+    (SITE / 'build.json').write_text(json.dumps({'commit': head, 'website': website_git('rev-parse', 'HEAD')}) + '\n')
     subprocess.run(['npx', '--yes', WRANGLER, 'pages', 'deploy', str(SITE), '--project-name=ziran',
                     '--branch=master', f'--commit-hash={head}'], cwd=ROOT, check=True)
     verify_publication(head, expected, android)

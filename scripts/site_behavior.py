@@ -221,6 +221,6 @@ def render(suites, write_page):
 
 
 if __name__ == '__main__':
-    from site_coverage import render as render_site
+    from site_reports import render as render_site
     update([Path(path) for path in sys.argv[1:]])
     render_site()

@@ -7,8 +7,8 @@ import json
 import re
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-REPORT = ROOT / 'site/assets/linux-coverage.json'
+from site_paths import SDK as ROOT
+REPORT = ROOT / 'website/site/assets/linux-coverage.json'
 LABELS = {'64': 'x86_64', '32': 'i386', 'x32': 'x32'}
 
 
@@ -110,8 +110,8 @@ def content(report, scorecard, explorer):
             f'</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
             + explorer('linux', suite(report), {}, label='Linux', units='syscall ABI entries')
             + '<details><summary>Reproduce / source hashes</summary>'
-            f'<pre><code>npm run coverage:linux -- {option}--report site/assets/linux-coverage.json\n'
-            'python3 scripts/site_coverage.py render</code></pre>'
+            f'<pre><code>npm run coverage:linux -- {option}--report website/site/assets/linux-coverage.json\n'
+            'python3 website/scripts/site_reports.py render</code></pre>'
             f'<p>Kernel {escape(report["host"])} · pinned headers {escape(report["version"])}</p>'
             f'<p><a href="/assets/linux-coverage.json" download>Download measured results</a></p><ul>{sources}</ul>'
             '</details></section>')

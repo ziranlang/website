@@ -3,6 +3,7 @@ from collections import Counter
 from html import escape
 
 import coverage_evidence as evidence
+from site_paths import SDK
 import coverage_validation as validation
 
 

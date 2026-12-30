@@ -11,8 +11,8 @@ from statistics import median
 
 import coverage_shards
 
-ROOT = Path(__file__).resolve().parents[1]
-REPORT = ROOT / 'site/assets/android-coverage.json'
+from site_paths import SDK as ROOT
+REPORT = ROOT / 'website/site/assets/android-coverage.json'
 BENCHMARK = ROOT / 'tests/benchmarks/coverage/android-full.json'
 # Ordered [id, name, kind] rows from constants.py --inventory on the pinned API 37 jar.
 INVENTORY_SHA256 = 'fd47b94a0c2cc310a27d2573be52f21599040090bd7ff14de846ced8875a271f'
@@ -593,8 +593,8 @@ def content(report, scorecard, explorer):
             + timings
             + explorer('android', suite(report), {}, label='Android', units='API entries')
             + '<details><summary>Reproduce / source hashes</summary>'
-            '<pre><code>npm run coverage:android -- --report site/assets/android-coverage.json\n'
-            'python3 scripts/site_coverage.py render</code></pre>'
+            '<pre><code>npm run coverage:android -- --report website/site/assets/android-coverage.json\n'
+            'python3 website/scripts/site_reports.py render</code></pre>'
             '<p>The SDK comparison compiles probes against android.jar. Class and enum probes load the jar at runtime. An isolated loader checks each SDK class source. '
             'The additional comparisons are documented in tests/coverage/android/aosp/README.md. No SDK stub methods are executed. Inventory decoding adds no passing credit.</p>'
             f'<p>Android {escape(report["pin"]["android_version"])} · API {escape(report["pin"]["api_level"])}</p>'

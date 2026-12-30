@@ -15,8 +15,8 @@ from time import perf_counter
 from site_header import site_header
 from site_preview_cache import SUFFIXES, runner_cache
 
-ROOT = Path(__file__).resolve().parent.parent
-SITE = ROOT / 'site'
+from site_paths import SDK as ROOT
+SITE = ROOT / 'website/site'
 ASSETS = SITE / 'assets'
 CUI_REFERENCE = 'https://yappologistic.github.io/CUI/#/'
 
@@ -73,8 +73,8 @@ class Gallery:
         self.item = item
         self.navigation = navigation
         self.stylesheet = stylesheet
-        self.page = Template((ROOT / 'scripts/gallery.html').read_text())
-        self.tool = (ROOT / 'scripts' / library / 'tool.html').read_text()
+        self.page = Template((ROOT / 'website/scripts/gallery.html').read_text())
+        self.tool = (ROOT / 'website/scripts' / library / 'tool.html').read_text()
         self.paths = set()
         (SITE / library).mkdir(exist_ok=True)
 
@@ -116,7 +116,7 @@ class Gallery:
 
 def language_examples(library, sources):
     """Generate entry files together and format the displayed C with the SDK style."""
-    result = subprocess.run(['node', ROOT / 'scripts/gallery-examples.js'], cwd=ROOT,
+    result = subprocess.run(['node', ROOT / 'website/scripts/gallery-examples.js'], cwd=ROOT,
                             input=json.dumps(dict(library=library, sources=sources)),
                             text=True, stdout=subprocess.PIPE, check=True)
     variants = json.loads(result.stdout)

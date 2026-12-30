@@ -39,10 +39,10 @@ def version_urls(page, text, version=asset_version):
 
 def version_assets(pages=None):
     # Bundle only the site's grammars, served from the same origin as the examples.
-    root = SITE.parent
+    root = SITE.parent.parent
     license_text = (root / 'node_modules/prismjs/LICENSE').read_text()
-    subprocess.run([root / 'node_modules/.bin/esbuild', 'scripts/site-syntax.js',
-                    '--bundle', '--minify', '--outfile=site/assets/syntax.js',
+    subprocess.run([root / 'node_modules/.bin/esbuild', 'website/scripts/site-syntax.js',
+                    '--bundle', '--minify', '--outfile=website/site/assets/syntax.js',
                     f'--banner:js=/*! PrismJS\n{license_text}*/'], cwd=root, check=True)
     # The bundle is now fixed for this pass. A later build gets fresh hashes.
     version = cache(asset_version)

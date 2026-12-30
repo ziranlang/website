@@ -6,7 +6,7 @@ from pathlib import Path
 from site_header import site_header
 from site_zx_examples import appendix
 
-ROOT = Path(__file__).resolve().parents[1]
+from site_paths import SDK as ROOT
 sys.path.insert(0, str(ROOT / 'spec/zx-spec/web'))
 from build import publish
 
@@ -17,4 +17,4 @@ HEAD = '''<link rel="canonical" href="https://ziran.run/zx">
   <script defer data-manual src="assets/syntax.js"></script>'''
 
 if __name__ == '__main__':
-    publish(ROOT / 'site', ROOT / 'modules/print', HEAD, site_header('zx'), appendix)
+    publish(ROOT / 'website/site', ROOT / 'modules/print', HEAD, site_header('zx'), appendix)

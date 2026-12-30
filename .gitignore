@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+# Compiled by scripts/site_assets.py for Cloudflare Pages
+/site/assets/syntax.js
+/site/assets/mui-runtime/
+/site/mui.html
+/site/mui/
+/site/assets/cui-runtime/
+/site/cui.html
+/site/cui/
+/site/assets/framework-runtime/
+/site/examples/
+/site/build.json

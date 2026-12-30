@@ -14,7 +14,7 @@ from site_core_links import REPORTS
 from site_core_docs import CATEGORIES, EXAMPLES, NOTES, PYTHON_ADAPTERS
 from site_assets import SITE, version_assets
 
-ROOT = SITE.parent
+from site_paths import SDK as ROOT
 sys.path.insert(0, str(ROOT / 'tools'))
 from core_modules import CORE, LANGUAGES, catalog, inspect, library_examples
 
@@ -606,7 +606,7 @@ def render():
         for _, _, filename, _ in EXAMPLE_TABS:
             if not (ROOT / example_path(name, filename)).is_file():
                 raise ValueError(f'Missing example: {example_path(name, filename)}')
-    api = json.loads(subprocess.check_output(['node', 'scripts/site_core_api.mjs'], cwd=ROOT,
+    api = json.loads(subprocess.check_output(['node', 'website/scripts/site_core_api.mjs'], cwd=ROOT,
                      input=json.dumps({'entries': entries, 'pins': pins}), text=True))
     if data['cases'].keys() != BENCHMARKS.keys() or not BENCHMARKS.keys() <= CORE.keys():
         raise ValueError('Check the core module inventory')

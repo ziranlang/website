@@ -11,8 +11,8 @@ const pages = JSON.parse(
       "-c",
       String.raw`
 import json, sys
-sys.path.insert(0, 'scripts')
-import site_coverage as site
+sys.path.insert(0, 'website/scripts')
+import site_reports as site
 from string import Template
 snapshot = site.read_snapshot('javascript')
 suite = snapshot['javascript']
@@ -20,7 +20,7 @@ measured = snapshot['measurements']['javascript']
 saved = (site.SITE / 'coverage/javascript.html').read_text()
 manifest = json.loads(saved.split('id="snapshot-data">', 1)[1].split('</script>', 1)[0])
 manifest['groups'] = site.evidence_ui.groups('javascript', suite, measured)
-template = Template((site.ROOT / 'scripts/coverage.html').read_text())
+template = Template((site.WEBSITE / 'scripts/coverage.html').read_text())
 def page(content, head='', data=''):
     return template.substitute(content=content, catalog_head=head, snapshot=data, assets='/assets',
                                path='', title='', description='', header=site.site_header('/coverage/javascript' if data else '/coverage'), navigation_html='')
@@ -60,7 +60,7 @@ try {
       const path = url.pathname;
       return pages[path]
         ? route.fulfill({ body: pages[path], contentType: "text/html" })
-        : route.fulfill({ path: `${root}/site${path}` });
+        : route.fulfill({ path: `${root}/website/site${path}` });
     });
     await page.goto("http://127.0.0.1/coverage");
     await page.locator('.chip[data-category="GPU"]').click();

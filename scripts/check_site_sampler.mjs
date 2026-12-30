@@ -5,7 +5,7 @@ import { createServer } from "node:http";
 import { extname, resolve, sep } from "node:path";
 import { chromium } from "playwright-core";
 
-const root = resolve("site");
+const root = resolve("website/site");
 const types = {
   ".html": "text/html",
   ".css": "text/css",
@@ -117,7 +117,7 @@ try {
             )
           );
           for (const link of await picker.locator(".sample-links a").all()) {
-            assert(existsSync("site/" + (await link.getAttribute("href"))));
+            assert(existsSync("website/site/" + (await link.getAttribute("href"))));
           }
         }
       }

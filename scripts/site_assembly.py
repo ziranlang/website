@@ -80,7 +80,7 @@ def render(site, catalog, key, suite):
 EXECUTION = 'x86-zx'
 KEYS = (EXECUTION, *MODES)
 GNU = 'https://sourceware.org/binutils/docs/as/i386_002dVariations.html'
-PROBES = Path(__file__).resolve().parents[1] / 'tests/coverage/assembly/probes.json'
+PROBES = Path(__file__).resolve().parents[2] / 'tests/coverage/assembly/probes.json'
 
 
 def programs():

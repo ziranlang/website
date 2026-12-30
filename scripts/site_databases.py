@@ -10,7 +10,7 @@ from urllib.parse import urlencode
 import site_assembly
 import site_evidence
 
-ROOT = Path(__file__).resolve().parents[1]
+from site_paths import SDK as ROOT
 DATA = ROOT / 'tests/coverage/databases'
 
 spec = spec_from_file_location('database_inventory', DATA / 'inventory.py')
@@ -272,7 +272,7 @@ def refresh(site, catalog):
 
 
 if __name__ == '__main__':
-    import site_coverage as site
+    import site_reports as site
     cards = site.saved_cards()
     refresh(site, cards)
     site.format_catalog(cards, list(TAGS))

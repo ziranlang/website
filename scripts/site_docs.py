@@ -9,7 +9,7 @@ retired /docs/zx page becomes a pointer to the canonical /zx specification.
 The guide list on site/docs.html is regenerated between its
 "generated:docs" markers.
 
-    python3 scripts/site_docs.py
+    python3 website/scripts/site_docs.py
 """
 import posixpath
 import re
@@ -22,9 +22,9 @@ from markdown.extensions.toc import slugify
 from site_assets import version_assets
 from site_header import site_header
 
-ROOT = Path(__file__).resolve().parent.parent
+from site_paths import SDK as ROOT
 DOCS = ROOT / 'docs'
-OUT = ROOT / 'site' / 'docs'
+OUT = ROOT / 'website/site' / 'docs'
 ZX = ROOT / 'docs' / 'zx' / 'image.md'
 BLOB = 'https://git.waozi.xyz/ziran/ziran/src/branch/master'
 
@@ -165,7 +165,7 @@ def write_pointer() -> None:
 
 
 def update_hub(pages: list[tuple[str, str, str]]) -> None:
-    hub = ROOT / 'site' / 'docs.html'
+    hub = ROOT / 'website/site' / 'docs.html'
     text = hub.read_text(encoding='utf-8')
     items = ''.join(
         f'<a href="docs/{name}.html">{heading}<span>{description}</span></a>'
@@ -183,7 +183,7 @@ def main() -> None:
     pages = render()
     write_pointer()
     update_hub(pages)
-    sitemap = ROOT / 'site' / 'sitemap.xml'
+    sitemap = ROOT / 'website/site' / 'sitemap.xml'
     text = sitemap.read_text(encoding='utf-8')
     text = re.sub(r'  <url><loc>https://ziran.run/docs/[^<]+</loc></url>\n', '', text)
     guides = ''.join(

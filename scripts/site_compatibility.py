@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 
-COVERAGE = Path(__file__).resolve().parents[1] / 'tests/coverage'
+COVERAGE = Path(__file__).resolve().parents[2] / 'tests/coverage'
 COMPATIBILITY = COVERAGE / 'compatibility'
 
 
@@ -68,7 +68,7 @@ def native_report(key, label, total, scope, *, card, tag, scorecard, page):
 def refresh_native():
     """Refresh only the two native reports, preserving concurrently measured suites."""
     import re
-    import site_coverage as site
+    import site_reports as site
 
     index = site.SITE / 'coverage.html'
     catalog = index.read_text()

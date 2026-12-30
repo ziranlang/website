@@ -4,7 +4,7 @@ from pathlib import Path
 import unittest
 from urllib.parse import quote_plus
 
-import site_coverage as site
+import site_reports as site
 
 
 class CompressionCards(unittest.TestCase):

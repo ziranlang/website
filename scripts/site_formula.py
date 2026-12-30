@@ -4,7 +4,7 @@ from html import escape
 from pathlib import Path
 import re
 
-SOURCE = Path(__file__).resolve().parents[1] / 'tests/coverage/formula'
+SOURCE = Path(__file__).resolve().parents[2] / 'tests/coverage/formula'
 SPEC = ('https://docs.oasis-open.org/office/OpenDocument/v1.3/os/part4-formula/'
         'OpenDocument-v1.3-os-part4-formula.html')
 

@@ -9,9 +9,9 @@ import json
 from pathlib import Path
 from statistics import median
 
-ROOT = Path(__file__).resolve().parents[1]
+from site_paths import SDK as ROOT
 HERE = ROOT / 'tests/coverage/compatibility'
-REPORT = ROOT / 'site/assets/android-ndk-coverage.json'
+REPORT = ROOT / 'website/site/assets/android-ndk-coverage.json'
 EXTENSIONS = REPORT.with_name('android-ndk-extensions.json')
 POSIX = REPORT.with_name('android-ndk-posix.json')
 IO = REPORT.with_name('android-ndk-io.json')
