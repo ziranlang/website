@@ -182,9 +182,14 @@ def form_suite(inventory, checks, batches, targets, utc):
     used = set()
     for entry in inventory['features']:
         cases = [entry['id'] + '/' + syntax for syntax in ('AT&T', 'Intel')]
-        if (entry['cases'] != cases or
-                len(targets.get(cases[0], [])) != len(targets.get(cases[1], []))):
+        paired = [[(key.split('/')[0], index, raw) for key, index, raw in targets.get(case, [])]
+                  for case in cases]
+        if entry['cases'] != cases or paired[0] != paired[1]:
             raise ValueError(f'Unpaired instruction evidence for {entry["id"]}')
+        for start, _, _ in paired[0]:
+            att, intel = (batches[f'{start}/{syntax}'] for syntax in ('AT&T', 'Intel'))
+            if att['reference_output'] != intel['reference_output']:
+                raise ValueError(f'Dialects disagree on GNU results for batch {start}')
         states = []
         for case in cases:
             diagnostic = checks[case]
@@ -238,7 +243,12 @@ def render_forms(site, catalog, suite):
             'The brackets mark the tested instruction. Each result is the low byte of EAX after the shown steps. '
             'These tests sample specific inputs and effects, including '
             'both outcomes of conditional instructions. They do not verify every operand or processor state.')
-    details = f'''<h2>Frontend checks</h2><p>The portable frontend accepted {accepted:,} and rejected
+    observations = sum(len(batch['reference_output']) for batch in suite['batches'].values())
+    details = f'''<h2>Reading the results</h2><p>The {observations:,} result bytes across both syntaxes
+        include repeated tests of the same form. Each form counts once. In arithmetic tests that use
+        SETC, SETO, SETZ, SETS and SETP together, bits 0 through 4 record carry, overflow, zero, sign
+        and even parity respectively. For example, adding one to the largest signed byte produces
+        10 (overflow and sign).</p><h2>Frontend checks</h2><p>The portable frontend accepted {accepted:,} and rejected
         {len(checks) - accepted:,} of {len(checks):,} encoding samples across both syntaxes. The explorer lists
         the exact source and diagnostic. Many samples use memory operands while the controlled programs use
         registers. Acceptance alone never counts as execution. Forms without a controlled test stay untested,
