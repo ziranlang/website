@@ -171,7 +171,24 @@ make</code></pre>
               Android APK.
             </p>
             <pre><code data-build></code></pre>
-            <p>Choose any of these commands to package the saved image.</p>
+            <h3>Choose the outputs for a project</h3>
+            <p>
+              Save this in <code>ziran.toml</code> beside <code>main.ts</code>. Run
+              <code>ziran</code> in that directory with the Linux SDK on your path and
+              Python 3.11 or newer.
+            </p>
+            <pre><code>[entries]
+hello = "main.ts"
+
+[build]
+converters = ["zx2native", "zx2exe"]</code></pre>
+            <p>
+              Ziran builds <code>hello.zx</code> once and downloads just the two
+              selected converters. It verifies and caches their <code>.zx</code>
+              files for reuse. Each target needs its own toolchain.
+              <a href="docs/packaging.html">Packaging and cache settings →</a>
+            </p>
+            <h3>Package a saved image</h3>
             <details>
               <summary>Native executable · zx2native</summary>
               <img
