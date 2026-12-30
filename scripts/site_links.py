@@ -5,7 +5,7 @@ Each href and src in site/**/*.html must name a file in site/, and each
 #fragment must name an id (or anchor name) on the target page. Sitemap
 entries must name pages. External links are counted, not fetched.
 
-    python3 scripts/site_links.py [site]
+    python3 website/scripts/site_links.py [site]
 """
 import html.parser
 import os

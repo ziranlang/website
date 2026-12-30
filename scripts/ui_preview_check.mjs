@@ -1,12 +1,12 @@
 // Check that each page's live preview actually renders in headless Chromium.
-//   node scripts/ui_preview_check.mjs <base-url> <page.html>...
+//   node website/scripts/ui_preview_check.mjs <base-url> <page.html>...
 // Print one result per page. An incomplete gallery must fail the site build.
 // Chromium comes from $CHROME.
 import { chromium } from "playwright-core";
 
 const [base, ...pages] = process.argv.slice(2);
 if (!base || !pages.length) {
-  console.error("usage: node scripts/ui_preview_check.mjs <base-url> <page.html>...");
+  console.error("usage: node website/scripts/ui_preview_check.mjs <base-url> <page.html>...");
   process.exit(2);
 }
 const executablePath = process.env.CHROME || "/usr/bin/chromium";

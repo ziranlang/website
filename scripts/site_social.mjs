@@ -1,4 +1,4 @@
-// Run `node scripts/site_social.mjs` when the homepage logo or wordmark changes.
+// Run `node website/scripts/site_social.mjs` when the homepage logo or wordmark changes.
 import { writeFile } from "node:fs/promises";
 import { chromium } from "playwright-core";
 

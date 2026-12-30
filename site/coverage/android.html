@@ -715,8 +715,8 @@
         </details>
         <details>
           <summary>Reproduce / source hashes</summary>
-          <pre><code>npm run coverage:android -- --report site/assets/android-coverage.json
-python3 scripts/site_coverage.py render</code></pre>
+          <pre><code>npm run coverage:android -- --report website/site/assets/android-coverage.json
+python3 website/scripts/site_reports.py render</code></pre>
           <p>
             The SDK comparison compiles probes against android.jar. Class and enum
             probes load the jar at runtime. An isolated loader checks each SDK class

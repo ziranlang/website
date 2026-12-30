@@ -208,7 +208,7 @@ def refresh(site, catalog):
     site_assembly.report(site, catalog, 'sqlite', suite, 'Databases', 'SQLite', 'Linux ZX adapter and SQL', suite['url'],
         'Each row measures a Ziran database method, the C statement provider, a SQL statement or expression, a named function, a pragma or a selected virtual table. '
         'Overloads share a row. An unavailable optional extension can fail a query. Results apply to this Linux build.',
-        'python3 tests/coverage/databases/sqlite/run.py\npython3 -B scripts/site_databases.py',
+        'python3 tests/coverage/databases/sqlite/run.py\npython3 -B website/scripts/site_databases.py',
         related=[('Extended SQL checks', '/coverage/sqlite-extensions'), ('C API builds', '/coverage/sqlite-c')])
     extended = sqlite(extended=True)
     base = [row['id'] for row in suite['features']]
@@ -220,7 +220,7 @@ def refresh(site, catalog):
         'standard Linux report and adds queries for full-text search, R-Tree and Geopoly. '
         'The totals overlap. Other SQLite installations may enable different extensions.',
         'python3 -B modules/sqlite/build-linux.py\npython3 -B tests/coverage/databases/sqlite/run.py --extensions\n'
-        'python3 -B scripts/site_databases.py',
+        'python3 -B website/scripts/site_databases.py',
         related=[('Standard SQL checks', '/coverage/sqlite'), ('C API builds', '/coverage/sqlite-c')])
     builds = []
     for key, (title, release, path, digest) in inventory.SOURCES.items():
@@ -253,7 +253,7 @@ def refresh(site, catalog):
             'python3 -B modules/sqlite/build-linux.py\npython3 -B modules/duckdb/build-linux.py\n'
             'python3 -B modules/libpq/build-linux.py --server\npython3 -B modules/mysql/tests/download.py\n'
             'python3 -B tests/coverage/databases/calls.py\n'
-            'python3 -B scripts/site_databases.py', related=related, details=exclusions([key]))
+            'python3 -B website/scripts/site_databases.py', related=related, details=exclusions([key]))
 
     site_assembly.report(site, catalog, 'database-calls', execution, 'Databases', 'Database client calls',
         'C functions exercised on ZX', 'https://git.waozi.xyz/ziran/ziran/src/branch/master/tests/coverage/databases',
@@ -268,7 +268,7 @@ def refresh(site, catalog):
         'python3 -B modules/sqlite/build-linux.py\npython3 -B modules/duckdb/build-linux.py\n'
         'python3 -B modules/libpq/build-linux.py --server\npython3 -B modules/mysql/tests/download.py\n'
         'python3 -B tests/coverage/databases/client.py\npython3 -B tests/coverage/databases/calls.py\n'
-        'python3 -B scripts/site_databases.py', related=builds, details=exclusions(inventory.SOURCES))
+        'python3 -B website/scripts/site_databases.py', related=builds, details=exclusions(inventory.SOURCES))
 
 
 if __name__ == '__main__':
