@@ -9,7 +9,7 @@ from html import escape
 from urllib.parse import urlencode
 
 from site_paths import SDK as ROOT
-from coverage_validation import OUTCOMES, RUNTIME_REPOS, backends
+from coverage_validation import OUTCOMES, RUNTIME_REPOS, backends, corpus_counts
 import coverage_profiles
 import site_behavior as behavior
 
