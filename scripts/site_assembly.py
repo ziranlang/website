@@ -84,32 +84,45 @@ PROBES = Path(__file__).resolve().parents[2] / 'tests/coverage/assembly/probes.j
 
 
 def programs():
-    for name, group, title, expected, att, intel in json.loads(PROBES.read_text()):
+    for name, group, title, expected, att, intel, *streams in json.loads(PROBES.read_text()):
+        console, = streams or [{'stdin': '', 'stdout': ''}]
         for syntax, body in [('AT&T', att), ('Intel', intel)]:
             prefix = '.intel_syntax noprefix\n' if syntax == 'Intel' else ''
             source = f'{prefix}.text\n.globl main\nmain:\n{body}\nret\n'
-            yield name + '/' + syntax, source, expected, group, title
+            yield name + '/' + syntax, source, expected, group, title, console
 
 
 def execution_suite(observations, utc):
     features, results = {}, []
-    for case, source, expected, group, title in programs():
+    for case, source, expected, group, title, console in programs():
         name = case.split('/')[0]
         row = features.setdefault(name, dict(id=name, name=title, category=group, url=GNU,
                                              status='pass', cases=[]))
         row['cases'].append(case)
         actual = observations[case]
-        if actual['reference'] != expected or actual['source'] != source:
+        if (actual['reference'] != expected or actual['source'] != source or
+                actual['stdin'] != console['stdin'] or actual['reference_output'] != console['stdout']):
             raise ValueError(f'Incorrect reference or stale program for {case}')
-        passed = actual == dict(source=source, reference=expected, build=0, zx=expected,
-                                export=0, native=expected)
+        backends = {}
+        for key in ('zx', 'native'):
+            if key not in actual:
+                backends[key] = 'unresolved'
+            elif actual[key] == expected and actual.get(key + '_output') == console['stdout']:
+                backends[key] = 'pass'
+            else:
+                backends[key] = 'fail'
+        passed = (actual.get('build') == actual.get('export') == 0 and
+                  all(state == 'pass' for state in backends.values()))
         if not passed:
             row['status'] = 'fail'
         detail = ' · '.join(f'{label} {actual.get(stage, "not run")}' for stage, label in (
             ('reference', 'GNU'), ('build', 'ZX build'), ('zx', 'ZX run'),
             ('export', 'Native build'), ('native', 'Native run')))
-        backends = {key: ('unresolved' if key not in actual else
-                          'pass' if actual[key] == expected else 'fail') for key in ('zx', 'native')}
+        if any(console.values()) or actual.get('zx_output') or actual.get('native_output'):
+            detail += ' · stdin ' + repr(actual['stdin'])
+            for key in ('reference', 'zx', 'native'):
+                if key + '_output' in actual:
+                    detail += f" · {key} stdout {actual[key + '_output']!r}"
         results.append(dict(id=case, status='pass' if passed else 'fail', backends=backends,
                             detail=detail + '\n' + source))
     if observations.keys() != {item['id'] for item in results}:
@@ -122,10 +135,11 @@ def execution_suite(observations, utc):
 def render_execution(site, catalog, suite):
     if execution_suite(suite['observations'], suite['utc']) != suite:
         raise ValueError('Inconsistent assembly execution evidence')
-    note = ('Each entry is one small Linux x86-64 main routine using 32-bit registers. Both GNU AT&T '
+    note = ('Each entry is one small Linux x86-64 main routine. Both GNU AT&T '
             'and Intel noprefix sources must assemble with GNU as and build to a saved ZX image. '
             'Running that image and its native export must match the system executable’s exit status '
-            '(the low eight bits of main). Build statuses must be zero. These samples measure only '
+            '(the low eight bits of main) and exact stdout for the same input. Build statuses must be zero. '
+            'These samples measure only '
             'the listed programs. Other operands, instructions and backends remain unmeasured. '
             'The separate encoding inventories check object bytes without running instructions.')
     table = site.evidence_ui.backend_table(suite, {'zx': 'Saved ZX image', 'native': 'Native export'},

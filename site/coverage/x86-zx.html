@@ -141,6 +141,8 @@
         <a href="/coverage/x-charts">MUI X Charts</a>
         <a href="/coverage/html">HTML</a>
         <a href="/coverage/css">CSS</a>
+        <a href="/coverage/glsl">GLSL</a>
+        <a href="/coverage/wgsl">WGSL</a>
         <a href="/coverage/c">C99</a>
         <a href="/coverage/javascript">JavaScript</a>
         <a href="/coverage/typescript">TypeScript</a>
@@ -162,17 +164,17 @@
           <div>
             <h1>x86-64 → ZX</h1>
             <p>
-              <strong>11 / 11 passed</strong> · Execution · ZX and native · 2026-12-30
+              <strong>31 / 31 passed</strong> · Execution · ZX and native · 2026-12-30
             </p>
             <p>
-              Each entry is one small Linux x86-64 main routine using 32-bit registers.
-              Both GNU AT&amp;T and Intel noprefix sources must assemble with GNU as and
-              build to a saved ZX image. Running that image and its native export must
-              match the system executable’s exit status (the low eight bits of main).
-              Build statuses must be zero. These samples measure only the listed
-              programs. Other operands, instructions and backends remain unmeasured. The
-              separate encoding inventories check object bytes without running
-              instructions.
+              Each entry is one small Linux x86-64 main routine. Both GNU AT&amp;T and
+              Intel noprefix sources must assemble with GNU as and build to a saved ZX
+              image. Running that image and its native export must match the system
+              executable’s exit status (the low eight bits of main) and exact stdout for
+              the same input. Build statuses must be zero. These samples measure only
+              the listed programs. Other operands, instructions and backends remain
+              unmeasured. The separate encoding inventories check object bytes without
+              running instructions.
             </p>
             <nav class="report-links">
               <a href="/coverage?category=Assembly">Assembly</a>
@@ -188,7 +190,7 @@
             aria-labelledby="x86-zx-diagram-title"
           >
             <title id="x86-zx-diagram-title">
-              x86-64 → ZX · 11 passed, 0 failing, 0 untested
+              x86-64 → ZX · 31 passed, 0 failing, 0 untested
             </title>
             <circle class="ring-track" cx="60" cy="60" r="44" />
             <circle
@@ -228,7 +230,18 @@
                 <td data-label="Passed">
                   <a
                     href="/coverage/x86-zx?state=pass&amp;category=Arithmetic#x86-zx-features"
-                    >3</a
+                    >5</a
+                  >
+                </td>
+                <td data-label="Failing">0</td>
+                <td data-label="Untested">0</td>
+              </tr>
+              <tr>
+                <th scope="row">Bit operations</th>
+                <td data-label="Passed">
+                  <a
+                    href="/coverage/x86-zx?state=pass&amp;category=Bit+operations#x86-zx-features"
+                    >5</a
                   >
                 </td>
                 <td data-label="Failing">0</td>
@@ -239,7 +252,29 @@
                 <td data-label="Passed">
                   <a
                     href="/coverage/x86-zx?state=pass&amp;category=Branches#x86-zx-features"
-                    >5</a
+                    >6</a
+                  >
+                </td>
+                <td data-label="Failing">0</td>
+                <td data-label="Untested">0</td>
+              </tr>
+              <tr>
+                <th scope="row">Console</th>
+                <td data-label="Passed">
+                  <a
+                    href="/coverage/x86-zx?state=pass&amp;category=Console#x86-zx-features"
+                    >2</a
+                  >
+                </td>
+                <td data-label="Failing">0</td>
+                <td data-label="Untested">0</td>
+              </tr>
+              <tr>
+                <th scope="row">Flags</th>
+                <td data-label="Passed">
+                  <a
+                    href="/coverage/x86-zx?state=pass&amp;category=Flags#x86-zx-features"
+                    >4</a
                   >
                 </td>
                 <td data-label="Failing">0</td>
@@ -250,7 +285,18 @@
                 <td data-label="Passed">
                   <a
                     href="/coverage/x86-zx?state=pass&amp;category=Registers#x86-zx-features"
-                    >3</a
+                    >7</a
+                  >
+                </td>
+                <td data-label="Failing">0</td>
+                <td data-label="Untested">0</td>
+              </tr>
+              <tr>
+                <th scope="row">Stack and calls</th>
+                <td data-label="Passed">
+                  <a
+                    href="/coverage/x86-zx?state=pass&amp;category=Stack+and+calls#x86-zx-features"
+                    >2</a
                   >
                 </td>
                 <td data-label="Failing">0</td>
@@ -260,7 +306,7 @@
           </table>
         </div>
         <details id="x86-zx-features" class="feature-explorer" data-suite="x86-zx">
-          <summary>Explore all 11 x86-64 → ZX entries</summary>
+          <summary>Explore all 31 x86-64 → ZX entries</summary>
 
           <div class="toolbar">
             <label
@@ -273,8 +319,12 @@
               >Category<select id="x86-zx-category">
                 <option value="all">All categories</option>
                 <option>Arithmetic</option>
+                <option>Bit operations</option>
                 <option>Branches</option>
+                <option>Console</option>
+                <option>Flags</option>
                 <option>Registers</option>
+                <option>Stack and calls</option>
               </select></label
             >
             <label
@@ -332,7 +382,7 @@
               <tr>
                 <th scope="row">Saved ZX image</th>
                 <td>
-                  <a href="/coverage/x86-zx?outcome=zx%3Apass#x86-zx-features">22</a>
+                  <a href="/coverage/x86-zx?outcome=zx%3Apass#x86-zx-features">62</a>
                 </td>
                 <td>0</td>
               </tr>
@@ -340,7 +390,7 @@
                 <th scope="row">Native export</th>
                 <td>
                   <a href="/coverage/x86-zx?outcome=native%3Apass#x86-zx-features"
-                    >22</a
+                    >62</a
                   >
                 </td>
                 <td>0</td>
@@ -365,187 +415,763 @@
             "move/AT&T": {
               "source": ".text\n.globl main\nmain:\nmovl $37, %eax\nret\n",
               "reference": 37,
+              "stdin": "",
+              "reference_output": "",
               "build": 0,
               "zx": 37,
+              "zx_output": "",
               "export": 0,
-              "native": 37
+              "native": 37,
+              "native_output": ""
             },
             "move/Intel": {
               "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov eax, 37\nret\n",
               "reference": 37,
+              "stdin": "",
+              "reference_output": "",
               "build": 0,
               "zx": 37,
+              "zx_output": "",
               "export": 0,
-              "native": 37
+              "native": 37,
+              "native_output": ""
             },
             "copy/AT&T": {
               "source": ".text\n.globl main\nmain:\nmovl $83, %ecx\nmovl %ecx, %eax\nret\n",
               "reference": 83,
+              "stdin": "",
+              "reference_output": "",
               "build": 0,
               "zx": 83,
+              "zx_output": "",
               "export": 0,
-              "native": 83
+              "native": 83,
+              "native_output": ""
             },
             "copy/Intel": {
               "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov ecx, 83\nmov eax, ecx\nret\n",
               "reference": 83,
+              "stdin": "",
+              "reference_output": "",
               "build": 0,
               "zx": 83,
+              "zx_output": "",
               "export": 0,
-              "native": 83
+              "native": 83,
+              "native_output": ""
             },
             "add/AT&T": {
               "source": ".text\n.globl main\nmain:\nmovl $24, %eax\naddl $29, %eax\nret\n",
               "reference": 53,
+              "stdin": "",
+              "reference_output": "",
               "build": 0,
               "zx": 53,
+              "zx_output": "",
               "export": 0,
-              "native": 53
+              "native": 53,
+              "native_output": ""
             },
             "add/Intel": {
               "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov eax, 24\nadd eax, 29\nret\n",
               "reference": 53,
+              "stdin": "",
+              "reference_output": "",
               "build": 0,
               "zx": 53,
+              "zx_output": "",
               "export": 0,
-              "native": 53
+              "native": 53,
+              "native_output": ""
             },
             "subtract/AT&T": {
               "source": ".text\n.globl main\nmain:\nmovl $90, %eax\nmovl $29, %ecx\nsubl %ecx, %eax\nret\n",
               "reference": 61,
+              "stdin": "",
+              "reference_output": "",
               "build": 0,
               "zx": 61,
+              "zx_output": "",
               "export": 0,
-              "native": 61
+              "native": 61,
+              "native_output": ""
             },
             "subtract/Intel": {
               "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov eax, 90\nmov ecx, 29\nsub eax, ecx\nret\n",
               "reference": 61,
+              "stdin": "",
+              "reference_output": "",
               "build": 0,
               "zx": 61,
+              "zx_output": "",
               "export": 0,
-              "native": 61
+              "native": 61,
+              "native_output": ""
             },
             "multiply/AT&T": {
               "source": ".text\n.globl main\nmain:\nmovl $7, %eax\nmovl $11, %ecx\nimull %ecx, %eax\nret\n",
               "reference": 77,
+              "stdin": "",
+              "reference_output": "",
               "build": 0,
               "zx": 77,
+              "zx_output": "",
               "export": 0,
-              "native": 77
+              "native": 77,
+              "native_output": ""
             },
             "multiply/Intel": {
               "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov eax, 7\nmov ecx, 11\nimul eax, ecx\nret\n",
               "reference": 77,
+              "stdin": "",
+              "reference_output": "",
               "build": 0,
               "zx": 77,
+              "zx_output": "",
               "export": 0,
-              "native": 77
+              "native": 77,
+              "native_output": ""
             },
             "xor/AT&T": {
               "source": ".text\n.globl main\nmain:\nmovl $45, %eax\nmovl $27, %ecx\nxorl %ecx, %eax\nret\n",
               "reference": 54,
+              "stdin": "",
+              "reference_output": "",
               "build": 0,
               "zx": 54,
+              "zx_output": "",
               "export": 0,
-              "native": 54
+              "native": 54,
+              "native_output": ""
             },
             "xor/Intel": {
               "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov eax, 45\nmov ecx, 27\nxor eax, ecx\nret\n",
               "reference": 54,
+              "stdin": "",
+              "reference_output": "",
               "build": 0,
               "zx": 54,
+              "zx_output": "",
               "export": 0,
-              "native": 54
+              "native": 54,
+              "native_output": ""
             },
             "jump/AT&T": {
               "source": ".text\n.globl main\nmain:\nmovl $71, %eax\njmp .Ldone\nmovl $19, %eax\n.Ldone:\nret\n",
               "reference": 71,
+              "stdin": "",
+              "reference_output": "",
               "build": 0,
               "zx": 71,
+              "zx_output": "",
               "export": 0,
-              "native": 71
+              "native": 71,
+              "native_output": ""
             },
             "jump/Intel": {
               "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov eax, 71\njmp .Ldone\nmov eax, 19\n.Ldone:\nret\n",
               "reference": 71,
+              "stdin": "",
+              "reference_output": "",
               "build": 0,
               "zx": 71,
+              "zx_output": "",
               "export": 0,
-              "native": 71
+              "native": 71,
+              "native_output": ""
             },
             "equal/AT&T": {
               "source": ".text\n.globl main\nmain:\nmovl $42, %eax\ncmpl $42, %eax\nje .Ldone\nmovl $17, %eax\n.Ldone:\nret\n",
               "reference": 42,
+              "stdin": "",
+              "reference_output": "",
               "build": 0,
               "zx": 42,
+              "zx_output": "",
               "export": 0,
-              "native": 42
+              "native": 42,
+              "native_output": ""
             },
             "equal/Intel": {
               "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov eax, 42\ncmp eax, 42\nje .Ldone\nmov eax, 17\n.Ldone:\nret\n",
               "reference": 42,
+              "stdin": "",
+              "reference_output": "",
               "build": 0,
               "zx": 42,
+              "zx_output": "",
               "export": 0,
-              "native": 42
+              "native": 42,
+              "native_output": ""
             },
             "unequal/AT&T": {
               "source": ".text\n.globl main\nmain:\nmovl $42, %eax\ncmpl $41, %eax\nje .Ldone\naddl $17, %eax\n.Ldone:\nret\n",
               "reference": 59,
+              "stdin": "",
+              "reference_output": "",
               "build": 0,
               "zx": 59,
+              "zx_output": "",
               "export": 0,
-              "native": 59
+              "native": 59,
+              "native_output": ""
             },
             "unequal/Intel": {
               "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov eax, 42\ncmp eax, 41\nje .Ldone\nadd eax, 17\n.Ldone:\nret\n",
               "reference": 59,
+              "stdin": "",
+              "reference_output": "",
               "build": 0,
               "zx": 59,
+              "zx_output": "",
               "export": 0,
-              "native": 59
+              "native": 59,
+              "native_output": ""
             },
             "signed/AT&T": {
               "source": ".text\n.globl main\nmain:\nmovl $68, %eax\nmovl $-3, %ecx\ncmpl $0, %ecx\njl .Ldone\nmovl $21, %eax\n.Ldone:\nret\n",
               "reference": 68,
+              "stdin": "",
+              "reference_output": "",
               "build": 0,
               "zx": 68,
+              "zx_output": "",
               "export": 0,
-              "native": 68
+              "native": 68,
+              "native_output": ""
             },
             "signed/Intel": {
               "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov eax, 68\nmov ecx, -3\ncmp ecx, 0\njl .Ldone\nmov eax, 21\n.Ldone:\nret\n",
               "reference": 68,
+              "stdin": "",
+              "reference_output": "",
               "build": 0,
               "zx": 68,
+              "zx_output": "",
               "export": 0,
-              "native": 68
+              "native": 68,
+              "native_output": ""
             },
             "loop/AT&T": {
               "source": ".text\n.globl main\nmain:\nmovl $5, %eax\nmovl $4, %ecx\n.Lagain:\naddl $5, %eax\nsubl $1, %ecx\ncmpl $0, %ecx\njne .Lagain\nret\n",
               "reference": 25,
+              "stdin": "",
+              "reference_output": "",
               "build": 0,
               "zx": 25,
+              "zx_output": "",
               "export": 0,
-              "native": 25
+              "native": 25,
+              "native_output": ""
             },
             "loop/Intel": {
               "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov eax, 5\nmov ecx, 4\n.Lagain:\nadd eax, 5\nsub ecx, 1\ncmp ecx, 0\njne .Lagain\nret\n",
               "reference": 25,
+              "stdin": "",
+              "reference_output": "",
               "build": 0,
               "zx": 25,
+              "zx_output": "",
               "export": 0,
-              "native": 25
+              "native": 25,
+              "native_output": ""
+            },
+            "high-byte/AT&T": {
+              "source": ".text\n.globl main\nmain:\nmovl $0, %eax\nmovw $23561, %ax\nmovzbl %ah, %eax\nret\n",
+              "reference": 92,
+              "stdin": "",
+              "reference_output": "",
+              "build": 0,
+              "zx": 92,
+              "zx_output": "",
+              "export": 0,
+              "native": 92,
+              "native_output": ""
+            },
+            "high-byte/Intel": {
+              "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov eax, 0\nmov ax, 23561\nmovzx eax, ah\nret\n",
+              "reference": 92,
+              "stdin": "",
+              "reference_output": "",
+              "build": 0,
+              "zx": 92,
+              "zx_output": "",
+              "export": 0,
+              "native": 92,
+              "native_output": ""
+            },
+            "sign-extend/AT&T": {
+              "source": ".text\n.globl main\nmain:\nmovl $128, %ecx\nmovsbl %cl, %ecx\nmovl $73, %eax\ntestl %ecx, %ecx\njs .Ldone\nmovl $5, %eax\n.Ldone:\nret\n",
+              "reference": 73,
+              "stdin": "",
+              "reference_output": "",
+              "build": 0,
+              "zx": 73,
+              "zx_output": "",
+              "export": 0,
+              "native": 73,
+              "native_output": ""
+            },
+            "sign-extend/Intel": {
+              "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov ecx, 128\nmovsx ecx, cl\nmov eax, 73\ntest ecx, ecx\njs .Ldone\nmov eax, 5\n.Ldone:\nret\n",
+              "reference": 73,
+              "stdin": "",
+              "reference_output": "",
+              "build": 0,
+              "zx": 73,
+              "zx_output": "",
+              "export": 0,
+              "native": 73,
+              "native_output": ""
+            },
+            "zero-upper/AT&T": {
+              "source": ".text\n.globl main\nmain:\nmovq $-1, %rax\nmovl $12, %eax\ncmpq $12, %rax\nsete %al\nmovzbl %al, %eax\nret\n",
+              "reference": 1,
+              "stdin": "",
+              "reference_output": "",
+              "build": 0,
+              "zx": 1,
+              "zx_output": "",
+              "export": 0,
+              "native": 1,
+              "native_output": ""
+            },
+            "zero-upper/Intel": {
+              "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov rax, -1\nmov eax, 12\ncmp rax, 12\nsete al\nmovzx eax, al\nret\n",
+              "reference": 1,
+              "stdin": "",
+              "reference_output": "",
+              "build": 0,
+              "zx": 1,
+              "zx_output": "",
+              "export": 0,
+              "native": 1,
+              "native_output": ""
+            },
+            "exchange/AT&T": {
+              "source": ".text\n.globl main\nmain:\nmovl $8, %eax\nmovl $72, %edx\nxchgl %eax, %edx\nsubl %edx, %eax\nret\n",
+              "reference": 64,
+              "stdin": "",
+              "reference_output": "",
+              "build": 0,
+              "zx": 64,
+              "zx_output": "",
+              "export": 0,
+              "native": 64,
+              "native_output": ""
+            },
+            "exchange/Intel": {
+              "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov eax, 8\nmov edx, 72\nxchg eax, edx\nsub eax, edx\nret\n",
+              "reference": 64,
+              "stdin": "",
+              "reference_output": "",
+              "build": 0,
+              "zx": 64,
+              "zx_output": "",
+              "export": 0,
+              "native": 64,
+              "native_output": ""
+            },
+            "scaled-address/AT&T": {
+              "source": ".text\n.globl main\nmain:\nmovq $15, %r8\nmovq $9, %rcx\nleal 3(%r8,%rcx,4), %eax\nret\n",
+              "reference": 54,
+              "stdin": "",
+              "reference_output": "",
+              "build": 0,
+              "zx": 54,
+              "zx_output": "",
+              "export": 0,
+              "native": 54,
+              "native_output": ""
+            },
+            "scaled-address/Intel": {
+              "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov r8, 15\nmov rcx, 9\nlea eax, [r8+rcx*4+3]\nret\n",
+              "reference": 54,
+              "stdin": "",
+              "reference_output": "",
+              "build": 0,
+              "zx": 54,
+              "zx_output": "",
+              "export": 0,
+              "native": 54,
+              "native_output": ""
+            },
+            "multiply-three/AT&T": {
+              "source": ".text\n.globl main\nmain:\nmovl $9, %ecx\nimull $8, %ecx, %eax\naddl %ecx, %eax\nret\n",
+              "reference": 81,
+              "stdin": "",
+              "reference_output": "",
+              "build": 0,
+              "zx": 81,
+              "zx_output": "",
+              "export": 0,
+              "native": 81,
+              "native_output": ""
+            },
+            "multiply-three/Intel": {
+              "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov ecx, 9\nimul eax, ecx, 8\nadd eax, ecx\nret\n",
+              "reference": 81,
+              "stdin": "",
+              "reference_output": "",
+              "build": 0,
+              "zx": 81,
+              "zx_output": "",
+              "export": 0,
+              "native": 81,
+              "native_output": ""
+            },
+            "mask/AT&T": {
+              "source": ".text\n.globl main\nmain:\nmovl $171, %eax\nandl $15, %eax\norl $80, %eax\nret\n",
+              "reference": 91,
+              "stdin": "",
+              "reference_output": "",
+              "build": 0,
+              "zx": 91,
+              "zx_output": "",
+              "export": 0,
+              "native": 91,
+              "native_output": ""
+            },
+            "mask/Intel": {
+              "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov eax, 171\nand eax, 15\nor eax, 80\nret\n",
+              "reference": 91,
+              "stdin": "",
+              "reference_output": "",
+              "build": 0,
+              "zx": 91,
+              "zx_output": "",
+              "export": 0,
+              "native": 91,
+              "native_output": ""
+            },
+            "invert/AT&T": {
+              "source": ".text\n.globl main\nmain:\nmovl $150, %eax\nnotb %al\nret\n",
+              "reference": 105,
+              "stdin": "",
+              "reference_output": "",
+              "build": 0,
+              "zx": 105,
+              "zx_output": "",
+              "export": 0,
+              "native": 105,
+              "native_output": ""
+            },
+            "invert/Intel": {
+              "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov eax, 150\nnot al\nret\n",
+              "reference": 105,
+              "stdin": "",
+              "reference_output": "",
+              "build": 0,
+              "zx": 105,
+              "zx_output": "",
+              "export": 0,
+              "native": 105,
+              "native_output": ""
+            },
+            "shift-left/AT&T": {
+              "source": ".text\n.globl main\nmain:\nmovl $13, %eax\nmovl $3, %ecx\nshll %cl, %eax\nret\n",
+              "reference": 104,
+              "stdin": "",
+              "reference_output": "",
+              "build": 0,
+              "zx": 104,
+              "zx_output": "",
+              "export": 0,
+              "native": 104,
+              "native_output": ""
+            },
+            "shift-left/Intel": {
+              "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov eax, 13\nmov ecx, 3\nshl eax, cl\nret\n",
+              "reference": 104,
+              "stdin": "",
+              "reference_output": "",
+              "build": 0,
+              "zx": 104,
+              "zx_output": "",
+              "export": 0,
+              "native": 104,
+              "native_output": ""
+            },
+            "shift-right/AT&T": {
+              "source": ".text\n.globl main\nmain:\nmovq $-1, %rax\nshrq $60, %rax\nret\n",
+              "reference": 15,
+              "stdin": "",
+              "reference_output": "",
+              "build": 0,
+              "zx": 15,
+              "zx_output": "",
+              "export": 0,
+              "native": 15,
+              "native_output": ""
+            },
+            "shift-right/Intel": {
+              "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov rax, -1\nshr rax, 60\nret\n",
+              "reference": 15,
+              "stdin": "",
+              "reference_output": "",
+              "build": 0,
+              "zx": 15,
+              "zx_output": "",
+              "export": 0,
+              "native": 15,
+              "native_output": ""
+            },
+            "shift-sign/AT&T": {
+              "source": ".text\n.globl main\nmain:\nmovl $-128, %eax\nsarl $3, %eax\nnegl %eax\nret\n",
+              "reference": 16,
+              "stdin": "",
+              "reference_output": "",
+              "build": 0,
+              "zx": 16,
+              "zx_output": "",
+              "export": 0,
+              "native": 16,
+              "native_output": ""
+            },
+            "shift-sign/Intel": {
+              "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov eax, -128\nsar eax, 3\nneg eax\nret\n",
+              "reference": 16,
+              "stdin": "",
+              "reference_output": "",
+              "build": 0,
+              "zx": 16,
+              "zx_output": "",
+              "export": 0,
+              "native": 16,
+              "native_output": ""
+            },
+            "carry/AT&T": {
+              "source": ".text\n.globl main\nmain:\nmovl $255, %eax\naddb $1, %al\nincl %eax\nsetc %cl\nmovzbl %cl, %eax\nret\n",
+              "reference": 1,
+              "stdin": "",
+              "reference_output": "",
+              "build": 0,
+              "zx": 1,
+              "zx_output": "",
+              "export": 0,
+              "native": 1,
+              "native_output": ""
+            },
+            "carry/Intel": {
+              "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov eax, 255\nadd al, 1\ninc eax\nsetc cl\nmovzx eax, cl\nret\n",
+              "reference": 1,
+              "stdin": "",
+              "reference_output": "",
+              "build": 0,
+              "zx": 1,
+              "zx_output": "",
+              "export": 0,
+              "native": 1,
+              "native_output": ""
+            },
+            "overflow/AT&T": {
+              "source": ".text\n.globl main\nmain:\nmovl $2147483647, %eax\naddl $1, %eax\nseto %al\nmovzbl %al, %eax\nret\n",
+              "reference": 1,
+              "stdin": "",
+              "reference_output": "",
+              "build": 0,
+              "zx": 1,
+              "zx_output": "",
+              "export": 0,
+              "native": 1,
+              "native_output": ""
+            },
+            "overflow/Intel": {
+              "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov eax, 2147483647\nadd eax, 1\nseto al\nmovzx eax, al\nret\n",
+              "reference": 1,
+              "stdin": "",
+              "reference_output": "",
+              "build": 0,
+              "zx": 1,
+              "zx_output": "",
+              "export": 0,
+              "native": 1,
+              "native_output": ""
+            },
+            "unsigned/AT&T": {
+              "source": ".text\n.globl main\nmain:\nmovl $-1, %eax\ncmpl $2, %eax\nseta %al\nmovzbl %al, %eax\nret\n",
+              "reference": 1,
+              "stdin": "",
+              "reference_output": "",
+              "build": 0,
+              "zx": 1,
+              "zx_output": "",
+              "export": 0,
+              "native": 1,
+              "native_output": ""
+            },
+            "unsigned/Intel": {
+              "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov eax, -1\ncmp eax, 2\nseta al\nmovzx eax, al\nret\n",
+              "reference": 1,
+              "stdin": "",
+              "reference_output": "",
+              "build": 0,
+              "zx": 1,
+              "zx_output": "",
+              "export": 0,
+              "native": 1,
+              "native_output": ""
+            },
+            "conditional/AT&T": {
+              "source": ".text\n.globl main\nmain:\nmovl $31, %ecx\nmovl $68, %eax\ncmpl %eax, %ecx\ncmovl %ecx, %eax\nret\n",
+              "reference": 31,
+              "stdin": "",
+              "reference_output": "",
+              "build": 0,
+              "zx": 31,
+              "zx_output": "",
+              "export": 0,
+              "native": 31,
+              "native_output": ""
+            },
+            "conditional/Intel": {
+              "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov ecx, 31\nmov eax, 68\ncmp ecx, eax\ncmovl eax, ecx\nret\n",
+              "reference": 31,
+              "stdin": "",
+              "reference_output": "",
+              "build": 0,
+              "zx": 31,
+              "zx_output": "",
+              "export": 0,
+              "native": 31,
+              "native_output": ""
+            },
+            "numeric-label/AT&T": {
+              "source": ".text\n.globl main\nmain:\nmovl $6, %eax\nmovl $3, %ecx\n1:\nshll $1, %eax\ndecl %ecx\njnz 1b\nret\n",
+              "reference": 48,
+              "stdin": "",
+              "reference_output": "",
+              "build": 0,
+              "zx": 48,
+              "zx_output": "",
+              "export": 0,
+              "native": 48,
+              "native_output": ""
+            },
+            "numeric-label/Intel": {
+              "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\nmov eax, 6\nmov ecx, 3\n1:\nshl eax, 1\ndec ecx\njnz 1b\nret\n",
+              "reference": 48,
+              "stdin": "",
+              "reference_output": "",
+              "build": 0,
+              "zx": 48,
+              "zx_output": "",
+              "export": 0,
+              "native": 48,
+              "native_output": ""
+            },
+            "stack/AT&T": {
+              "source": ".text\n.globl main\nmain:\npushq $12\npushq $55\npopq %rax\npopq %rcx\nsubq %rcx, %rax\nret\n",
+              "reference": 43,
+              "stdin": "",
+              "reference_output": "",
+              "build": 0,
+              "zx": 43,
+              "zx_output": "",
+              "export": 0,
+              "native": 43,
+              "native_output": ""
+            },
+            "stack/Intel": {
+              "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\npush 12\npush 55\npop rax\npop rcx\nsub rax, rcx\nret\n",
+              "reference": 43,
+              "stdin": "",
+              "reference_output": "",
+              "build": 0,
+              "zx": 43,
+              "zx_output": "",
+              "export": 0,
+              "native": 43,
+              "native_output": ""
+            },
+            "call/AT&T": {
+              "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $13, %eax\ncall .Ltwice\ncall .Ltwice\nleave\nret\n.Ltwice:\naddl %eax, %eax\nret\n",
+              "reference": 52,
+              "stdin": "",
+              "reference_output": "",
+              "build": 0,
+              "zx": 52,
+              "zx_output": "",
+              "export": 0,
+              "native": 52,
+              "native_output": ""
+            },
+            "call/Intel": {
+              "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\npush rbp\nmov rbp, rsp\nmov eax, 13\ncall .Ltwice\ncall .Ltwice\nleave\nret\n.Ltwice:\nadd eax, eax\nret\n",
+              "reference": 52,
+              "stdin": "",
+              "reference_output": "",
+              "build": 0,
+              "zx": 52,
+              "zx_output": "",
+              "export": 0,
+              "native": 52,
+              "native_output": ""
+            },
+            "output/AT&T": {
+              "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $90, %edi\ncall putchar\nmovl $10, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
+              "reference": 0,
+              "stdin": "",
+              "reference_output": "Z\n",
+              "build": 0,
+              "zx": 0,
+              "zx_output": "Z\n",
+              "export": 0,
+              "native": 0,
+              "native_output": "Z\n"
+            },
+            "output/Intel": {
+              "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\npush rbp\nmov rbp, rsp\nmov edi, 90\ncall putchar\nmov edi, 10\ncall putchar\nxor eax, eax\nleave\nret\n",
+              "reference": 0,
+              "stdin": "",
+              "reference_output": "Z\n",
+              "build": 0,
+              "zx": 0,
+              "zx_output": "Z\n",
+              "export": 0,
+              "native": 0,
+              "native_output": "Z\n"
+            },
+            "input/AT&T": {
+              "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\ncall getchar\nmovl %eax, %edi\nincl %edi\ncall putchar\nmovl $17, %eax\nleave\nret\n",
+              "reference": 17,
+              "stdin": "A",
+              "reference_output": "B",
+              "build": 0,
+              "zx": 17,
+              "zx_output": "B",
+              "export": 0,
+              "native": 17,
+              "native_output": "B"
+            },
+            "input/Intel": {
+              "source": ".intel_syntax noprefix\n.text\n.globl main\nmain:\npush rbp\nmov rbp, rsp\ncall getchar\nmov edi, eax\ninc edi\ncall putchar\nmov eax, 17\nleave\nret\n",
+              "reference": 17,
+              "stdin": "A",
+              "reference_output": "B",
+              "build": 0,
+              "zx": 17,
+              "zx_output": "B",
+              "export": 0,
+              "native": 17,
+              "native_output": "B"
             }
           },
-          "categories": ["Arithmetic", "Branches", "Registers"],
+          "categories": [
+            "Arithmetic",
+            "Bit operations",
+            "Branches",
+            "Console",
+            "Flags",
+            "Registers",
+            "Stack and calls"
+          ],
           "summary": {
-            "features": 11
+            "features": 31
           },
           "shards": {
-            "features": ["/assets/coverage/x86-zx/features-0.json?v=3a384f9b193cc27b"],
-            "results": ["/assets/coverage/x86-zx/results-0.json?v=359a94303020fb04"]
+            "features": ["/assets/coverage/x86-zx/features-0.json?v=86749cbb23f9740c"],
+            "results": ["/assets/coverage/x86-zx/results-0.json?v=d5969809e4b8862a"]
           }
         },
         "groups": {}
