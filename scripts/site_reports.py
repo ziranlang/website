@@ -1873,7 +1873,7 @@ def section(name, suite, measured, *, grammar=None, packages=None):
             for runtime, title in (("zx", "ZX"), ("portable", "Portable"),
                                    ("native", "Native"), ("native-dom", "Native DOM host")):
                 backend_names[f"{frontend}/{runtime}"] = f"{language} · {title}"
-    backend_table = validation.backend_table(suite, backend_names, backend_label, label, evidence_ui.count)
+    backend_table = evidence_ui.backend_table(suite, backend_names, backend_label, label, evidence_ui.count)
     evidence = []
     for item in measured.get("inputs", []):
         # Link retired source files to their captured directory, never to the current compiler.
@@ -1961,8 +1961,8 @@ def section(name, suite, measured, *, grammar=None, packages=None):
         breakdown = coverage_go.breakdown(suite, measured, library_run)
         gallery = ('<a href="/coverage/go-stdlib">Package evidence</a>'
                    '<a href="/coverage/go-stdlib?depth=external#go-stdlib-features">Third-party packages</a>')
-        sampling = ('<h3>Grammar measurement</h3>' + validation.provenance(grammar, measured) + sampling
-                    + '<h3>Package measurement</h3>' + validation.provenance(packages['go-stdlib'], library_run)
+        sampling = ('<h3>Grammar measurement</h3>' + evidence_ui.provenance(grammar, measured) + sampling
+                    + '<h3>Package measurement</h3>' + evidence_ui.provenance(packages['go-stdlib'], library_run)
                     + '<a href="/coverage/go-stdlib#go-stdlib-inputs">Package inputs and source hashes</a>')
     if name == 'go-stdlib':
         gallery = '<a href="/coverage/go">Go grammar and standard library</a>'
@@ -2016,7 +2016,7 @@ def section(name, suite, measured, *, grammar=None, packages=None):
       <div class="suite-overview">
         <div>
           <h1 id="{name}-title">{title}</h1>
-          {breakdown if name == "go" else validation.provenance(suite, measured)}
+          {breakdown if name == "go" else evidence_ui.provenance(suite, measured)}
           <p><strong>{passed:,} / {s['features']:,} {units} passed.</strong> {failed:,} failing · {untested:,} untested.</p>
           {lua_breakdown(suite) if name == 'lua' else ''}
           <nav class="report-links" aria-label="{label} evidence">

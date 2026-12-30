@@ -214,7 +214,7 @@ class CoverageEvidenceTest(unittest.TestCase):
             dict(status='fail', cases=['image/render']),
             dict(status='untested', cases=[]),
         ])
-        text = evidence.provenance(suite, dict(commit='1' * 40, generated_at='2026-12-26'))
+        text = site.evidence_ui.provenance(suite, dict(commit='1' * 40, generated_at='2026-12-26'))
         self.assertIn('Page tests passed for 2 features', text)
         self.assertIn('Another 1 passed only PDF object structure checks', text)
         self.assertNotIn('These checks measure behavior', text)
@@ -1243,7 +1243,7 @@ class CoverageEvidenceTest(unittest.TestCase):
             evidence.validate(report, suite, baseline, dict(baseline, inputs=baseline['inputs'][1:]))
         measured['freeze']['artifacts'].pop('compiler')
         with self.assertRaisesRegex(ValueError, 'Inconsistent frozen evidence'):
-            evidence.provenance(suite, measured)
+            site.evidence_ui.provenance(suite, measured)
 
     def test_lua_measurement_inputs(self):
         capture = site.capture('lua')

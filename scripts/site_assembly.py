@@ -128,7 +128,7 @@ def render_execution(site, catalog, suite):
             '(the low eight bits of main). Build statuses must be zero. These samples measure only '
             'the listed programs. Other operands, instructions and backends remain unmeasured. '
             'The separate encoding inventories check object bytes without running instructions.')
-    table = site.validation.backend_table(suite, {'zx': 'Saved ZX image', 'native': 'Native export'},
+    table = site.evidence_ui.backend_table(suite, {'zx': 'Saved ZX image', 'native': 'Native export'},
                                           'Cases by syntax', 'Assembly', site.evidence_ui.count)
     return report(site, catalog, EXECUTION, suite, 'Assembly', 'x86-64 → ZX', 'Execution · ZX and native',
                   GNU, note, 'python3 -B tests/coverage/assembly/execution.py',

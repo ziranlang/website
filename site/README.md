@@ -254,7 +254,7 @@ first paint. The site theme and exported Material UI theme are independent.
   the live framework pages and both galleries with `./ziran`, checks the examples against their pinned
   inventories and versions local CSS/JS URLs by content hash. Include the generated
   `website/site/mui.html`, `website/site/mui/`, `website/site/assets/mui-runtime/`, `website/site/cui.html`,
-  `website/site/cui/`, `website/site/assets/cui-runtime/`, `site/examples/` and
+  `website/site/cui/`, `website/site/assets/cui-runtime/`, `website/site/examples/` and
   `website/site/assets/framework-runtime/` in the upload.
   These outputs are ignored by Git. The build requires all eight previews to
   start. It also checks the moving LÖVE scene and terminal prompt in all four
@@ -265,20 +265,20 @@ first paint. The site theme and exported Material UI theme are independent.
   `./ziran`. Page rendering, asset hashing, inventory checks and browser checks
   always run. Local builds continue to compile previews directly.
 - `python3 website/scripts/site_links.py` verifies that every local href/src names a
-  file in `site/` and every fragment names an id on its target page.
+  file in `website/site/` and every fragment names an id on its target page.
 - `npm run format:check` covers changed JS/CSS.
-- Browser verification: serve `site/` locally and capture phone and wide
+- Browser verification: serve `website/site/` locally and capture phone and wide
   layouts in light and dark themes with a private headless Chromium.
 
 Rebuild the documentation and check the complete site before pushing:
 
     python3 website/scripts/site_docs.py
     python3 website/scripts/site_assets.py
-    node_modules/.bin/prettier --write site/*.html website/site/docs/*.html website/site/coverage/*.html
+    node_modules/.bin/prettier --write website/site/*.html website/site/docs/*.html website/site/coverage/*.html
     python3 website/scripts/site_links.py
 
 For a temporary local preview, run `python3 -m http.server --bind 127.0.0.1
---directory site 8000` and open `http://127.0.0.1:8000/coverage.html`.
+--directory website/site 8000` and open `http://127.0.0.1:8000/coverage.html`.
 Open `/coverage/typescript.html` or `/modules.html` directly in this static
 preview. Use a Pages preview for extensionless navigation and redirects. Stop the preview
 when verification is complete. Cloudflare's worker redirects `/cockpit` to
