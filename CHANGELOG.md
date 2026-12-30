@@ -1,5 +1,5 @@
 # Changelog
 
 ## [Unreleased]
-- GLSL and WGSL coverage now shows shader validation results and untested features.
+- Shader coverage now checks WGSL buffer views, subgroup election and external textures against Tint alongside the GLSL results.
 - The website now owns the public pages, galleries, coverage reports and publishing tools separately from the SDK.

@@ -168,7 +168,7 @@
             <h1 id="wgsl-title">WGSL module validation</h1>
             <p>
               <strong>Saved run · current inputs unverified</strong> · 2026-12-30 ·
-              <code>42a153703594</code><br />Compiler hash unavailable · Runner hash
+              <code>6061332c9569</code><br />Compiler hash unavailable · Runner hash
               unavailable
             </p>
             <p>
@@ -176,7 +176,7 @@
               <a href="/coverage/method">How to read the evidence</a>
             </p>
             <p>
-              <strong>165 / 170 inventory features passed.</strong> 0 failing · 5
+              <strong>170 / 170 inventory features passed.</strong> 0 failing · 0
               untested.
             </p>
 
@@ -191,27 +191,27 @@
               <summary>Measurement details</summary>
               <p>
                 Selected source rules and built-in names from the November 2026 W3C
-                draft. Native C99 acceptance is compared with wgpu-native shader module
-                creation through wgpu 0.28.1. Each row covers its listed inputs only.
-                Pipeline creation, rendering and runtime semantics are outside this
-                measurement.
+                draft. Native C99 acceptance is compared with Tint shader module
+                validation through Dawn (webgpu 0.6.2, null backend, draft features
+                enabled). Each row covers its listed inputs only. Pipeline creation,
+                rendering and runtime semantics are outside this measurement.
               </p>
-              <p>191 / 196 cases passed, 0 failed; 5 unresolved.</p>
+              <p>201 / 201 cases passed, 0 failed.</p>
 
               <p class="depth-links">
                 <a href="/coverage/wgsl?depth=single#wgsl-features"
-                  >144 with one registered case</a
+                  >140 with one registered case</a
                 >
               </p>
               <p>Targets · c99/native</p>
               <p>
-                Changes · 174 comparable cases since 2026-12-30 · 0 regressed · 0
-                recovered · 17 added · 16 removed
+                Changes · 191 comparable cases since 2026-12-30 · 0 regressed · 0
+                recovered · 5 added · 0 removed
               </p>
 
               <p class="measurement">
-                <time datetime="2026-12-30T17:23:45.551Z"
-                  >2026-12-30 17:23:45.551 UTC</time
+                <time datetime="2026-12-30T17:28:42.437Z"
+                  >2026-12-30 17:28:42.437 UTC</time
                 >
                 ·
                 <a
@@ -246,7 +246,7 @@
               aria-labelledby="wgsl-diagram-title"
             >
               <title id="wgsl-diagram-title">
-                Inventory · 165 passed, 0 failing, 5 untested
+                Inventory · 170 passed, 0 failing, 0 untested
               </title>
               <circle class="ring-track" cx="60" cy="60" r="44" />
               <circle
@@ -254,7 +254,7 @@
                 cx="60"
                 cy="60"
                 r="44"
-                stroke-dasharray="268.32897 276.46015"
+                stroke-dasharray="276.46015 276.46015"
                 transform="rotate(-90 60 60)"
               />
               <circle
@@ -263,16 +263,16 @@
                 cy="60"
                 r="44"
                 stroke-dasharray="0.00000 276.46015"
-                stroke-dashoffset="-268.32897"
+                stroke-dashoffset="-276.46015"
                 transform="rotate(-90 60 60)"
               />
-              <text class="ring-value" x="60" y="58" text-anchor="middle">97.1%</text>
+              <text class="ring-value" x="60" y="58" text-anchor="middle">100%</text>
               <text class="ring-label" x="60" y="73" text-anchor="middle">passed</text>
             </svg>
             <ul class="chart-key" aria-label="Inventory">
               <li>
                 <i class="swatch pass" aria-hidden="true"></i>Passed<strong
-                  ><a href="/coverage/wgsl?state=pass#wgsl-features">165</a></strong
+                  ><a href="/coverage/wgsl?state=pass#wgsl-features">170</a></strong
                 >
               </li>
               <li>
@@ -280,7 +280,7 @@
               </li>
               <li>
                 <i class="swatch untested" aria-hidden="true"></i>Untested<strong
-                  ><a href="/coverage/wgsl?state=untested#wgsl-features">5</a></strong
+                  >0</strong
                 >
               </li>
             </ul>
@@ -407,16 +407,11 @@
                 <td data-label="Passing">
                   <a
                     href="/coverage/wgsl?state=pass&amp;category=Built-in+functions#wgsl-features"
-                    >129</a
+                    >134</a
                   >
                 </td>
                 <td data-label="Failing">0</td>
-                <td data-label="Untested">
-                  <a
-                    href="/coverage/wgsl?state=untested&amp;category=Built-in+functions#wgsl-features"
-                    >5</a
-                  >
-                </td>
+                <td data-label="Untested">0</td>
               </tr>
             </tbody>
           </table>
@@ -429,7 +424,6 @@
                 <th scope="col">Backend</th>
                 <th scope="col">Passed</th>
                 <th scope="col">Failed</th>
-                <th scope="col">Unresolved</th>
               </tr>
             </thead>
             <tbody>
@@ -437,16 +431,10 @@
                 <th scope="row">c99/native</th>
                 <td>
                   <a href="/coverage/wgsl?outcome=c99%2Fnative%3Apass#wgsl-features"
-                    >191</a
+                    >201</a
                   >
                 </td>
                 <td>0</td>
-                <td>
-                  <a
-                    href="/coverage/wgsl?outcome=c99%2Fnative%3Aunresolved#wgsl-features"
-                    >5</a
-                  >
-                </td>
               </tr>
             </tbody>
           </table>
@@ -456,36 +444,6 @@
           <summary>Observed failures · 0</summary>
           <ul>
             <li>None observed.</li>
-          </ul>
-        </details>
-        <details>
-          <summary>Unresolved reference results</summary>
-          <ul>
-            <li>
-              <code>builtin.bufferArrayView/97</code>
-              <pre>
-Reference reject, Ziran accept. @group(0) @binding(0) var&lt;storage,read&gt; a:buffer;@compute @workgroup_size(1) fn main(){let result=bufferArrayView&lt;array&lt;u32&gt;&gt;(&amp;a,0u,4u);}</pre>
-            </li>
-            <li>
-              <code>builtin.bufferLength/98</code>
-              <pre>
-Reference reject, Ziran accept. @group(0) @binding(0) var&lt;storage,read&gt; a:buffer;@compute @workgroup_size(1) fn main(){let result=bufferLength(&amp;a);}</pre>
-            </li>
-            <li>
-              <code>builtin.bufferView/99</code>
-              <pre>
-Reference reject, Ziran accept. @group(0) @binding(0) var&lt;storage,read&gt; a:buffer;@compute @workgroup_size(1) fn main(){let result=bufferView&lt;u32&gt;(&amp;a,0u);}</pre>
-            </li>
-            <li>
-              <code>builtin.subgroupElect/163</code>
-              <pre>
-Reference reject, Ziran accept. @compute @workgroup_size(1) fn main(){let result=subgroupElect();}</pre>
-            </li>
-            <li>
-              <code>builtin.textureSampleBaseClampToEdge/179</code>
-              <pre>
-Reference reject, Ziran accept. @group(0) @binding(0) var t:texture_external;@group(0) @binding(1) var s:sampler;@fragment fn main(){let result=textureSampleBaseClampToEdge(t,s,vec2f(0.));}</pre>
-            </li>
           </ul>
         </details>
         <details id="wgsl-features" class="feature-explorer" data-suite="wgsl">
@@ -521,7 +479,7 @@ Reference reject, Ziran accept. @group(0) @binding(0) var t:texture_external;@gr
             <label
               >Case coverage<select id="wgsl-depth">
                 <option value="all">All cases</option>
-                <option value="single">With one registered case (144)</option>
+                <option value="single">With one registered case (140)</option>
               </select></label
             >
             <label
@@ -530,7 +488,6 @@ Reference reject, Ziran accept. @group(0) @binding(0) var t:texture_external;@gr
                 <option value="pass">Passed</option>
                 <option value="fail">Failed</option>
                 <option value="c99/native:pass">c99/native · passed</option>
-                <option value="c99/native:unresolved">c99/native · unresolved</option>
               </select></label
             >
             <button type="button" id="wgsl-reset">Reset</button
@@ -571,7 +528,7 @@ Reference reject, Ziran accept. @group(0) @binding(0) var t:texture_external;@gr
         </details>
 
         <p class="muted">
-          Measured checkout base <code>42a15370359499a77954cef8731905034acbacf2</code>.
+          Measured checkout base <code>6061332c9569e84e0f42be1e2f9979e6dc9e4847</code>.
           Local source changes, where present, are identified by exact input hashes
           below. This is a saved local measurement, not a CI result.
         </p>
@@ -580,7 +537,7 @@ Reference reject, Ziran accept. @group(0) @binding(0) var t:texture_external;@gr
           <ul class="evidence">
             <li>
               <a
-                href="https://git.waozi.xyz/ziran/ziran/src/commit/42a15370359499a77954cef8731905034acbacf2/Makefile"
+                href="https://git.waozi.xyz/ziran/ziran/src/commit/6061332c9569e84e0f42be1e2f9979e6dc9e4847/Makefile"
                 >Makefile</a
               ><code class="digest"
                 >SHA-256
@@ -643,7 +600,7 @@ Reference reject, Ziran accept. @group(0) @binding(0) var t:texture_external;@gr
             </li>
             <li>
               <a
-                href="https://git.waozi.xyz/ziran/ziran/src/commit/42a15370359499a77954cef8731905034acbacf2/package-lock.json"
+                href="https://git.waozi.xyz/ziran/ziran/src/commit/6061332c9569e84e0f42be1e2f9979e6dc9e4847/package-lock.json"
                 >package-lock.json</a
               ><code class="digest"
                 >SHA-256
@@ -652,7 +609,7 @@ Reference reject, Ziran accept. @group(0) @binding(0) var t:texture_external;@gr
             </li>
             <li>
               <a
-                href="https://git.waozi.xyz/ziran/ziran/src/commit/42a15370359499a77954cef8731905034acbacf2/package.json"
+                href="https://git.waozi.xyz/ziran/ziran/src/commit/6061332c9569e84e0f42be1e2f9979e6dc9e4847/package.json"
                 >package.json</a
               ><code class="digest"
                 >SHA-256
@@ -660,17 +617,15 @@ Reference reject, Ziran accept. @group(0) @binding(0) var t:texture_external;@gr
               >
             </li>
             <li>
-              <a
-                href="https://git.waozi.xyz/ziran/ziran/src/commit/42a15370359499a77954cef8731905034acbacf2/scripts/site_coverage.py"
-                >scripts/site_coverage.py</a
-              ><code class="digest"
+              <code>scripts/site_coverage.py</code> · local source changes<code
+                class="digest"
                 >SHA-256
-                e8a5f7dbaa0883c6b164c2dfd5e23bd5ebcfea7bad4980ffc4ffa0c43c3d11c2</code
+                3bc7f41f8d079763d890e53a8a4c31f868453713043687d0ec8cb647d70b35fb</code
               >
             </li>
             <li>
               <a
-                href="https://git.waozi.xyz/ziran/ziran/src/commit/42a15370359499a77954cef8731905034acbacf2/tests/coverage/README.md"
+                href="https://git.waozi.xyz/ziran/ziran/src/commit/6061332c9569e84e0f42be1e2f9979e6dc9e4847/tests/coverage/README.md"
                 >tests/coverage/README.md</a
               ><code class="digest"
                 >SHA-256
@@ -679,7 +634,7 @@ Reference reject, Ziran accept. @group(0) @binding(0) var t:texture_external;@gr
             </li>
             <li>
               <a
-                href="https://git.waozi.xyz/ziran/ziran/src/commit/42a15370359499a77954cef8731905034acbacf2/tests/coverage/compiler.ts"
+                href="https://git.waozi.xyz/ziran/ziran/src/commit/6061332c9569e84e0f42be1e2f9979e6dc9e4847/tests/coverage/compiler.ts"
                 >tests/coverage/compiler.ts</a
               ><code class="digest"
                 >SHA-256
@@ -688,7 +643,7 @@ Reference reject, Ziran accept. @group(0) @binding(0) var t:texture_external;@gr
             </li>
             <li>
               <a
-                href="https://git.waozi.xyz/ziran/ziran/src/commit/42a15370359499a77954cef8731905034acbacf2/tests/coverage/inventory.schema.json"
+                href="https://git.waozi.xyz/ziran/ziran/src/commit/6061332c9569e84e0f42be1e2f9979e6dc9e4847/tests/coverage/inventory.schema.json"
                 >tests/coverage/inventory.schema.json</a
               ><code class="digest"
                 >SHA-256
@@ -699,12 +654,12 @@ Reference reject, Ziran accept. @group(0) @binding(0) var t:texture_external;@gr
               <code>tests/coverage/run.ts</code> · local source changes<code
                 class="digest"
                 >SHA-256
-                eeda3c4e22d76cea8652c31b3aae2e35f3dec2022c7f32bd3da5bbfbc61160a3</code
+                9ada653d3e7f48e1f1eb49b626b2fedbabdaf2cd316bf7f64c8147c348e00881</code
               >
             </li>
             <li>
               <a
-                href="https://git.waozi.xyz/ziran/ziran/src/commit/42a15370359499a77954cef8731905034acbacf2/tests/coverage/scoring.ts"
+                href="https://git.waozi.xyz/ziran/ziran/src/commit/6061332c9569e84e0f42be1e2f9979e6dc9e4847/tests/coverage/scoring.ts"
                 >tests/coverage/scoring.ts</a
               ><code class="digest"
                 >SHA-256
@@ -713,16 +668,16 @@ Reference reject, Ziran accept. @group(0) @binding(0) var t:texture_external;@gr
             </li>
             <li>
               <a
-                href="https://git.waozi.xyz/ziran/ziran/src/commit/42a15370359499a77954cef8731905034acbacf2/tests/coverage/shaders/README.md"
+                href="https://git.waozi.xyz/ziran/ziran/src/commit/6061332c9569e84e0f42be1e2f9979e6dc9e4847/tests/coverage/shaders/README.md"
                 >tests/coverage/shaders/README.md</a
               ><code class="digest"
                 >SHA-256
-                efed331d470274d3365a6279d5adf5a0e27e6bae85e9821138eda0fa820ae913</code
+                134e50fee7e0a7d8a4f4534535813260004ce887672e6785b9d3167e42bc72cd</code
               >
             </li>
             <li>
               <a
-                href="https://git.waozi.xyz/ziran/ziran/src/commit/42a15370359499a77954cef8731905034acbacf2/tests/coverage/shaders/inventory.py"
+                href="https://git.waozi.xyz/ziran/ziran/src/commit/6061332c9569e84e0f42be1e2f9979e6dc9e4847/tests/coverage/shaders/inventory.py"
                 >tests/coverage/shaders/inventory.py</a
               ><code class="digest"
                 >SHA-256
@@ -731,7 +686,7 @@ Reference reject, Ziran accept. @group(0) @binding(0) var t:texture_external;@gr
             </li>
             <li>
               <a
-                href="https://git.waozi.xyz/ziran/ziran/src/commit/42a15370359499a77954cef8731905034acbacf2/tests/coverage/shaders/probe.c"
+                href="https://git.waozi.xyz/ziran/ziran/src/commit/6061332c9569e84e0f42be1e2f9979e6dc9e4847/tests/coverage/shaders/probe.c"
                 >tests/coverage/shaders/probe.c</a
               ><code class="digest"
                 >SHA-256
@@ -740,25 +695,34 @@ Reference reject, Ziran accept. @group(0) @binding(0) var t:texture_external;@gr
             </li>
             <li>
               <a
-                href="https://git.waozi.xyz/ziran/ziran/src/commit/42a15370359499a77954cef8731905034acbacf2/tests/coverage/shaders/run.py"
+                href="https://git.waozi.xyz/ziran/ziran/src/commit/6061332c9569e84e0f42be1e2f9979e6dc9e4847/tests/coverage/shaders/run.py"
                 >tests/coverage/shaders/run.py</a
               ><code class="digest"
                 >SHA-256
-                12588ecb2d2dc7861fbd5429f88c9bdab91703590a5288b1c115064ec572c913</code
+                a2ed1f512ff86f264100cf31bbda9cf0bb7cb4cd56c57a8c90f106c4fe565bb9</code
               >
             </li>
             <li>
               <a
-                href="https://git.waozi.xyz/ziran/ziran/src/commit/42a15370359499a77954cef8731905034acbacf2/tests/coverage/shaders/signatures.py"
+                href="https://git.waozi.xyz/ziran/ziran/src/commit/6061332c9569e84e0f42be1e2f9979e6dc9e4847/tests/coverage/shaders/signatures.py"
                 >tests/coverage/shaders/signatures.py</a
               ><code class="digest"
                 >SHA-256
-                64cdf8cd66d1fd59a4dd23c6af1eeb1e46c9d6204551e7aca86f28507d55b303</code
+                c848759be1676d5a6bda0fde587aef9f0abe6d526d71501ecb9fda2526ea18b7</code
               >
             </li>
             <li>
               <a
-                href="https://git.waozi.xyz/ziran/ziran/src/commit/42a15370359499a77954cef8731905034acbacf2/tests/coverage/wgsl/inventory.json"
+                href="https://git.waozi.xyz/ziran/ziran/src/commit/6061332c9569e84e0f42be1e2f9979e6dc9e4847/tests/coverage/shaders/tint.mjs"
+                >tests/coverage/shaders/tint.mjs</a
+              ><code class="digest"
+                >SHA-256
+                fb10384a01b60603fb0378bfeaf48345368bae22bcb9adb46f94620ca8bc9aa5</code
+              >
+            </li>
+            <li>
+              <a
+                href="https://git.waozi.xyz/ziran/ziran/src/commit/6061332c9569e84e0f42be1e2f9979e6dc9e4847/tests/coverage/wgsl/inventory.json"
                 >tests/coverage/wgsl/inventory.json</a
               ><code class="digest"
                 >SHA-256
@@ -767,7 +731,7 @@ Reference reject, Ziran accept. @group(0) @binding(0) var t:texture_external;@gr
             </li>
             <li>
               <a
-                href="https://git.waozi.xyz/ziran/ziran/src/commit/42a15370359499a77954cef8731905034acbacf2/ziran"
+                href="https://git.waozi.xyz/ziran/ziran/src/commit/6061332c9569e84e0f42be1e2f9979e6dc9e4847/ziran"
                 >ziran</a
               ><code class="digest"
                 >SHA-256
@@ -799,20 +763,18 @@ Reference reject, Ziran accept. @group(0) @binding(0) var t:texture_external;@gr
           "excluded": [],
           "summary": {
             "features": 170,
-            "tested_features": 165,
-            "untested_features": 5,
-            "tested_feature_percent": 97.06,
-            "cases": 196,
-            "passed": 191,
+            "tested_features": 170,
+            "untested_features": 0,
+            "tested_feature_percent": 100,
+            "cases": 201,
+            "passed": 201,
             "failed": 0,
-            "unresolved": 5,
-            "case_pass_percent": 97.45,
-            "inventory_complete": false,
+            "case_pass_percent": 100,
+            "inventory_complete": true,
             "backends": {
               "c99/native": {
-                "passed": 191,
-                "failed": 0,
-                "unresolved": 5
+                "passed": 201,
+                "failed": 0
               }
             }
           },
@@ -867,22 +829,22 @@ Reference reject, Ziran accept. @group(0) @binding(0) var t:texture_external;@gr
             },
             "Built-in functions": {
               "total": 134,
-              "tested": 129,
-              "passing": 129,
+              "tested": 134,
+              "passing": 134,
               "failing": 0,
-              "untested": 5,
-              "tested_percent": 96.27
+              "untested": 0,
+              "tested_percent": 100
             }
           },
           "shards": {
-            "features": ["/assets/coverage/wgsl/features-0.json?v=55cd019876a65631"],
-            "results": ["/assets/coverage/wgsl/results-0.json?v=6f23aac93443bcfb"]
+            "features": ["/assets/coverage/wgsl/features-0.json?v=8a5f989b8f485120"],
+            "results": ["/assets/coverage/wgsl/results-0.json?v=31d64f114a379d7f"]
           }
         },
         "measurements": {
           "wgsl": {
             "suite": "wgsl",
-            "commit": "42a15370359499a77954cef8731905034acbacf2",
+            "commit": "6061332c9569e84e0f42be1e2f9979e6dc9e4847",
             "inputs": [
               {
                 "path": "Makefile",
@@ -946,8 +908,8 @@ Reference reject, Ziran accept. @group(0) @binding(0) var t:texture_external;@gr
               },
               {
                 "path": "scripts/site_coverage.py",
-                "sha256": "e8a5f7dbaa0883c6b164c2dfd5e23bd5ebcfea7bad4980ffc4ffa0c43c3d11c2",
-                "modified": false,
+                "sha256": "3bc7f41f8d079763d890e53a8a4c31f868453713043687d0ec8cb647d70b35fb",
+                "modified": true,
                 "tracked": true
               },
               {
@@ -970,7 +932,7 @@ Reference reject, Ziran accept. @group(0) @binding(0) var t:texture_external;@gr
               },
               {
                 "path": "tests/coverage/run.ts",
-                "sha256": "eeda3c4e22d76cea8652c31b3aae2e35f3dec2022c7f32bd3da5bbfbc61160a3",
+                "sha256": "9ada653d3e7f48e1f1eb49b626b2fedbabdaf2cd316bf7f64c8147c348e00881",
                 "modified": true,
                 "tracked": true
               },
@@ -982,7 +944,7 @@ Reference reject, Ziran accept. @group(0) @binding(0) var t:texture_external;@gr
               },
               {
                 "path": "tests/coverage/shaders/README.md",
-                "sha256": "efed331d470274d3365a6279d5adf5a0e27e6bae85e9821138eda0fa820ae913",
+                "sha256": "134e50fee7e0a7d8a4f4534535813260004ce887672e6785b9d3167e42bc72cd",
                 "modified": false,
                 "tracked": true
               },
@@ -1000,13 +962,19 @@ Reference reject, Ziran accept. @group(0) @binding(0) var t:texture_external;@gr
               },
               {
                 "path": "tests/coverage/shaders/run.py",
-                "sha256": "12588ecb2d2dc7861fbd5429f88c9bdab91703590a5288b1c115064ec572c913",
+                "sha256": "a2ed1f512ff86f264100cf31bbda9cf0bb7cb4cd56c57a8c90f106c4fe565bb9",
                 "modified": false,
                 "tracked": true
               },
               {
                 "path": "tests/coverage/shaders/signatures.py",
-                "sha256": "64cdf8cd66d1fd59a4dd23c6af1eeb1e46c9d6204551e7aca86f28507d55b303",
+                "sha256": "c848759be1676d5a6bda0fde587aef9f0abe6d526d71501ecb9fda2526ea18b7",
+                "modified": false,
+                "tracked": true
+              },
+              {
+                "path": "tests/coverage/shaders/tint.mjs",
+                "sha256": "fb10384a01b60603fb0378bfeaf48345368bae22bcb9adb46f94620ca8bc9aa5",
                 "modified": false,
                 "tracked": true
               },
@@ -1023,14 +991,14 @@ Reference reject, Ziran accept. @group(0) @binding(0) var t:texture_external;@gr
                 "tracked": true
               }
             ],
-            "generated_at": "2026-12-30T17:23:45.551Z",
+            "generated_at": "2026-12-30T17:28:42.437Z",
             "comparison": {
-              "previous": "2026-12-30T17:21:12.779Z",
-              "compared": 174,
+              "previous": "2026-12-30T17:23:45.551Z",
+              "compared": 191,
               "regressed": [],
               "recovered": [],
-              "added": 17,
-              "removed": 16
+              "added": 5,
+              "removed": 0
             }
           }
         },
@@ -1040,13 +1008,13 @@ Reference reject, Ziran accept. @group(0) @binding(0) var t:texture_external;@gr
             "indices": [
               0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
               22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 38, 39, 40, 41, 43,
-              45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 56, 59, 60, 61, 62, 64, 65, 66,
-              67, 68, 69, 70, 71, 72, 73, 74, 77, 78, 79, 80, 82, 84, 85, 86, 87, 88,
-              89, 90, 91, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106,
-              107, 108, 109, 110, 111, 112, 113, 115, 116, 117, 119, 120, 124, 126, 127,
-              128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 143, 144,
-              145, 146, 147, 148, 149, 150, 151, 153, 154, 155, 156, 157, 158, 159, 161,
-              162, 163, 164, 165, 166, 167, 168, 169
+              45, 46, 47, 48, 49, 50, 51, 56, 59, 60, 61, 62, 64, 65, 66, 67, 68, 69,
+              70, 71, 72, 73, 74, 77, 78, 79, 80, 82, 84, 85, 86, 87, 88, 89, 90, 91,
+              94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109,
+              110, 111, 112, 113, 115, 116, 117, 119, 120, 124, 126, 127, 128, 129, 130,
+              131, 132, 133, 135, 136, 137, 138, 139, 140, 143, 144, 145, 146, 147, 148,
+              149, 150, 151, 153, 154, 155, 156, 157, 158, 159, 161, 162, 163, 164, 165,
+              166, 167, 168, 169
             ]
           }
         }
