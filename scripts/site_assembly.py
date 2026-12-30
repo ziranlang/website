@@ -276,8 +276,12 @@ def render_forms(site, catalog, suite):
         include repeated tests of the same form. Each form counts once. The ZX build failed for
         {rejected:,} of {len(suite['batches']):,} controlled programs. In {setup:,} programs the frontend
         rejected setup before reaching the target. These forms stay untested. A rejection of the target
-        counts as a failure.</p><p>In packed integer tests, the program compares every 64-bit chunk of the
-        destination with the expected lanes. A result byte of 1 means every bit matched. In arithmetic tests that use
+        counts as a failure.</p><p>Vector tests compare every 64-bit chunk of the destination with the expected lanes.
+        A result byte of 1 means every bit matched. Mask comparisons check the full mask register.
+        In a separate GNU check, replacing each vector target with NOP must change its observed result.
+        Floating-point tests use finite values with exactly representable results. They check operand
+        order and preserved scalar lanes. They do not establish rounding or exception behavior for
+        all inputs. Conversions include fractional inputs to distinguish rounding from truncation. In arithmetic tests that use
         SETC, SETO, SETZ, SETS and SETP together, bits 0 through 4 record carry, overflow, zero, sign
         and even parity respectively. For example, adding one to the largest signed byte produces
         10 (overflow and sign).</p><p>Rotate tests check the result byte, carry after a full turn,
