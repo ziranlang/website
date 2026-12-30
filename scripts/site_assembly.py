@@ -2,6 +2,7 @@
 from collections import Counter
 from html import escape
 import json
+import re
 from pathlib import Path
 
 MODES = {'x86-64': 64, 'x86-32': 32, 'x86-16': 16}
@@ -172,6 +173,19 @@ def target_detail(batch, index):
     return ' → '.join([*setup.splitlines(), f'[{instruction}]', *tail.splitlines()])
 
 
+def setup_rejected(batch, index):
+    # Generated programs have one source line per expanded line, without macros.
+    # Only attribute a setup failure when the diagnostic quotes that exact line.
+    diagnostic = batch.get('diagnostic', '')
+    match = re.match(r'expanded line ([0-9]+): ', diagnostic)
+    if not match or batch.get('build') == 0:
+        return False
+    lines = batch['source'].splitlines()
+    line = int(match[1])
+    return (0 < line <= lines.index(f'.Ltarget{index}:') and
+            diagnostic.endswith(': ' + lines[line - 1]))
+
+
 def form_suite(inventory, checks, batches, targets, utc):
     """Keep source acceptance independent of the observed effect of a controlled instruction."""
     samples = {row['id']: row['detail'].split(' · ')[0] for row in inventory['results']}
@@ -211,6 +225,12 @@ def form_suite(inventory, checks, batches, targets, utc):
                         detail += f' · ZX build {batch.get("build", "missing")}'
                         if batch.get('diagnostic'):
                             detail += ' · ' + batch['diagnostic']
+                    if setup_rejected(batch, index):
+                        details.append(detail + ' · Setup rejected before target · No ZX or native result')
+                        for backend in outcomes:
+                            if outcomes[backend] != 'fail':
+                                outcomes[backend] = 'untested'
+                        continue
                     for backend, build in [('zx', 'build'), ('native', 'export')]:
                         output = batch.get(backend + '_output', '')
                         value = ord(output[index]) if index < len(output) else None
@@ -219,7 +239,9 @@ def form_suite(inventory, checks, batches, targets, utc):
                             outcomes[backend] = 'fail'
                         detail += f' · {backend} {value if value is not None else "missing"}'
                     details.append(detail)
-                row.update(backends=outcomes, status='fail' if 'fail' in outcomes.values() else 'pass')
+                status = ('fail' if 'fail' in outcomes.values() else
+                          'untested' if 'untested' in outcomes.values() else 'pass')
+                row.update(backends=outcomes, status=status)
             else:
                 details.append('No execution test')
             row['detail'] = '\n'.join(details)
@@ -249,10 +271,13 @@ def render_forms(site, catalog, suite):
             'both outcomes of conditional instructions. They do not verify every operand or processor state.')
     observations = sum(len(batch['reference_output']) for batch in suite['batches'].values())
     rejected = sum(batch['build'] != 0 for batch in suite['batches'].values())
+    setup = sum(setup_rejected(batch, 0) for batch in suite['batches'].values())
     details = f'''<h2>Reading the results</h2><p>The {observations:,} GNU reference bytes across both syntaxes
         include repeated tests of the same form. Each form counts once. The ZX build failed for
-        {rejected:,} of {len(suite['batches']):,} controlled programs. A failed build counts as a failing
-        test and leaves both execution results missing. In arithmetic tests that use
+        {rejected:,} of {len(suite['batches']):,} controlled programs. In {setup:,} programs the frontend
+        rejected setup before reaching the target. These forms stay untested. A rejection of the target
+        counts as a failure.</p><p>In packed integer tests, the program compares every 64-bit chunk of the
+        destination with the expected lanes. A result byte of 1 means every bit matched. In arithmetic tests that use
         SETC, SETO, SETZ, SETS and SETP together, bits 0 through 4 record carry, overflow, zero, sign
         and even parity respectively. For example, adding one to the largest signed byte produces
         10 (overflow and sign).</p><h2>Frontend checks</h2><p>The portable frontend accepted {accepted:,} and rejected
