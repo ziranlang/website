@@ -164,7 +164,7 @@
           <div>
             <h1>x86-64 → ZX</h1>
             <p>
-              <strong>310 / 4,690 passed</strong> · Instruction execution · 2026-12-30
+              <strong>339 / 4,690 passed</strong> · Instruction execution · 2026-12-30
             </p>
             <p>
               The denominator includes every 64-bit instruction form in iced-x86 1.21.0.
@@ -192,7 +192,7 @@
             aria-labelledby="x86-zx-forms-diagram-title"
           >
             <title id="x86-zx-forms-diagram-title">
-              x86-64 → ZX · 310 passed, 213 failing, 4,167 untested
+              x86-64 → ZX · 339 passed, 184 failing, 4,167 untested
             </title>
             <circle class="ring-track" cx="60" cy="60" r="44" />
             <circle
@@ -200,7 +200,7 @@
               cx="60"
               cy="60"
               r="44"
-              stroke-dasharray="18.27349 276.46015"
+              stroke-dasharray="19.98294 276.46015"
               transform="rotate(-90 60 60)"
             />
             <circle
@@ -208,11 +208,11 @@
               cx="60"
               cy="60"
               r="44"
-              stroke-dasharray="12.55565 276.46015"
-              stroke-dashoffset="-18.27349"
+              stroke-dasharray="10.84620 276.46015"
+              stroke-dashoffset="-19.98294"
               transform="rotate(-90 60 60)"
             />
-            <text class="ring-value" x="60" y="58" text-anchor="middle">6.6%</text>
+            <text class="ring-value" x="60" y="58" text-anchor="middle">7.2%</text>
             <text class="ring-label" x="60" y="73" text-anchor="middle">passed</text>
           </svg>
         </div>
@@ -259,13 +259,13 @@
                 <td data-label="Passed">
                   <a
                     href="/coverage/x86-zx-forms?state=pass&amp;category=LEGACY#x86-zx-forms-features"
-                    >310</a
+                    >339</a
                   >
                 </td>
                 <td data-label="Failing">
                   <a
                     href="/coverage/x86-zx-forms?state=fail&amp;category=LEGACY#x86-zx-forms-features"
-                    >193</a
+                    >164</a
                   >
                 </td>
                 <td data-label="Untested">
@@ -389,7 +389,7 @@
         <h2>Reading the results</h2>
         <p>
           The 2,070 GNU reference bytes across both syntaxes include repeated tests of
-          the same form. Each form counts once. The ZX build failed for 1,062 of 1,146
+          the same form. Each form counts once. The ZX build failed for 1,004 of 1,094
           controlled programs. In 628 programs the frontend rejected setup before
           reaching the target. These forms stay untested. A rejection of the target
           counts as a failure.
@@ -1433,454 +1433,78 @@
               "native_output": "ýý\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001+\u0000"
             },
             "504/AT&T": {
-              "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget0:\n{load} addb %dl, %al\n.Lafter0:\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
+              "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget0:\n{load} addb %dl, %al\n.Lafter0:\nmovzbl %al, %edi\ncall putchar\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget1:\n{load} subb %dl, %al\n.Lafter1:\nmovzbl %al, %edi\ncall putchar\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget2:\n{load} andb %dl, %al\n.Lafter2:\nmovzbl %al, %edi\ncall putchar\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget3:\n{load} orb %dl, %al\n.Lafter3:\nmovzbl %al, %edi\ncall putchar\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget4:\n{load} xorb %dl, %al\n.Lafter4:\nmovzbl %al, %edi\ncall putchar\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget5:\n{load} movb %dl, %al\n.Lafter5:\nmovzbl %al, %edi\ncall putchar\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget6:\n{load} cmpb %dl, %al\n.Lafter6:\nseta %al\nmovzbl %al, %edi\ncall putchar\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget7:\n{load} addw %dx, %ax\n.Lafter7:\nmovzbl %al, %edi\ncall putchar\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget8:\n{load} subw %dx, %ax\n.Lafter8:\nmovzbl %al, %edi\ncall putchar\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget9:\n{load} andw %dx, %ax\n.Lafter9:\nmovzbl %al, %edi\ncall putchar\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget10:\n{load} orw %dx, %ax\n.Lafter10:\nmovzbl %al, %edi\ncall putchar\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget11:\n{load} xorw %dx, %ax\n.Lafter11:\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
               "reference": 0,
               "stdin": "",
-              "reference_output": "D",
-              "build": 1,
-              "diagnostic": "expanded line 9: invalid operand: {load} addb %dl, %al"
+              "reference_output": "D\u0016\u0005?:\u0017\u0001D\u0016\u0005?:",
+              "build": 0,
+              "zx": 0,
+              "zx_output": "D\u0016\u0005?:\u0017\u0001D\u0016\u0005?:",
+              "export": 0,
+              "native": 0,
+              "native_output": "D\u0016\u0005?:\u0017\u0001D\u0016\u0005?:"
             },
             "504/Intel": {
-              "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\n.Ltarget0:\n{load} add al, dl\n.Lafter0:\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
+              "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\n.Ltarget0:\n{load} add al, dl\n.Lafter0:\nmovzx edi, al\ncall putchar\nmov eax, 45\nmov edx, 23\n.Ltarget1:\n{load} sub al, dl\n.Lafter1:\nmovzx edi, al\ncall putchar\nmov eax, 45\nmov edx, 23\n.Ltarget2:\n{load} and al, dl\n.Lafter2:\nmovzx edi, al\ncall putchar\nmov eax, 45\nmov edx, 23\n.Ltarget3:\n{load} or al, dl\n.Lafter3:\nmovzx edi, al\ncall putchar\nmov eax, 45\nmov edx, 23\n.Ltarget4:\n{load} xor al, dl\n.Lafter4:\nmovzx edi, al\ncall putchar\nmov eax, 45\nmov edx, 23\n.Ltarget5:\n{load} mov al, dl\n.Lafter5:\nmovzx edi, al\ncall putchar\nmov eax, 45\nmov edx, 23\n.Ltarget6:\n{load} cmp al, dl\n.Lafter6:\nseta al\nmovzx edi, al\ncall putchar\nmov eax, 45\nmov edx, 23\n.Ltarget7:\n{load} add ax, dx\n.Lafter7:\nmovzx edi, al\ncall putchar\nmov eax, 45\nmov edx, 23\n.Ltarget8:\n{load} sub ax, dx\n.Lafter8:\nmovzx edi, al\ncall putchar\nmov eax, 45\nmov edx, 23\n.Ltarget9:\n{load} and ax, dx\n.Lafter9:\nmovzx edi, al\ncall putchar\nmov eax, 45\nmov edx, 23\n.Ltarget10:\n{load} or ax, dx\n.Lafter10:\nmovzx edi, al\ncall putchar\nmov eax, 45\nmov edx, 23\n.Ltarget11:\n{load} xor ax, dx\n.Lafter11:\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
               "reference": 0,
               "stdin": "",
-              "reference_output": "D",
-              "build": 1,
-              "diagnostic": "expanded line 10: invalid operand: {load} add al, dl"
-            },
-            "505/AT&T": {
-              "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget0:\n{load} subb %dl, %al\n.Lafter0:\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "\u0016",
-              "build": 1,
-              "diagnostic": "expanded line 9: invalid operand: {load} subb %dl, %al"
-            },
-            "505/Intel": {
-              "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\n.Ltarget0:\n{load} sub al, dl\n.Lafter0:\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "\u0016",
-              "build": 1,
-              "diagnostic": "expanded line 10: invalid operand: {load} sub al, dl"
-            },
-            "506/AT&T": {
-              "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget0:\n{load} andb %dl, %al\n.Lafter0:\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "\u0005",
-              "build": 1,
-              "diagnostic": "expanded line 9: invalid operand: {load} andb %dl, %al"
-            },
-            "506/Intel": {
-              "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\n.Ltarget0:\n{load} and al, dl\n.Lafter0:\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "\u0005",
-              "build": 1,
-              "diagnostic": "expanded line 10: invalid operand: {load} and al, dl"
-            },
-            "507/AT&T": {
-              "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget0:\n{load} orb %dl, %al\n.Lafter0:\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "?",
-              "build": 1,
-              "diagnostic": "expanded line 9: invalid operand: {load} orb %dl, %al"
-            },
-            "507/Intel": {
-              "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\n.Ltarget0:\n{load} or al, dl\n.Lafter0:\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "?",
-              "build": 1,
-              "diagnostic": "expanded line 10: invalid operand: {load} or al, dl"
-            },
-            "508/AT&T": {
-              "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget0:\n{load} xorb %dl, %al\n.Lafter0:\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": ":",
-              "build": 1,
-              "diagnostic": "expanded line 9: invalid operand: {load} xorb %dl, %al"
-            },
-            "508/Intel": {
-              "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\n.Ltarget0:\n{load} xor al, dl\n.Lafter0:\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": ":",
-              "build": 1,
-              "diagnostic": "expanded line 10: invalid operand: {load} xor al, dl"
-            },
-            "509/AT&T": {
-              "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget0:\n{load} movb %dl, %al\n.Lafter0:\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "\u0017",
-              "build": 1,
-              "diagnostic": "expanded line 9: invalid operand: {load} movb %dl, %al"
-            },
-            "509/Intel": {
-              "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\n.Ltarget0:\n{load} mov al, dl\n.Lafter0:\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "\u0017",
-              "build": 1,
-              "diagnostic": "expanded line 10: invalid operand: {load} mov al, dl"
-            },
-            "510/AT&T": {
-              "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget0:\n{load} cmpb %dl, %al\n.Lafter0:\nseta %al\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "\u0001",
-              "build": 1,
-              "diagnostic": "expanded line 9: invalid operand: {load} cmpb %dl, %al"
-            },
-            "510/Intel": {
-              "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\n.Ltarget0:\n{load} cmp al, dl\n.Lafter0:\nseta al\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "\u0001",
-              "build": 1,
-              "diagnostic": "expanded line 10: invalid operand: {load} cmp al, dl"
-            },
-            "511/AT&T": {
-              "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget0:\n{load} addw %dx, %ax\n.Lafter0:\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "D",
-              "build": 1,
-              "diagnostic": "expanded line 9: invalid operand: {load} addw %dx, %ax"
-            },
-            "511/Intel": {
-              "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\n.Ltarget0:\n{load} add ax, dx\n.Lafter0:\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "D",
-              "build": 1,
-              "diagnostic": "expanded line 10: invalid operand: {load} add ax, dx"
-            },
-            "512/AT&T": {
-              "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget0:\n{load} subw %dx, %ax\n.Lafter0:\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "\u0016",
-              "build": 1,
-              "diagnostic": "expanded line 9: invalid operand: {load} subw %dx, %ax"
-            },
-            "512/Intel": {
-              "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\n.Ltarget0:\n{load} sub ax, dx\n.Lafter0:\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "\u0016",
-              "build": 1,
-              "diagnostic": "expanded line 10: invalid operand: {load} sub ax, dx"
-            },
-            "513/AT&T": {
-              "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget0:\n{load} andw %dx, %ax\n.Lafter0:\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "\u0005",
-              "build": 1,
-              "diagnostic": "expanded line 9: invalid operand: {load} andw %dx, %ax"
-            },
-            "513/Intel": {
-              "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\n.Ltarget0:\n{load} and ax, dx\n.Lafter0:\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "\u0005",
-              "build": 1,
-              "diagnostic": "expanded line 10: invalid operand: {load} and ax, dx"
-            },
-            "514/AT&T": {
-              "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget0:\n{load} orw %dx, %ax\n.Lafter0:\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "?",
-              "build": 1,
-              "diagnostic": "expanded line 9: invalid operand: {load} orw %dx, %ax"
-            },
-            "514/Intel": {
-              "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\n.Ltarget0:\n{load} or ax, dx\n.Lafter0:\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "?",
-              "build": 1,
-              "diagnostic": "expanded line 10: invalid operand: {load} or ax, dx"
-            },
-            "515/AT&T": {
-              "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget0:\n{load} xorw %dx, %ax\n.Lafter0:\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": ":",
-              "build": 1,
-              "diagnostic": "expanded line 9: invalid operand: {load} xorw %dx, %ax"
-            },
-            "515/Intel": {
-              "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\n.Ltarget0:\n{load} xor ax, dx\n.Lafter0:\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": ":",
-              "build": 1,
-              "diagnostic": "expanded line 10: invalid operand: {load} xor ax, dx"
+              "reference_output": "D\u0016\u0005?:\u0017\u0001D\u0016\u0005?:",
+              "build": 0,
+              "zx": 0,
+              "zx_output": "D\u0016\u0005?:\u0017\u0001D\u0016\u0005?:",
+              "export": 0,
+              "native": 0,
+              "native_output": "D\u0016\u0005?:\u0017\u0001D\u0016\u0005?:"
             },
             "516/AT&T": {
-              "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget0:\n{load} movw %dx, %ax\n.Lafter0:\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
+              "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget0:\n{load} movw %dx, %ax\n.Lafter0:\nmovzbl %al, %edi\ncall putchar\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget1:\n{load} cmpw %dx, %ax\n.Lafter1:\nseta %al\nmovzbl %al, %edi\ncall putchar\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget2:\n{load} addl %edx, %eax\n.Lafter2:\nmovzbl %al, %edi\ncall putchar\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget3:\n{load} subl %edx, %eax\n.Lafter3:\nmovzbl %al, %edi\ncall putchar\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget4:\n{load} andl %edx, %eax\n.Lafter4:\nmovzbl %al, %edi\ncall putchar\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget5:\n{load} orl %edx, %eax\n.Lafter5:\nmovzbl %al, %edi\ncall putchar\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget6:\n{load} xorl %edx, %eax\n.Lafter6:\nmovzbl %al, %edi\ncall putchar\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget7:\n{load} movl %edx, %eax\n.Lafter7:\nmovzbl %al, %edi\ncall putchar\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget8:\n{load} cmpl %edx, %eax\n.Lafter8:\nseta %al\nmovzbl %al, %edi\ncall putchar\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget9:\n{load} addq %rdx, %rax\n.Lafter9:\nmovzbl %al, %edi\ncall putchar\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget10:\n{load} subq %rdx, %rax\n.Lafter10:\nmovzbl %al, %edi\ncall putchar\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget11:\n{load} andq %rdx, %rax\n.Lafter11:\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
               "reference": 0,
               "stdin": "",
-              "reference_output": "\u0017",
-              "build": 1,
-              "diagnostic": "expanded line 9: invalid operand: {load} movw %dx, %ax"
+              "reference_output": "\u0017\u0001D\u0016\u0005?:\u0017\u0001D\u0016\u0005",
+              "build": 0,
+              "zx": 0,
+              "zx_output": "\u0017\u0001D\u0016\u0005?:\u0017\u0001D\u0016\u0005",
+              "export": 0,
+              "native": 0,
+              "native_output": "\u0017\u0001D\u0016\u0005?:\u0017\u0001D\u0016\u0005"
             },
             "516/Intel": {
-              "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\n.Ltarget0:\n{load} mov ax, dx\n.Lafter0:\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
+              "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\n.Ltarget0:\n{load} mov ax, dx\n.Lafter0:\nmovzx edi, al\ncall putchar\nmov eax, 45\nmov edx, 23\n.Ltarget1:\n{load} cmp ax, dx\n.Lafter1:\nseta al\nmovzx edi, al\ncall putchar\nmov eax, 45\nmov edx, 23\n.Ltarget2:\n{load} add eax, edx\n.Lafter2:\nmovzx edi, al\ncall putchar\nmov eax, 45\nmov edx, 23\n.Ltarget3:\n{load} sub eax, edx\n.Lafter3:\nmovzx edi, al\ncall putchar\nmov eax, 45\nmov edx, 23\n.Ltarget4:\n{load} and eax, edx\n.Lafter4:\nmovzx edi, al\ncall putchar\nmov eax, 45\nmov edx, 23\n.Ltarget5:\n{load} or eax, edx\n.Lafter5:\nmovzx edi, al\ncall putchar\nmov eax, 45\nmov edx, 23\n.Ltarget6:\n{load} xor eax, edx\n.Lafter6:\nmovzx edi, al\ncall putchar\nmov eax, 45\nmov edx, 23\n.Ltarget7:\n{load} mov eax, edx\n.Lafter7:\nmovzx edi, al\ncall putchar\nmov eax, 45\nmov edx, 23\n.Ltarget8:\n{load} cmp eax, edx\n.Lafter8:\nseta al\nmovzx edi, al\ncall putchar\nmov eax, 45\nmov edx, 23\n.Ltarget9:\n{load} add rax, rdx\n.Lafter9:\nmovzx edi, al\ncall putchar\nmov eax, 45\nmov edx, 23\n.Ltarget10:\n{load} sub rax, rdx\n.Lafter10:\nmovzx edi, al\ncall putchar\nmov eax, 45\nmov edx, 23\n.Ltarget11:\n{load} and rax, rdx\n.Lafter11:\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
               "reference": 0,
               "stdin": "",
-              "reference_output": "\u0017",
-              "build": 1,
-              "diagnostic": "expanded line 10: invalid operand: {load} mov ax, dx"
-            },
-            "517/AT&T": {
-              "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget0:\n{load} cmpw %dx, %ax\n.Lafter0:\nseta %al\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "\u0001",
-              "build": 1,
-              "diagnostic": "expanded line 9: invalid operand: {load} cmpw %dx, %ax"
-            },
-            "517/Intel": {
-              "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\n.Ltarget0:\n{load} cmp ax, dx\n.Lafter0:\nseta al\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "\u0001",
-              "build": 1,
-              "diagnostic": "expanded line 10: invalid operand: {load} cmp ax, dx"
-            },
-            "518/AT&T": {
-              "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget0:\n{load} addl %edx, %eax\n.Lafter0:\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "D",
-              "build": 1,
-              "diagnostic": "expanded line 9: invalid operand: {load} addl %edx, %eax"
-            },
-            "518/Intel": {
-              "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\n.Ltarget0:\n{load} add eax, edx\n.Lafter0:\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "D",
-              "build": 1,
-              "diagnostic": "expanded line 10: invalid operand: {load} add eax, edx"
-            },
-            "519/AT&T": {
-              "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget0:\n{load} subl %edx, %eax\n.Lafter0:\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "\u0016",
-              "build": 1,
-              "diagnostic": "expanded line 9: invalid operand: {load} subl %edx, %eax"
-            },
-            "519/Intel": {
-              "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\n.Ltarget0:\n{load} sub eax, edx\n.Lafter0:\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "\u0016",
-              "build": 1,
-              "diagnostic": "expanded line 10: invalid operand: {load} sub eax, edx"
-            },
-            "520/AT&T": {
-              "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget0:\n{load} andl %edx, %eax\n.Lafter0:\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "\u0005",
-              "build": 1,
-              "diagnostic": "expanded line 9: invalid operand: {load} andl %edx, %eax"
-            },
-            "520/Intel": {
-              "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\n.Ltarget0:\n{load} and eax, edx\n.Lafter0:\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "\u0005",
-              "build": 1,
-              "diagnostic": "expanded line 10: invalid operand: {load} and eax, edx"
-            },
-            "521/AT&T": {
-              "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget0:\n{load} orl %edx, %eax\n.Lafter0:\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "?",
-              "build": 1,
-              "diagnostic": "expanded line 9: invalid operand: {load} orl %edx, %eax"
-            },
-            "521/Intel": {
-              "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\n.Ltarget0:\n{load} or eax, edx\n.Lafter0:\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "?",
-              "build": 1,
-              "diagnostic": "expanded line 10: invalid operand: {load} or eax, edx"
-            },
-            "522/AT&T": {
-              "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget0:\n{load} xorl %edx, %eax\n.Lafter0:\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": ":",
-              "build": 1,
-              "diagnostic": "expanded line 9: invalid operand: {load} xorl %edx, %eax"
-            },
-            "522/Intel": {
-              "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\n.Ltarget0:\n{load} xor eax, edx\n.Lafter0:\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": ":",
-              "build": 1,
-              "diagnostic": "expanded line 10: invalid operand: {load} xor eax, edx"
-            },
-            "523/AT&T": {
-              "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget0:\n{load} movl %edx, %eax\n.Lafter0:\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "\u0017",
-              "build": 1,
-              "diagnostic": "expanded line 9: invalid operand: {load} movl %edx, %eax"
-            },
-            "523/Intel": {
-              "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\n.Ltarget0:\n{load} mov eax, edx\n.Lafter0:\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "\u0017",
-              "build": 1,
-              "diagnostic": "expanded line 10: invalid operand: {load} mov eax, edx"
-            },
-            "524/AT&T": {
-              "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget0:\n{load} cmpl %edx, %eax\n.Lafter0:\nseta %al\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "\u0001",
-              "build": 1,
-              "diagnostic": "expanded line 9: invalid operand: {load} cmpl %edx, %eax"
-            },
-            "524/Intel": {
-              "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\n.Ltarget0:\n{load} cmp eax, edx\n.Lafter0:\nseta al\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "\u0001",
-              "build": 1,
-              "diagnostic": "expanded line 10: invalid operand: {load} cmp eax, edx"
-            },
-            "525/AT&T": {
-              "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget0:\n{load} addq %rdx, %rax\n.Lafter0:\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "D",
-              "build": 1,
-              "diagnostic": "expanded line 9: invalid operand: {load} addq %rdx, %rax"
-            },
-            "525/Intel": {
-              "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\n.Ltarget0:\n{load} add rax, rdx\n.Lafter0:\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "D",
-              "build": 1,
-              "diagnostic": "expanded line 10: invalid operand: {load} add rax, rdx"
-            },
-            "526/AT&T": {
-              "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget0:\n{load} subq %rdx, %rax\n.Lafter0:\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "\u0016",
-              "build": 1,
-              "diagnostic": "expanded line 9: invalid operand: {load} subq %rdx, %rax"
-            },
-            "526/Intel": {
-              "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\n.Ltarget0:\n{load} sub rax, rdx\n.Lafter0:\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "\u0016",
-              "build": 1,
-              "diagnostic": "expanded line 10: invalid operand: {load} sub rax, rdx"
-            },
-            "527/AT&T": {
-              "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget0:\n{load} andq %rdx, %rax\n.Lafter0:\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "\u0005",
-              "build": 1,
-              "diagnostic": "expanded line 9: invalid operand: {load} andq %rdx, %rax"
-            },
-            "527/Intel": {
-              "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\n.Ltarget0:\n{load} and rax, rdx\n.Lafter0:\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "\u0005",
-              "build": 1,
-              "diagnostic": "expanded line 10: invalid operand: {load} and rax, rdx"
+              "reference_output": "\u0017\u0001D\u0016\u0005?:\u0017\u0001D\u0016\u0005",
+              "build": 0,
+              "zx": 0,
+              "zx_output": "\u0017\u0001D\u0016\u0005?:\u0017\u0001D\u0016\u0005",
+              "export": 0,
+              "native": 0,
+              "native_output": "\u0017\u0001D\u0016\u0005?:\u0017\u0001D\u0016\u0005"
             },
             "528/AT&T": {
-              "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget0:\n{load} orq %rdx, %rax\n.Lafter0:\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
+              "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget0:\n{load} orq %rdx, %rax\n.Lafter0:\nmovzbl %al, %edi\ncall putchar\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget1:\n{load} xorq %rdx, %rax\n.Lafter1:\nmovzbl %al, %edi\ncall putchar\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget2:\n{load} movq %rdx, %rax\n.Lafter2:\nmovzbl %al, %edi\ncall putchar\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget3:\n{load} cmpq %rdx, %rax\n.Lafter3:\nseta %al\nmovzbl %al, %edi\ncall putchar\nmovl $39, %eax\n.Ltarget4:\nrex.W nop\n.Lafter4:\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
               "reference": 0,
               "stdin": "",
-              "reference_output": "?",
-              "build": 1,
-              "diagnostic": "expanded line 9: invalid operand: {load} orq %rdx, %rax"
+              "reference_output": "?:\u0017\u0001'",
+              "build": 0,
+              "zx": 0,
+              "zx_output": "?:\u0017\u0001'",
+              "export": 0,
+              "native": 0,
+              "native_output": "?:\u0017\u0001'"
             },
             "528/Intel": {
-              "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\n.Ltarget0:\n{load} or rax, rdx\n.Lafter0:\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
+              "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\n.Ltarget0:\n{load} or rax, rdx\n.Lafter0:\nmovzx edi, al\ncall putchar\nmov eax, 45\nmov edx, 23\n.Ltarget1:\n{load} xor rax, rdx\n.Lafter1:\nmovzx edi, al\ncall putchar\nmov eax, 45\nmov edx, 23\n.Ltarget2:\n{load} mov rax, rdx\n.Lafter2:\nmovzx edi, al\ncall putchar\nmov eax, 45\nmov edx, 23\n.Ltarget3:\n{load} cmp rax, rdx\n.Lafter3:\nseta al\nmovzx edi, al\ncall putchar\nmov eax, 39\n.Ltarget4:\nrex.W nop\n.Lafter4:\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
               "reference": 0,
               "stdin": "",
-              "reference_output": "?",
-              "build": 1,
-              "diagnostic": "expanded line 10: invalid operand: {load} or rax, rdx"
+              "reference_output": "?:\u0017\u0001'",
+              "build": 0,
+              "zx": 0,
+              "zx_output": "?:\u0017\u0001'",
+              "export": 0,
+              "native": 0,
+              "native_output": "?:\u0017\u0001'"
             },
-            "529/AT&T": {
-              "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget0:\n{load} xorq %rdx, %rax\n.Lafter0:\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": ":",
-              "build": 1,
-              "diagnostic": "expanded line 9: invalid operand: {load} xorq %rdx, %rax"
-            },
-            "529/Intel": {
-              "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\n.Ltarget0:\n{load} xor rax, rdx\n.Lafter0:\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": ":",
-              "build": 1,
-              "diagnostic": "expanded line 10: invalid operand: {load} xor rax, rdx"
-            },
-            "530/AT&T": {
-              "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget0:\n{load} movq %rdx, %rax\n.Lafter0:\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "\u0017",
-              "build": 1,
-              "diagnostic": "expanded line 9: invalid operand: {load} movq %rdx, %rax"
-            },
-            "530/Intel": {
-              "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\n.Ltarget0:\n{load} mov rax, rdx\n.Lafter0:\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "\u0017",
-              "build": 1,
-              "diagnostic": "expanded line 10: invalid operand: {load} mov rax, rdx"
-            },
-            "531/AT&T": {
-              "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $23, %edx\n.Ltarget0:\n{load} cmpq %rdx, %rax\n.Lafter0:\nseta %al\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "\u0001",
-              "build": 1,
-              "diagnostic": "expanded line 9: invalid operand: {load} cmpq %rdx, %rax"
-            },
-            "531/Intel": {
-              "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\n.Ltarget0:\n{load} cmp rax, rdx\n.Lafter0:\nseta al\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "\u0001",
-              "build": 1,
-              "diagnostic": "expanded line 10: invalid operand: {load} cmp rax, rdx"
-            },
-            "532/AT&T": {
+            "533/AT&T": {
               "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\npushq $0\n.Ltarget0:\nmovb $43, (%rsp)\n.Lafter0:\npopq %rax\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
               "reference": 0,
               "stdin": "",
@@ -1888,7 +1512,7 @@
               "build": 1,
               "diagnostic": "expanded line 8: unsupported destination in ZX assembly: movb $43, (%rsp)"
             },
-            "532/Intel": {
+            "533/Intel": {
               "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\npush 0\n.Ltarget0:\nmov byte ptr [rsp], 43\n.Lafter0:\npop rax\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
               "reference": 0,
               "stdin": "",
@@ -1896,7 +1520,7 @@
               "build": 1,
               "diagnostic": "expanded line 9: unsupported destination in ZX assembly: mov byte ptr [rsp], 43"
             },
-            "533/AT&T": {
+            "534/AT&T": {
               "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\npushq $0\n.Ltarget0:\nmovw $43, (%rsp)\n.Lafter0:\npopq %rax\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
               "reference": 0,
               "stdin": "",
@@ -1904,7 +1528,7 @@
               "build": 1,
               "diagnostic": "expanded line 8: unsupported destination in ZX assembly: movw $43, (%rsp)"
             },
-            "533/Intel": {
+            "534/Intel": {
               "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\npush 0\n.Ltarget0:\nmov word ptr [rsp], 43\n.Lafter0:\npop rax\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
               "reference": 0,
               "stdin": "",
@@ -1912,7 +1536,7 @@
               "build": 1,
               "diagnostic": "expanded line 9: unsupported destination in ZX assembly: mov word ptr [rsp], 43"
             },
-            "534/AT&T": {
+            "535/AT&T": {
               "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\npushq $0\n.Ltarget0:\nmovl $43, (%rsp)\n.Lafter0:\npopq %rax\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
               "reference": 0,
               "stdin": "",
@@ -1920,29 +1544,13 @@
               "build": 1,
               "diagnostic": "expanded line 8: unsupported destination in ZX assembly: movl $43, (%rsp)"
             },
-            "534/Intel": {
+            "535/Intel": {
               "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\npush 0\n.Ltarget0:\nmov dword ptr [rsp], 43\n.Lafter0:\npop rax\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
               "reference": 0,
               "stdin": "",
               "reference_output": "+",
               "build": 1,
               "diagnostic": "expanded line 9: unsupported destination in ZX assembly: mov dword ptr [rsp], 43"
-            },
-            "535/AT&T": {
-              "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $39, %eax\n.Ltarget0:\nrex.W nop\n.Lafter0:\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "'",
-              "build": 1,
-              "diagnostic": "expanded line 8: unsupported instruction or operand combination: rex.W nop"
-            },
-            "535/Intel": {
-              "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 39\n.Ltarget0:\nrex.W nop\n.Lafter0:\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
-              "reference": 0,
-              "stdin": "",
-              "reference_output": "'",
-              "build": 1,
-              "diagnostic": "expanded line 9: unsupported instruction or operand combination: rex.W nop"
             },
             "536/AT&T": {
               "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $23, %edx\nmovl $0, %ecx\ncmpl $1, %ecx\n.Ltarget0:\nadcb %dl, %al\n.Lafter0:\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
@@ -1966,7 +1574,7 @@
               "stdin": "",
               "reference_output": "E",
               "build": 1,
-              "diagnostic": "expanded line 11: invalid operand: {load} adcb %dl, %al"
+              "diagnostic": "expanded line 11: unsupported integer instruction in ZX assembly: {load} adcb %dl, %al"
             },
             "537/Intel": {
               "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\nmov ecx, 0\ncmp ecx, 1\n.Ltarget0:\n{load} adc al, dl\n.Lafter0:\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
@@ -1974,7 +1582,7 @@
               "stdin": "",
               "reference_output": "E",
               "build": 1,
-              "diagnostic": "expanded line 12: invalid operand: {load} adc al, dl"
+              "diagnostic": "expanded line 12: unsupported integer instruction in ZX assembly: {load} adc al, dl"
             },
             "538/AT&T": {
               "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $45, %edx\nmovl $0, %ecx\ncmpl $1, %ecx\n.Ltarget0:\nadcb $23, %dl\n.Lafter0:\nmovl %edx, %eax\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
@@ -2030,7 +1638,7 @@
               "stdin": "",
               "reference_output": "\u0015",
               "build": 1,
-              "diagnostic": "expanded line 11: invalid operand: {load} sbbb %dl, %al"
+              "diagnostic": "expanded line 11: unsupported integer instruction in ZX assembly: {load} sbbb %dl, %al"
             },
             "541/Intel": {
               "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\nmov ecx, 0\ncmp ecx, 1\n.Ltarget0:\n{load} sbb al, dl\n.Lafter0:\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
@@ -2038,7 +1646,7 @@
               "stdin": "",
               "reference_output": "\u0015",
               "build": 1,
-              "diagnostic": "expanded line 12: invalid operand: {load} sbb al, dl"
+              "diagnostic": "expanded line 12: unsupported integer instruction in ZX assembly: {load} sbb al, dl"
             },
             "542/AT&T": {
               "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $45, %edx\nmovl $0, %ecx\ncmpl $1, %ecx\n.Ltarget0:\nsbbb $23, %dl\n.Lafter0:\nmovl %edx, %eax\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
@@ -2286,7 +1894,7 @@
               "stdin": "",
               "reference_output": "E",
               "build": 1,
-              "diagnostic": "expanded line 11: invalid operand: {load} adcw %dx, %ax"
+              "diagnostic": "expanded line 11: unsupported integer instruction in ZX assembly: {load} adcw %dx, %ax"
             },
             "557/Intel": {
               "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\nmov ecx, 0\ncmp ecx, 1\n.Ltarget0:\n{load} adc ax, dx\n.Lafter0:\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
@@ -2294,7 +1902,7 @@
               "stdin": "",
               "reference_output": "E",
               "build": 1,
-              "diagnostic": "expanded line 12: invalid operand: {load} adc ax, dx"
+              "diagnostic": "expanded line 12: unsupported integer instruction in ZX assembly: {load} adc ax, dx"
             },
             "558/AT&T": {
               "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $45, %edx\nmovl $0, %ecx\ncmpl $1, %ecx\n.Ltarget0:\nadcw $23, %dx\n.Lafter0:\nmovl %edx, %eax\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
@@ -2366,7 +1974,7 @@
               "stdin": "",
               "reference_output": "\u0015",
               "build": 1,
-              "diagnostic": "expanded line 11: invalid operand: {load} sbbw %dx, %ax"
+              "diagnostic": "expanded line 11: unsupported integer instruction in ZX assembly: {load} sbbw %dx, %ax"
             },
             "562/Intel": {
               "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\nmov ecx, 0\ncmp ecx, 1\n.Ltarget0:\n{load} sbb ax, dx\n.Lafter0:\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
@@ -2374,7 +1982,7 @@
               "stdin": "",
               "reference_output": "\u0015",
               "build": 1,
-              "diagnostic": "expanded line 12: invalid operand: {load} sbb ax, dx"
+              "diagnostic": "expanded line 12: unsupported integer instruction in ZX assembly: {load} sbb ax, dx"
             },
             "563/AT&T": {
               "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $45, %edx\nmovl $0, %ecx\ncmpl $1, %ecx\n.Ltarget0:\nsbbw $23, %dx\n.Lafter0:\nmovl %edx, %eax\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
@@ -2638,7 +2246,7 @@
               "stdin": "",
               "reference_output": "E",
               "build": 1,
-              "diagnostic": "expanded line 11: invalid operand: {load} adcl %edx, %eax"
+              "diagnostic": "expanded line 11: unsupported integer instruction in ZX assembly: {load} adcl %edx, %eax"
             },
             "579/Intel": {
               "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\nmov ecx, 0\ncmp ecx, 1\n.Ltarget0:\n{load} adc eax, edx\n.Lafter0:\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
@@ -2646,7 +2254,7 @@
               "stdin": "",
               "reference_output": "E",
               "build": 1,
-              "diagnostic": "expanded line 12: invalid operand: {load} adc eax, edx"
+              "diagnostic": "expanded line 12: unsupported integer instruction in ZX assembly: {load} adc eax, edx"
             },
             "580/AT&T": {
               "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $45, %edx\nmovl $0, %ecx\ncmpl $1, %ecx\n.Ltarget0:\nadcl $23, %edx\n.Lafter0:\nmovl %edx, %eax\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
@@ -2718,7 +2326,7 @@
               "stdin": "",
               "reference_output": "\u0015",
               "build": 1,
-              "diagnostic": "expanded line 11: invalid operand: {load} sbbl %edx, %eax"
+              "diagnostic": "expanded line 11: unsupported integer instruction in ZX assembly: {load} sbbl %edx, %eax"
             },
             "584/Intel": {
               "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\nmov ecx, 0\ncmp ecx, 1\n.Ltarget0:\n{load} sbb eax, edx\n.Lafter0:\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
@@ -2726,7 +2334,7 @@
               "stdin": "",
               "reference_output": "\u0015",
               "build": 1,
-              "diagnostic": "expanded line 12: invalid operand: {load} sbb eax, edx"
+              "diagnostic": "expanded line 12: unsupported integer instruction in ZX assembly: {load} sbb eax, edx"
             },
             "585/AT&T": {
               "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $45, %edx\nmovl $0, %ecx\ncmpl $1, %ecx\n.Ltarget0:\nsbbl $23, %edx\n.Lafter0:\nmovl %edx, %eax\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
@@ -2990,7 +2598,7 @@
               "stdin": "",
               "reference_output": "E",
               "build": 1,
-              "diagnostic": "expanded line 11: invalid operand: {load} adcq %rdx, %rax"
+              "diagnostic": "expanded line 11: unsupported integer instruction in ZX assembly: {load} adcq %rdx, %rax"
             },
             "601/Intel": {
               "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\nmov ecx, 0\ncmp ecx, 1\n.Ltarget0:\n{load} adc rax, rdx\n.Lafter0:\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
@@ -2998,7 +2606,7 @@
               "stdin": "",
               "reference_output": "E",
               "build": 1,
-              "diagnostic": "expanded line 12: invalid operand: {load} adc rax, rdx"
+              "diagnostic": "expanded line 12: unsupported integer instruction in ZX assembly: {load} adc rax, rdx"
             },
             "602/AT&T": {
               "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $45, %edx\nmovl $0, %ecx\ncmpl $1, %ecx\n.Ltarget0:\nadcq $23, %rdx\n.Lafter0:\nmovl %edx, %eax\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
@@ -3070,7 +2678,7 @@
               "stdin": "",
               "reference_output": "\u0015",
               "build": 1,
-              "diagnostic": "expanded line 11: invalid operand: {load} sbbq %rdx, %rax"
+              "diagnostic": "expanded line 11: unsupported integer instruction in ZX assembly: {load} sbbq %rdx, %rax"
             },
             "606/Intel": {
               "source": ".text\n.globl main\nmain:\n.intel_syntax noprefix\npush rbp\nmov rbp, rsp\nmov eax, 45\nmov edx, 23\nmov ecx, 0\ncmp ecx, 1\n.Ltarget0:\n{load} sbb rax, rdx\n.Lafter0:\nmovzx edi, al\ncall putchar\nxor eax, eax\nleave\nret\n",
@@ -3078,7 +2686,7 @@
               "stdin": "",
               "reference_output": "\u0015",
               "build": 1,
-              "diagnostic": "expanded line 12: invalid operand: {load} sbb rax, rdx"
+              "diagnostic": "expanded line 12: unsupported integer instruction in ZX assembly: {load} sbb rax, rdx"
             },
             "607/AT&T": {
               "source": ".text\n.globl main\nmain:\npushq %rbp\nmovq %rsp, %rbp\nmovl $45, %eax\nmovl $45, %edx\nmovl $0, %ecx\ncmpl $1, %ecx\n.Ltarget0:\nsbbq $23, %rdx\n.Lafter0:\nmovl %edx, %eax\nmovzbl %al, %edi\ncall putchar\nxorl %eax, %eax\nleave\nret\n",
@@ -9935,12 +9543,12 @@
           },
           "shards": {
             "features": [
-              "/assets/coverage/x86-zx-forms/features-0.json?v=512529e025c47908"
+              "/assets/coverage/x86-zx-forms/features-0.json?v=abb49a6334a22615"
             ],
             "results": [
-              "/assets/coverage/x86-zx-forms/results-0.json?v=ea13ff02335cc65b",
-              "/assets/coverage/x86-zx-forms/results-1.json?v=401964bbf7092c7f",
-              "/assets/coverage/x86-zx-forms/results-2.json?v=acaeaa86b587f8b3"
+              "/assets/coverage/x86-zx-forms/results-0.json?v=9a9b76dd77d27ad9",
+              "/assets/coverage/x86-zx-forms/results-1.json?v=972b43f81a3ad941",
+              "/assets/coverage/x86-zx-forms/results-2.json?v=ef2b18855c0a27f3"
             ]
           }
         },
