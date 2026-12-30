@@ -207,6 +207,10 @@ def form_suite(inventory, checks, batches, targets, utc):
                     source = target_detail(batch, index)
                     expected = ord(batch['reference_output'][index])
                     detail = f'{source} · GNU bytes {raw} · GNU result byte {expected}'
+                    if batch.get('build') != 0:
+                        detail += f' · ZX build {batch.get("build", "missing")}'
+                        if batch.get('diagnostic'):
+                            detail += ' · ' + batch['diagnostic']
                     for backend, build in [('zx', 'build'), ('native', 'export')]:
                         output = batch.get(backend + '_output', '')
                         value = ord(output[index]) if index < len(output) else None
@@ -244,14 +248,17 @@ def render_forms(site, catalog, suite):
             'These tests sample specific inputs and effects, including '
             'both outcomes of conditional instructions. They do not verify every operand or processor state.')
     observations = sum(len(batch['reference_output']) for batch in suite['batches'].values())
-    details = f'''<h2>Reading the results</h2><p>The {observations:,} result bytes across both syntaxes
-        include repeated tests of the same form. Each form counts once. In arithmetic tests that use
+    rejected = sum(batch['build'] != 0 for batch in suite['batches'].values())
+    details = f'''<h2>Reading the results</h2><p>The {observations:,} GNU reference bytes across both syntaxes
+        include repeated tests of the same form. Each form counts once. The ZX build failed for
+        {rejected:,} of {len(suite['batches']):,} controlled programs. A failed build counts as a failing
+        test and leaves both execution results missing. In arithmetic tests that use
         SETC, SETO, SETZ, SETS and SETP together, bits 0 through 4 record carry, overflow, zero, sign
         and even parity respectively. For example, adding one to the largest signed byte produces
         10 (overflow and sign).</p><h2>Frontend checks</h2><p>The portable frontend accepted {accepted:,} and rejected
         {len(checks) - accepted:,} of {len(checks):,} encoding samples across both syntaxes. The explorer lists
-        the exact source and diagnostic. Many samples use memory operands while the controlled programs use
-        registers. Acceptance alone never counts as execution. Forms without a controlled test stay untested,
+        the exact source and diagnostic. The controlled programs can use different operands from the encoding
+        samples. Acceptance alone never counts as execution. Forms without a controlled test stay untested,
         including those with rejected samples.</p>'''
     command = ('uv run --no-project --with iced-x86==1.21.0 --with pyelftools==0.32 '
                'python -B tests/coverage/assembly/forms.py --require-complete')
