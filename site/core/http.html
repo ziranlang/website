@@ -110,21 +110,21 @@
           <p class="lead">HTTP text and byte transfers with explicit host providers.</p>
           <nav class="jump-nav" aria-label="On this page">
             <a href="#example">Examples (6)</a><a href="#api">API reference</a
-            ><a href="#headers">C99 headers (8)</a><a href="#consumers">Used by (4)</a>
+            ><a href="#headers">C99 headers (10)</a><a href="#consumers">Used by (4)</a>
           </nav>
         </div>
         <div class="source">
-          <p class="eyebrow">C99 module · 577f4ee9b</p>
+          <p class="eyebrow">C99 module · 4fee995e7</p>
           <a
-            href="https://git.waozi.xyz/ziran/http/src/commit/577f4ee9bf1e8f1d3d6ac41c554711276cef1ef7/validation.h"
+            href="https://git.waozi.xyz/ziran/http/src/commit/4fee995e77207b54ad62782770a1b4e242786706/validation.h"
             >validation.h ↗</a
           >
           <a
-            href="https://git.waozi.xyz/ziran/http/src/commit/577f4ee9bf1e8f1d3d6ac41c554711276cef1ef7/zx-package.json"
+            href="https://git.waozi.xyz/ziran/http/src/commit/4fee995e77207b54ad62782770a1b4e242786706/zx-package.json"
             >zx-package.json ↗</a
           >
           <a
-            href="https://git.waozi.xyz/ziran/http/commit/577f4ee9bf1e8f1d3d6ac41c554711276cef1ef7"
+            href="https://git.waozi.xyz/ziran/http/commit/4fee995e77207b54ad62782770a1b4e242786706"
             >Pinned commit ↗</a
           >
         </div>
@@ -443,7 +443,7 @@ public class Main {
             <p class="eyebrow">Generated from pinned exports</p>
             <h2>API reference</h2>
           </div>
-          <span class="muted">2 entries · 12 exports · 13 types</span>
+          <span class="muted">2 entries · 14 exports · 16 types</span>
         </div>
         <div class="api-toolbar">
           <input
@@ -456,16 +456,16 @@ public class Main {
         <details
           class="entry"
           id="api-text"
-          data-api-search="http/text executebinary, executedevice, devicekey, executepinned, readbytes, pollbytes, startbytes, cancel, poll, start, dateseconds parseevents accepts a record with a bytes array and returns complete server-sent events. each event has event, data, id and retryms. the delay is decimal text or an empty string when absent. dateseconds parses imf-fixdate, rfc 850 and asctime dates as unix seconds from 1970 through 9999. pass the last year of the two-digit year window. invalid dates return −1. set timeout in milliseconds and maxbytes in bytes. call start, then poll the returned id until done or error. check status even on done, since an http 404 completes the transfer. call cancel to release an outstanding id. for binary gets, call startbytes, wait for pollbytes to report the length, then call readbytes until last is true. use executebinary to send integer bytes from 0 to 255 and receive status, headers and raw bytes in one call. get and head require an empty body. on linux this call blocks the calling thread. in chromium, the program pauses while fetch runs and resumes once, leaving the browser event loop free. android device behavior remains unverified."
+          data-api-search="http/text executebinary, executedevice, devicekey, executepinned, readbytes, pollbytes, startbytes, cancel, poll, start, dateseconds, parseevents parseevents accepts a record with a bytes array and returns complete server-sent events. each event has event, data, id and retryms. the delay is decimal text or an empty string when absent. dateseconds parses imf-fixdate, rfc 850 and asctime dates as unix seconds from 1970 through 9999. pass the last year of the two-digit year window. invalid dates return −1. set timeout in milliseconds and maxbytes in bytes. call start, then poll the returned id until done or error. check status even on done, since an http 404 completes the transfer. call cancel to release an outstanding id. for binary gets, call startbytes, wait for pollbytes to report the length, then call readbytes until last is true. use executebinary to send integer bytes from 0 to 255 and receive status, headers and raw bytes in one call. get and head require an empty body. on linux this call blocks the calling thread. in chromium, the program pauses while fetch runs and resumes once, leaving the browser event loop free. android device behavior remains unverified."
           open
         >
           <summary>
             <div class="entry-title">
-              <code>http/text</code><span class="entry-count">11 exports</span>
+              <code>http/text</code><span class="entry-count">12 exports</span>
             </div>
             <span class="entry-symbols"
               >executeBinary, executeDevice, deviceKey, executePinned, readBytes,
-              pollBytes, startBytes, cancel, poll, start, dateSeconds</span
+              pollBytes, startBytes, cancel, poll, start, dateSeconds, parseEvents</span
             >
           </summary>
           <div class="entry-body">
@@ -500,7 +500,8 @@ startBytes: (arg0: BinaryRequest) =&gt; BinaryResult
 cancel: (arg0: number) =&gt; Result
 poll: (arg0: number) =&gt; Result
 start: (arg0: Request) =&gt; Result
-dateSeconds: (arg0: string, arg1: number) =&gt; number</code></pre>
+dateSeconds: (arg0: string, arg1: number) =&gt; number
+parseEvents: (arg0: EventInput) =&gt; ServerEvents</code></pre>
             </div>
             <div class="api-sub">
               <h3>Types</h3>
@@ -563,6 +564,18 @@ export interface Request {
   method: &quot;GET&quot; | &quot;POST&quot; | &quot;PUT&quot; | &quot;PATCH&quot; | &quot;DELETE&quot; | &quot;HEAD&quot; | &quot;OPTIONS&quot;;
   body: string;
   bodyFile?: string;
+}
+export interface ServerEvents {
+  events: ServerEvent[];
+}
+export interface ServerEvent {
+  event: string;
+  data: string;
+  id: string;
+  retryMs: string;
+}
+export interface EventInput {
+  bytes: number[];
 }</code></pre>
             </div>
             <div class="api-sub">
@@ -609,7 +622,7 @@ export interface Request {
             <div class="entry-footer">
               <a
                 class="source-pill"
-                href="https://git.waozi.xyz/ziran/http/src/commit/577f4ee9bf1e8f1d3d6ac41c554711276cef1ef7/text.c"
+                href="https://git.waozi.xyz/ziran/http/src/commit/4fee995e77207b54ad62782770a1b4e242786706/text.c"
                 >Source · text.c ↗</a
               >
               <div class="tags">
@@ -645,14 +658,14 @@ export interface Request {
         <details
           class="entry"
           id="api-mime"
-          data-api-search="http/mime createmimedatabase create an initially empty mime database, then add media types, encodings and suffix aliases or read a mime.types text. resolve a path to separate type and encoding values; either can be null when no mapping exists. aliases can chain and media types match extensions without case, while encoding suffixes are case-sensitive. use extensions to list the registered suffixes for a media type. each database keeps its own mappings."
+          data-api-search="http/mime createmimedatabase, preferredmimetype create an initially empty mime database, then add media types, encodings and suffix aliases or read a mime.types text. resolve a path to separate type and encoding values; either can be null when no mapping exists. aliases can chain and media types match extensions without case, while encoding suffixes are case-sensitive. use extensions to list the registered suffixes for a media type. each database keeps its own mappings."
           open
         >
           <summary>
             <div class="entry-title">
-              <code>http/mime</code><span class="entry-count">1 export</span>
+              <code>http/mime</code><span class="entry-count">2 exports</span>
             </div>
-            <span class="entry-symbols">createMimeDatabase</span>
+            <span class="entry-symbols">createMimeDatabase, preferredMimeType</span>
           </summary>
           <div class="entry-body">
             <p class="entry-note">
@@ -668,7 +681,8 @@ export interface Request {
               <h3>Exports</h3>
               <pre
                 class="signatures"
-              ><code class="language-typescript">createMimeDatabase: () =&gt; MimeDatabase</code></pre>
+              ><code class="language-typescript">createMimeDatabase: () =&gt; MimeDatabase
+preferredMimeType: (arg0: string) =&gt; string | null</code></pre>
             </div>
             <div class="api-sub">
               <h3>Types</h3>
@@ -685,10 +699,16 @@ export interface MimeResult {
   encoding: string | null;
 }</code></pre>
             </div>
+            <div class="api-sub">
+              <h3>Errors &amp; failure results</h3>
+              <ul class="error-list">
+                <li><code>preferredMimeType → returns null when absent</code></li>
+              </ul>
+            </div>
             <div class="entry-footer">
               <a
                 class="source-pill"
-                href="https://git.waozi.xyz/ziran/http/src/commit/577f4ee9bf1e8f1d3d6ac41c554711276cef1ef7/mime.c"
+                href="https://git.waozi.xyz/ziran/http/src/commit/4fee995e77207b54ad62782770a1b4e242786706/mime.c"
                 >Source · mime.c ↗</a
               >
               <div class="tags">
@@ -728,7 +748,7 @@ export interface MimeResult {
             <p class="eyebrow">Native C99 interface</p>
             <h2>C99 headers</h2>
           </div>
-          <span class="muted">8 public headers</span>
+          <span class="muted">10 public headers</span>
         </div>
         <details class="entry header-entry" id="header-http-date-h">
           <summary>
@@ -744,7 +764,7 @@ static inline int64_t zx_http_date_seconds(const char *p, size_t n, int last_yea
             <div class="entry-footer">
               <a
                 class="source-pill"
-                href="https://git.waozi.xyz/ziran/http/src/commit/577f4ee9bf1e8f1d3d6ac41c554711276cef1ef7/http-date.h"
+                href="https://git.waozi.xyz/ziran/http/src/commit/4fee995e77207b54ad62782770a1b4e242786706/http-date.h"
                 >Header · http-date.h ↗</a
               >
             </div>
@@ -772,7 +792,7 @@ SET_HTTP(CURLOPT_NETRC, (long)CURL_NETRC_IGNORED);</code></pre>
             <div class="entry-footer">
               <a
                 class="source-pill"
-                href="https://git.waozi.xyz/ziran/http/src/commit/577f4ee9bf1e8f1d3d6ac41c554711276cef1ef7/transport.h"
+                href="https://git.waozi.xyz/ziran/http/src/commit/4fee995e77207b54ad62782770a1b4e242786706/transport.h"
                 >Header · transport.h ↗</a
               >
             </div>
@@ -781,7 +801,7 @@ SET_HTTP(CURLOPT_NETRC, (long)CURL_NETRC_IGNORED);</code></pre>
         <details class="entry header-entry" id="header-sse-h">
           <summary>
             <div class="entry-title">
-              <code>sse.h</code><span class="entry-count">2 fns · 1 type</span>
+              <code>sse.h</code><span class="entry-count">3 fns · 2 types</span>
             </div>
             <span class="entry-symbols">#include &quot;sse.h&quot;</span>
           </summary>
@@ -792,15 +812,70 @@ SET_HTTP(CURLOPT_NETRC, (long)CURL_NETRC_IGNORED);</code></pre>
   size_t length, used, event_length, id_length;
   uint32_t retry_ms;
   int started, cr, has_retry, failed;
-} ZxSse;</code></pre>
+} ZxSse;
+enum {
+  ZX_SSE_IGNORE,
+  ZX_SSE_BLANK,
+  ZX_SSE_DATA,
+  ZX_SSE_EVENT,
+  ZX_SSE_ID,
+  ZX_SSE_RETRY
+};</code></pre>
             <h4>C functions</h4>
-            <pre><code class="language-c">static inline int zx_sse_line(ZxSse *s, ZxSseHandler emit, void *context);
+            <pre><code class="language-c">static inline int zx_sse_field(const char *p, size_t n, int first, const char **value, size_t *length, uint64_t *retry);
+static inline int zx_sse_line(ZxSse *s, ZxSseHandler emit, void *context);
 static inline int zx_sse_feed(ZxSse *s, const char *bytes, size_t n, ZxSseHandler emit, void *context);</code></pre>
             <div class="entry-footer">
               <a
                 class="source-pill"
-                href="https://git.waozi.xyz/ziran/http/src/commit/577f4ee9bf1e8f1d3d6ac41c554711276cef1ef7/sse.h"
+                href="https://git.waozi.xyz/ziran/http/src/commit/4fee995e77207b54ad62782770a1b4e242786706/sse.h"
                 >Header · sse.h ↗</a
+              >
+            </div>
+          </div>
+        </details>
+        <details class="entry header-entry" id="header-sse-stream-h">
+          <summary>
+            <div class="entry-title">
+              <code>sse-stream.h</code><span class="entry-count">6 fns · 4 types</span>
+            </div>
+            <span class="entry-symbols">#include &quot;sse-stream.h&quot;</span>
+          </summary>
+          <div class="entry-body">
+            <h4>C types &amp; enums</h4>
+            <pre><code class="language-c">typedef struct {
+  char *bytes;
+  size_t length, capacity;
+} ZxSseBuffer;
+typedef struct {
+  ZxSseBuffer line, data, event, id;
+  size_t checked;
+  uint64_t retry_ms;
+  int has_retry, started, cr, dispatched;
+} ZxSseStream;
+enum {
+  ZX_SSE_LIMIT = -3,
+  ZX_SSE_NOMEM = -2,
+  ZX_SSE_UTF8 = -1,
+  ZX_SSE_MORE = 0,
+  ZX_SSE_READY = 1
+};
+typedef struct {
+  size_t frame;
+  unsigned char partial[4], used, content, cr;
+} ZxSseGuard;</code></pre>
+            <h4>C functions</h4>
+            <pre><code class="language-c">static inline int zx_sse_preflight(ZxSseGuard *g, const char *bytes, size_t n, size_t limit);
+static inline void zx_sse_dispose(ZxSseStream *s);
+static inline int zx_sse_append(ZxSseBuffer *b, const char *p, size_t n);
+static inline void zx_sse_reset_event(ZxSseStream *s);
+static inline int zx_sse_next(ZxSseStream *s, const char *bytes, size_t n, size_t *at);
+static inline int zx_sse_finish(const ZxSseStream *s);</code></pre>
+            <div class="entry-footer">
+              <a
+                class="source-pill"
+                href="https://git.waozi.xyz/ziran/http/src/commit/4fee995e77207b54ad62782770a1b4e242786706/sse-stream.h"
+                >Header · sse-stream.h ↗</a
               >
             </div>
           </div>
@@ -854,7 +929,7 @@ int zx_http_utf8(const unsigned char *, size_t);</code></pre>
             <div class="entry-footer">
               <a
                 class="source-pill"
-                href="https://git.waozi.xyz/ziran/http/src/commit/577f4ee9bf1e8f1d3d6ac41c554711276cef1ef7/protocol.h"
+                href="https://git.waozi.xyz/ziran/http/src/commit/4fee995e77207b54ad62782770a1b4e242786706/protocol.h"
                 >Header · protocol.h ↗</a
               >
             </div>
@@ -885,7 +960,7 @@ static inline void zx_multipart_end(ZxMultipart *out, const char *boundary);</co
             <div class="entry-footer">
               <a
                 class="source-pill"
-                href="https://git.waozi.xyz/ziran/http/src/commit/577f4ee9bf1e8f1d3d6ac41c554711276cef1ef7/multipart.h"
+                href="https://git.waozi.xyz/ziran/http/src/commit/4fee995e77207b54ad62782770a1b4e242786706/multipart.h"
                 >Header · multipart.h ↗</a
               >
             </div>
@@ -909,7 +984,7 @@ static inline int http_start_fields_with_url(ZxRuntime *r, ZxValue v, ZxHttpRequ
             <div class="entry-footer">
               <a
                 class="source-pill"
-                href="https://git.waozi.xyz/ziran/http/src/commit/577f4ee9bf1e8f1d3d6ac41c554711276cef1ef7/request.h"
+                href="https://git.waozi.xyz/ziran/http/src/commit/4fee995e77207b54ad62782770a1b4e242786706/request.h"
                 >Header · request.h ↗</a
               >
             </div>
@@ -952,8 +1027,27 @@ static inline int http_valid_header(const char *name, const char *value);</code>
             <div class="entry-footer">
               <a
                 class="source-pill"
-                href="https://git.waozi.xyz/ziran/http/src/commit/577f4ee9bf1e8f1d3d6ac41c554711276cef1ef7/validation.h"
+                href="https://git.waozi.xyz/ziran/http/src/commit/4fee995e77207b54ad62782770a1b4e242786706/validation.h"
                 >Header · validation.h ↗</a
+              >
+            </div>
+          </div>
+        </details>
+        <details class="entry header-entry" id="header-mime-types-h">
+          <summary>
+            <div class="entry-title">
+              <code>mime-types.h</code><span class="entry-count">1 fn</span>
+            </div>
+            <span class="entry-symbols">#include &quot;mime-types.h&quot;</span>
+          </summary>
+          <div class="entry-body">
+            <h4>C functions</h4>
+            <pre><code class="language-c">static inline const char *http_mime_preferred(const char *ext, size_t length);</code></pre>
+            <div class="entry-footer">
+              <a
+                class="source-pill"
+                href="https://git.waozi.xyz/ziran/http/src/commit/4fee995e77207b54ad62782770a1b4e242786706/mime-types.h"
+                >Header · mime-types.h ↗</a
               >
             </div>
           </div>
@@ -996,7 +1090,7 @@ static inline zx_value http_mime_extensions(zx_value inverse, zx_value key);</co
             <div class="entry-footer">
               <a
                 class="source-pill"
-                href="https://git.waozi.xyz/ziran/http/src/commit/577f4ee9bf1e8f1d3d6ac41c554711276cef1ef7/mime.h"
+                href="https://git.waozi.xyz/ziran/http/src/commit/4fee995e77207b54ad62782770a1b4e242786706/mime.h"
                 >Header · mime.h ↗</a
               >
             </div>
