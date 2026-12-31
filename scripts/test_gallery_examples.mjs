@@ -37,3 +37,25 @@ test("gallery C joins format numeric and dynamic values after arithmetic", () =>
   }
   assert.doesNotMatch(generated.js + generated.lua, /zx_(?:join|text)\(/);
 });
+
+test("Lua charts pass the sample values as a ZX array", () => {
+  const Wave = `export function Wave() {
+    const chart = create("wave");
+    const samples = [1, 2];
+    lineChart(chart, "signal", "Signal", samples, 136);
+    return <main>{view(chart, () => {})}</main>;
+  }
+  export default <window title="Wave"><Wave /></window>`;
+  const generated = JSON.parse(
+    execFileSync(process.execPath, [join(import.meta.dirname, "gallery-examples.js")], {
+      input: JSON.stringify({ library: "cui", sources: { Wave } }),
+      encoding: "utf8"
+    })
+  ).Wave;
+  assert.ok(
+    generated.lua.includes(
+      'cui.lineChart(chart, "signal", "Signal", table.array(unpack(samples)), 136)'
+    )
+  );
+  assert.doesNotMatch(generated.js + generated.c, /table\.array/);
+});

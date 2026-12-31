@@ -479,6 +479,10 @@ function example(source, library, lang, css) {
       if (!cui) {
         unsupported(n);
       }
+      if (!c && methodName === "lineChart") {
+        // The Lua sample table is mutable. Pass its numeric values as a ZX array.
+        args[3] = `table.array(unpack(${args[3]}))`;
+      }
       if (methodName === "view" && args.at(-1) === none) {
         args.pop();
       }
