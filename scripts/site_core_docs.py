@@ -128,7 +128,7 @@ NOTES = {
     'qr/encode': 'Encode text with an optional error-correction level. A successful result gives the side length and a flat array of cells.',
     'qr/frame': 'Decode a live image handle. Multiple symbols are joined with newlines. The caller retains ownership of the image.',
     'records/order': 'Get a stable lexicographic ordering as zero-based indices. Apply the same indices to parallel arrays without modifying the keys.',
-    'records/keymap': 'Store ordered keys using caller-supplied integer hashing and equality. Replacement retains the original key, copy retains insertion hashes, and lookup distinguishes an absent key from a null value. The runnable examples/core/keymap.ts changes a stored key and prints 31, changed and 1.',
+    'records/keymap': 'Store ordered keys using caller-supplied integer hashing and equality. Replacement retains the original key, copy retains insertion hashes, and lookup distinguishes an absent key from a null value. For a bounded cache, recentSlots(order, capacity, slot) returns a new most-recent-first order. Pass -1 for a miss and store the new value in the returned first slot. Invalid orders, capacities or hits return null. The runnable examples/core/keymap.ts changes a stored key and prints 31, changed and 1.',
     'records/records': 'Read and update day-count records and comma-separated numeric metadata. Keep the updated string returned by each setter.',
     'rpc/reply': 'Decode a JSON reply and check status before using data. Use revisionReply to extract a revision. Malformed input reports failed.',
     'statistics/samples': 'Append a reading in place with a fixed history limit. Average values in integer hundredths or find the longest empty arc in a periodic series.',

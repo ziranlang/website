@@ -113,21 +113,21 @@
           </p>
           <nav class="jump-nav" aria-label="On this page">
             <a href="#example">Examples (6)</a><a href="#api">API reference</a
-            ><a href="#headers">C99 headers (1)</a><a href="#consumers">Used by (1)</a>
+            ><a href="#headers">C99 headers (2)</a><a href="#consumers">Used by (1)</a>
           </nav>
         </div>
         <div class="source">
-          <p class="eyebrow">C99 module · 10fc28296</p>
+          <p class="eyebrow">C99 module · 839e56cda</p>
           <a
-            href="https://git.waozi.xyz/ziran/records/src/commit/10fc282961926dbcdfe41922e6259b347cab1035/keymap.c"
+            href="https://git.waozi.xyz/ziran/records/src/commit/839e56cdab09b8004961338baee0644d11e2d66d/keymap.c"
             >keymap.c ↗</a
           >
           <a
-            href="https://git.waozi.xyz/ziran/records/src/commit/10fc282961926dbcdfe41922e6259b347cab1035/zx-package.json"
+            href="https://git.waozi.xyz/ziran/records/src/commit/839e56cdab09b8004961338baee0644d11e2d66d/zx-package.json"
             >zx-package.json ↗</a
           >
           <a
-            href="https://git.waozi.xyz/ziran/records/commit/10fc282961926dbcdfe41922e6259b347cab1035"
+            href="https://git.waozi.xyz/ziran/records/commit/839e56cdab09b8004961338baee0644d11e2d66d"
             >Pinned commit ↗</a
           >
         </div>
@@ -377,7 +377,7 @@ beta</code></pre>
             <p class="eyebrow">Generated from pinned exports</p>
             <h2>API reference</h2>
           </div>
-          <span class="muted">3 entries · 14 exports · 2 types</span>
+          <span class="muted">3 entries · 15 exports · 2 types</span>
         </div>
         <div class="api-toolbar">
           <input
@@ -414,7 +414,7 @@ beta</code></pre>
             <div class="entry-footer">
               <a
                 class="source-pill"
-                href="https://git.waozi.xyz/ziran/records/src/commit/10fc282961926dbcdfe41922e6259b347cab1035/order.ts"
+                href="https://git.waozi.xyz/ziran/records/src/commit/839e56cdab09b8004961338baee0644d11e2d66d/order.ts"
                 >Source · order.ts ↗</a
               >
               <div class="tags">
@@ -486,7 +486,7 @@ metaSet: (meta: string, index: number, value: number) =&gt; string</code></pre>
             <div class="entry-footer">
               <a
                 class="source-pill"
-                href="https://git.waozi.xyz/ziran/records/src/commit/10fc282961926dbcdfe41922e6259b347cab1035/records.ts"
+                href="https://git.waozi.xyz/ziran/records/src/commit/839e56cdab09b8004961338baee0644d11e2d66d/records.ts"
                 >Source · records.ts ↗</a
               >
               <div class="tags">
@@ -522,21 +522,24 @@ metaSet: (meta: string, index: number, value: number) =&gt; string</code></pre>
         <details
           class="entry"
           id="api-keymap"
-          data-api-search="records/keymap size, entries, copy, clear, erase, put, lookup, create store ordered keys using caller-supplied integer hashing and equality. replacement retains the original key, copy retains insertion hashes, and lookup distinguishes an absent key from a null value. the runnable examples/core/keymap.ts changes a stored key and prints 31, changed and 1."
+          data-api-search="records/keymap size, recentslots, entries, copy, clear, erase, put, lookup, create store ordered keys using caller-supplied integer hashing and equality. replacement retains the original key, copy retains insertion hashes, and lookup distinguishes an absent key from a null value. for a bounded cache, recentslots(order, capacity, slot) returns a new most-recent-first order. pass -1 for a miss and store the new value in the returned first slot. invalid orders, capacities or hits return null. the runnable examples/core/keymap.ts changes a stored key and prints 31, changed and 1."
         >
           <summary>
             <div class="entry-title">
-              <code>records/keymap</code><span class="entry-count">8 exports</span>
+              <code>records/keymap</code><span class="entry-count">9 exports</span>
             </div>
             <span class="entry-symbols"
-              >size, entries, copy, clear, erase, put, lookup, create</span
+              >size, recentSlots, entries, copy, clear, erase, put, lookup, create</span
             >
           </summary>
           <div class="entry-body">
             <p class="entry-note">
               Store ordered keys using caller-supplied integer hashing and equality.
               Replacement retains the original key, copy retains insertion hashes, and
-              lookup distinguishes an absent key from a null value. The runnable
+              lookup distinguishes an absent key from a null value. For a bounded cache,
+              recentSlots(order, capacity, slot) returns a new most-recent-first order.
+              Pass -1 for a miss and store the new value in the returned first slot.
+              Invalid orders, capacities or hits return null. The runnable
               examples/core/keymap.ts changes a stored key and prints 31, changed and 1.
             </p>
             <div class="api-sub">
@@ -544,6 +547,7 @@ metaSet: (meta: string, index: number, value: number) =&gt; string</code></pre>
               <pre
                 class="signatures"
               ><code class="language-typescript">size: (arg0: KeyMap) =&gt; number
+recentSlots: (arg0: number[], arg1: number, arg2: number) =&gt; number[] | null
 entries: (arg0: KeyMap) =&gt; any[][]
 copy: (arg0: KeyMap) =&gt; KeyMap
 clear: (arg0: KeyMap) =&gt; void
@@ -563,10 +567,17 @@ export interface Lookup {
   readonly value: any;
 }</code></pre>
             </div>
+            <div class="api-sub">
+              <h3>Errors &amp; failure results</h3>
+              <ul class="error-list">
+                <li><code>recentSlots → returns null when absent</code></li>
+                <li><code>throws: Unable to allocate recency order</code></li>
+              </ul>
+            </div>
             <div class="entry-footer">
               <a
                 class="source-pill"
-                href="https://git.waozi.xyz/ziran/records/src/commit/10fc282961926dbcdfe41922e6259b347cab1035/keymap.c"
+                href="https://git.waozi.xyz/ziran/records/src/commit/839e56cdab09b8004961338baee0644d11e2d66d/keymap.c"
                 >Source · keymap.c ↗</a
               >
               <div class="tags">
@@ -606,7 +617,7 @@ export interface Lookup {
             <p class="eyebrow">Native C99 interface</p>
             <h2>C99 headers</h2>
           </div>
-          <span class="muted">1 public header</span>
+          <span class="muted">2 public headers</span>
         </div>
         <details class="entry header-entry" id="header-keymap-h">
           <summary>
@@ -636,8 +647,27 @@ static Value km_copy(Value table);</code></pre>
             <div class="entry-footer">
               <a
                 class="source-pill"
-                href="https://git.waozi.xyz/ziran/records/src/commit/10fc282961926dbcdfe41922e6259b347cab1035/keymap.h"
+                href="https://git.waozi.xyz/ziran/records/src/commit/839e56cdab09b8004961338baee0644d11e2d66d/keymap.h"
                 >Header · keymap.h ↗</a
+              >
+            </div>
+          </div>
+        </details>
+        <details class="entry header-entry" id="header-lru-h">
+          <summary>
+            <div class="entry-title">
+              <code>lru.h</code><span class="entry-count">1 fn</span>
+            </div>
+            <span class="entry-symbols">#include &quot;lru.h&quot;</span>
+          </summary>
+          <div class="entry-body">
+            <h4>C functions</h4>
+            <pre><code class="language-c">static inline size_t zx_records_lru_touch(size_t *order, size_t used, size_t capacity, size_t slot);</code></pre>
+            <div class="entry-footer">
+              <a
+                class="source-pill"
+                href="https://git.waozi.xyz/ziran/records/src/commit/839e56cdab09b8004961338baee0644d11e2d66d/lru.h"
+                >Header · lru.h ↗</a
               >
             </div>
           </div>
