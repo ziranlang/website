@@ -94,7 +94,8 @@ NOTES = {
         'offset is the length of the input. Otherwise code identifies the syntax error and offset gives its '
         'zero-based position in UTF-16 code units. For example, “colon” marks a missing colon after a key. '
         'The scanner reports “depth” when more than 512 nonempty arrays or objects are nested. '
-        'Passing a non-string throws an error.'
+        'Call pointerTokens(text) on a decoded JSON Pointer. The root has no tokens and a slash selects an empty key. '
+        'Invalid escapes return ok false and no tokens. Both functions throw on non-string input.'
     ),
     'json/json': 'Test an unknown value before copying or merging object fields. Fields absent from a patch remain in the merged object.',
     'json/members': 'Read ordered object members while preserving duplicate names and original value text. Invalid objects return undefined.',
