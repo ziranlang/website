@@ -110,21 +110,21 @@
           <p class="lead">HTTP text and byte transfers with explicit host providers.</p>
           <nav class="jump-nav" aria-label="On this page">
             <a href="#example">Examples (6)</a><a href="#api">API reference</a
-            ><a href="#headers">C99 headers (7)</a><a href="#consumers">Used by (3)</a>
+            ><a href="#headers">C99 headers (8)</a><a href="#consumers">Used by (4)</a>
           </nav>
         </div>
         <div class="source">
-          <p class="eyebrow">C99 module · 683f98a8e</p>
+          <p class="eyebrow">C99 module · 577f4ee9b</p>
           <a
-            href="https://git.waozi.xyz/ziran/http/src/commit/683f98a8ebe614caa77174259454c550d13a8138/validation.h"
+            href="https://git.waozi.xyz/ziran/http/src/commit/577f4ee9bf1e8f1d3d6ac41c554711276cef1ef7/validation.h"
             >validation.h ↗</a
           >
           <a
-            href="https://git.waozi.xyz/ziran/http/src/commit/683f98a8ebe614caa77174259454c550d13a8138/zx-package.json"
+            href="https://git.waozi.xyz/ziran/http/src/commit/577f4ee9bf1e8f1d3d6ac41c554711276cef1ef7/zx-package.json"
             >zx-package.json ↗</a
           >
           <a
-            href="https://git.waozi.xyz/ziran/http/commit/683f98a8ebe614caa77174259454c550d13a8138"
+            href="https://git.waozi.xyz/ziran/http/commit/577f4ee9bf1e8f1d3d6ac41c554711276cef1ef7"
             >Pinned commit ↗</a
           >
         </div>
@@ -320,9 +320,9 @@ int main(void) {
   Value start = zx_import(&quot;ziran/http/text.c&quot;, &quot;start&quot;);
   Value poll = zx_import(&quot;ziran/http/text.c&quot;, &quot;poll&quot;);
   Value sleep_ms = zx_import(&quot;ziran/process/process.ts&quot;, &quot;sleep&quot;);
-  Value request = zx_call(
-      start, zx_props(&quot;url&quot;, &quot;https://ziran.run/core&quot;, &quot;method&quot;, &quot;GET&quot;, &quot;headers&quot;,
-                      zx_array(), &quot;body&quot;, &quot;&quot;, &quot;timeout&quot;, 10000, &quot;maxBytes&quot;, 524288));
+  Value request = zx_call(start, zx_props(&quot;url&quot;, &quot;https://ziran.run/core&quot;, &quot;method&quot;,
+                                          &quot;GET&quot;, &quot;headers&quot;, zx_array(), &quot;body&quot;, &quot;&quot;,
+                                          &quot;timeout&quot;, 10000, &quot;maxBytes&quot;, 524288));
   if (!zx_equal(zx_get(request, &quot;state&quot;), &quot;started&quot;)) {
     zxv_print(zx_get(request, &quot;state&quot;));
     return 0;
@@ -397,9 +397,9 @@ import ziran.Values;
 
 public class Main {
     public static void main(String[] args) {
-        var req = Values.record(&quot;url&quot;, &quot;https://ziran.run/core&quot;, &quot;method&quot;, &quot;GET&quot;,
-            &quot;headers&quot;, Values.array(), &quot;body&quot;, &quot;&quot;, &quot;timeout&quot;, 10000, &quot;maxBytes&quot;,
-            524288);
+        var req =
+            Values.record(&quot;url&quot;, &quot;https://ziran.run/core&quot;, &quot;method&quot;, &quot;GET&quot;, &quot;headers&quot;,
+                Values.array(), &quot;body&quot;, &quot;&quot;, &quot;timeout&quot;, 10000, &quot;maxBytes&quot;, 524288);
         var started = Http.start(req);
         var response = Http.poll(Values.get(started, &quot;id&quot;));
         while (Values.equal(Values.get(response, &quot;state&quot;), &quot;pending&quot;)) {
@@ -443,7 +443,7 @@ public class Main {
             <p class="eyebrow">Generated from pinned exports</p>
             <h2>API reference</h2>
           </div>
-          <span class="muted">2 entries · 11 exports · 13 types</span>
+          <span class="muted">2 entries · 12 exports · 13 types</span>
         </div>
         <div class="api-toolbar">
           <input
@@ -456,30 +456,32 @@ public class Main {
         <details
           class="entry"
           id="api-text"
-          data-api-search="http/text executebinary, executedevice, devicekey, executepinned, readbytes, pollbytes, startbytes, cancel, poll, start set timeout in milliseconds and maxbytes in bytes. call start, then poll the returned id until done or error. check status even on done, since an http 404 completes the transfer. call cancel to release an outstanding id. for binary gets, call startbytes, wait for pollbytes to report the length, then call readbytes until last is true. use executebinary to send integer bytes from 0 to 255 and receive status, headers and raw bytes in one call. get and head require an empty body. on linux this call blocks the calling thread. in chromium, the program pauses while fetch runs and resumes once, leaving the browser event loop free. android device behavior remains unverified."
+          data-api-search="http/text executebinary, executedevice, devicekey, executepinned, readbytes, pollbytes, startbytes, cancel, poll, start, dateseconds dateseconds parses imf-fixdate, rfc 850 and asctime dates as unix seconds from 1970 through 9999. pass the last year of the two-digit year window. invalid dates return −1. set timeout in milliseconds and maxbytes in bytes. call start, then poll the returned id until done or error. check status even on done, since an http 404 completes the transfer. call cancel to release an outstanding id. for binary gets, call startbytes, wait for pollbytes to report the length, then call readbytes until last is true. use executebinary to send integer bytes from 0 to 255 and receive status, headers and raw bytes in one call. get and head require an empty body. on linux this call blocks the calling thread. in chromium, the program pauses while fetch runs and resumes once, leaving the browser event loop free. android device behavior remains unverified."
           open
         >
           <summary>
             <div class="entry-title">
-              <code>http/text</code><span class="entry-count">10 exports</span>
+              <code>http/text</code><span class="entry-count">11 exports</span>
             </div>
             <span class="entry-symbols"
               >executeBinary, executeDevice, deviceKey, executePinned, readBytes,
-              pollBytes, startBytes, cancel, poll, start</span
+              pollBytes, startBytes, cancel, poll, start, dateSeconds</span
             >
           </summary>
           <div class="entry-body">
             <p class="entry-note">
-              Set timeout in milliseconds and maxBytes in bytes. Call start, then poll
-              the returned ID until done or error. Check status even on done, since an
-              HTTP 404 completes the transfer. Call cancel to release an outstanding ID.
-              For binary GETs, call startBytes, wait for pollBytes to report the length,
-              then call readBytes until last is true. Use executeBinary to send integer
-              bytes from 0 to 255 and receive status, headers and raw bytes in one call.
-              GET and HEAD require an empty body. On Linux this call blocks the calling
-              thread. In Chromium, the program pauses while Fetch runs and resumes once,
-              leaving the browser event loop free. Android device behavior remains
-              unverified.
+              dateSeconds parses IMF-fixdate, RFC 850 and asctime dates as Unix seconds
+              from 1970 through 9999. Pass the last year of the two-digit year window.
+              Invalid dates return −1. Set timeout in milliseconds and maxBytes in
+              bytes. Call start, then poll the returned ID until done or error. Check
+              status even on done, since an HTTP 404 completes the transfer. Call cancel
+              to release an outstanding ID. For binary GETs, call startBytes, wait for
+              pollBytes to report the length, then call readBytes until last is true.
+              Use executeBinary to send integer bytes from 0 to 255 and receive status,
+              headers and raw bytes in one call. GET and HEAD require an empty body. On
+              Linux this call blocks the calling thread. In Chromium, the program pauses
+              while Fetch runs and resumes once, leaving the browser event loop free.
+              Android device behavior remains unverified.
             </p>
             <div class="api-sub">
               <h3>Exports</h3>
@@ -494,7 +496,8 @@ pollBytes: (arg0: number) =&gt; BinaryResult
 startBytes: (arg0: BinaryRequest) =&gt; BinaryResult
 cancel: (arg0: number) =&gt; Result
 poll: (arg0: number) =&gt; Result
-start: (arg0: Request) =&gt; Result</code></pre>
+start: (arg0: Request) =&gt; Result
+dateSeconds: (arg0: string, arg1: number) =&gt; number</code></pre>
             </div>
             <div class="api-sub">
               <h3>Types</h3>
@@ -603,7 +606,7 @@ export interface Request {
             <div class="entry-footer">
               <a
                 class="source-pill"
-                href="https://git.waozi.xyz/ziran/http/src/commit/683f98a8ebe614caa77174259454c550d13a8138/text.c"
+                href="https://git.waozi.xyz/ziran/http/src/commit/577f4ee9bf1e8f1d3d6ac41c554711276cef1ef7/text.c"
                 >Source · text.c ↗</a
               >
               <div class="tags">
@@ -682,7 +685,7 @@ export interface MimeResult {
             <div class="entry-footer">
               <a
                 class="source-pill"
-                href="https://git.waozi.xyz/ziran/http/src/commit/683f98a8ebe614caa77174259454c550d13a8138/mime.c"
+                href="https://git.waozi.xyz/ziran/http/src/commit/577f4ee9bf1e8f1d3d6ac41c554711276cef1ef7/mime.c"
                 >Source · mime.c ↗</a
               >
               <div class="tags">
@@ -722,8 +725,28 @@ export interface MimeResult {
             <p class="eyebrow">Native C99 interface</p>
             <h2>C99 headers</h2>
           </div>
-          <span class="muted">7 public headers</span>
+          <span class="muted">8 public headers</span>
         </div>
+        <details class="entry header-entry" id="header-http-date-h">
+          <summary>
+            <div class="entry-title">
+              <code>http-date.h</code><span class="entry-count">2 fns</span>
+            </div>
+            <span class="entry-symbols">#include &quot;http-date.h&quot;</span>
+          </summary>
+          <div class="entry-body">
+            <h4>C functions</h4>
+            <pre><code class="language-c">static inline int http_date_digits(const char *p, int n);
+static inline int64_t zx_http_date_seconds(const char *p, size_t n, int last_year);</code></pre>
+            <div class="entry-footer">
+              <a
+                class="source-pill"
+                href="https://git.waozi.xyz/ziran/http/src/commit/577f4ee9bf1e8f1d3d6ac41c554711276cef1ef7/http-date.h"
+                >Header · http-date.h ↗</a
+              >
+            </div>
+          </div>
+        </details>
         <details class="entry header-entry" id="header-transport-h">
           <summary>
             <div class="entry-title">
@@ -746,7 +769,7 @@ SET_HTTP(CURLOPT_NETRC, (long)CURL_NETRC_IGNORED);</code></pre>
             <div class="entry-footer">
               <a
                 class="source-pill"
-                href="https://git.waozi.xyz/ziran/http/src/commit/683f98a8ebe614caa77174259454c550d13a8138/transport.h"
+                href="https://git.waozi.xyz/ziran/http/src/commit/577f4ee9bf1e8f1d3d6ac41c554711276cef1ef7/transport.h"
                 >Header · transport.h ↗</a
               >
             </div>
@@ -773,7 +796,7 @@ static inline int zx_sse_feed(ZxSse *s, const char *bytes, size_t n, ZxSseHandle
             <div class="entry-footer">
               <a
                 class="source-pill"
-                href="https://git.waozi.xyz/ziran/http/src/commit/683f98a8ebe614caa77174259454c550d13a8138/sse.h"
+                href="https://git.waozi.xyz/ziran/http/src/commit/577f4ee9bf1e8f1d3d6ac41c554711276cef1ef7/sse.h"
                 >Header · sse.h ↗</a
               >
             </div>
@@ -782,7 +805,7 @@ static inline int zx_sse_feed(ZxSse *s, const char *bytes, size_t n, ZxSseHandle
         <details class="entry header-entry" id="header-protocol-h">
           <summary>
             <div class="entry-title">
-              <code>protocol.h</code><span class="entry-count">14 fns · 2 types</span>
+              <code>protocol.h</code><span class="entry-count">15 fns · 2 types</span>
             </div>
             <span class="entry-symbols">#include &quot;protocol.h&quot;</span>
           </summary>
@@ -822,12 +845,13 @@ ZxValue zx_http_binary_result(ZxRuntime *, long, const char *, size_t, ZxValue);
 ZxValue zx_http_key_result(ZxRuntime *, const unsigned char *, size_t);
 ZxValue zx_http_value(ZxRuntime *, ZxValue reply);
 ZxValue zx_http_bytes_part_value(ZxRuntime *, const char *, size_t, int);
+ZxValue zx_http_read_part(ZxRuntime *, int ready, const char *body, size_t length, size_t *cursor, int values, int *last);
 ZxValue zx_http_hex_part_value(ZxRuntime *, ZxValue reply);
 int zx_http_utf8(const unsigned char *, size_t);</code></pre>
             <div class="entry-footer">
               <a
                 class="source-pill"
-                href="https://git.waozi.xyz/ziran/http/src/commit/683f98a8ebe614caa77174259454c550d13a8138/protocol.h"
+                href="https://git.waozi.xyz/ziran/http/src/commit/577f4ee9bf1e8f1d3d6ac41c554711276cef1ef7/protocol.h"
                 >Header · protocol.h ↗</a
               >
             </div>
@@ -858,7 +882,7 @@ static inline void zx_multipart_end(ZxMultipart *out, const char *boundary);</co
             <div class="entry-footer">
               <a
                 class="source-pill"
-                href="https://git.waozi.xyz/ziran/http/src/commit/683f98a8ebe614caa77174259454c550d13a8138/multipart.h"
+                href="https://git.waozi.xyz/ziran/http/src/commit/577f4ee9bf1e8f1d3d6ac41c554711276cef1ef7/multipart.h"
                 >Header · multipart.h ↗</a
               >
             </div>
@@ -882,7 +906,7 @@ static inline int http_start_fields_with_url(ZxRuntime *r, ZxValue v, ZxHttpRequ
             <div class="entry-footer">
               <a
                 class="source-pill"
-                href="https://git.waozi.xyz/ziran/http/src/commit/683f98a8ebe614caa77174259454c550d13a8138/request.h"
+                href="https://git.waozi.xyz/ziran/http/src/commit/577f4ee9bf1e8f1d3d6ac41c554711276cef1ef7/request.h"
                 >Header · request.h ↗</a
               >
             </div>
@@ -925,7 +949,7 @@ static inline int http_valid_header(const char *name, const char *value);</code>
             <div class="entry-footer">
               <a
                 class="source-pill"
-                href="https://git.waozi.xyz/ziran/http/src/commit/683f98a8ebe614caa77174259454c550d13a8138/validation.h"
+                href="https://git.waozi.xyz/ziran/http/src/commit/577f4ee9bf1e8f1d3d6ac41c554711276cef1ef7/validation.h"
                 >Header · validation.h ↗</a
               >
             </div>
@@ -969,7 +993,7 @@ static inline zx_value http_mime_extensions(zx_value inverse, zx_value key);</co
             <div class="entry-footer">
               <a
                 class="source-pill"
-                href="https://git.waozi.xyz/ziran/http/src/commit/683f98a8ebe614caa77174259454c550d13a8138/mime.h"
+                href="https://git.waozi.xyz/ziran/http/src/commit/577f4ee9bf1e8f1d3d6ac41c554711276cef1ef7/mime.h"
                 >Header · mime.h ↗</a
               >
             </div>
@@ -978,8 +1002,9 @@ static inline zx_value http_mime_extensions(zx_value inverse, zx_value key);</co
       </section>
       <section id="consumers" class="connections">
         <div>
-          <h2>Used by 3 packages</h2>
+          <h2>Used by 4 packages</h2>
           <div class="tags">
+            <a href="/coverage/libgdx">gdx</a>
             <a href="https://git.waozi.xyz/ziran/mesh">mesh</a>
             <a href="/coverage/python">python</a>
             <a href="/coverage/requests">requests</a>
@@ -991,13 +1016,14 @@ static inline zx_value http_mime_extensions(zx_value inverse, zx_value key);</co
             <a href="/core/bytes">bytes</a>
             <a href="https://git.waozi.xyz/ziran/host">host</a>
             <a href="/core/json">json</a> <a href="/core/text">text</a>
+            <a href="/core/time">time</a>
           </div>
         </div>
       </section>
       <section class="notes">
         <h2>Related compatibility reports</h2>
         <div class="tags">
-          <a href="/coverage/python">python</a>
+          <a href="/coverage/libgdx">libgdx</a> <a href="/coverage/python">python</a>
           <a href="/coverage/requests">requests</a>
         </div>
       </section>
