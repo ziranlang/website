@@ -112,22 +112,22 @@
           </p>
           <nav class="jump-nav" aria-label="On this page">
             <a href="#example">Examples (6)</a><a href="#api">API reference</a
-            ><a href="#headers">C99 headers (7)</a><a href="#benchmarks">Benchmarks</a
+            ><a href="#headers">C99 headers (8)</a><a href="#benchmarks">Benchmarks</a
             ><a href="#consumers">Used by (28)</a>
           </nav>
         </div>
         <div class="source">
-          <p class="eyebrow">C99 module · e595aefba</p>
+          <p class="eyebrow">C99 module · 72b84ece9</p>
           <a
-            href="https://git.waozi.xyz/ziran/bytes/src/commit/e595aefbad501c9e89b75a71a11a1c70a6c44ef6/ieee754.h"
+            href="https://git.waozi.xyz/ziran/bytes/src/commit/72b84ece91b5479cd7664c8eacd51fba489e4f88/ieee754.h"
             >ieee754.h ↗</a
           >
           <a
-            href="https://git.waozi.xyz/ziran/bytes/src/commit/e595aefbad501c9e89b75a71a11a1c70a6c44ef6/zx-package.json"
+            href="https://git.waozi.xyz/ziran/bytes/src/commit/72b84ece91b5479cd7664c8eacd51fba489e4f88/zx-package.json"
             >zx-package.json ↗</a
           >
           <a
-            href="https://git.waozi.xyz/ziran/bytes/commit/e595aefbad501c9e89b75a71a11a1c70a6c44ef6"
+            href="https://git.waozi.xyz/ziran/bytes/commit/72b84ece91b5479cd7664c8eacd51fba489e4f88"
             >Pinned commit ↗</a
           >
         </div>
@@ -415,7 +415,7 @@ truncated</code></pre>
             <p class="eyebrow">Generated from pinned exports</p>
             <h2>API reference</h2>
           </div>
-          <span class="muted">5 entries · 11 exports · 6 types</span>
+          <span class="muted">5 entries · 13 exports · 6 types</span>
         </div>
         <div class="api-toolbar">
           <input
@@ -462,7 +462,7 @@ decodeHex: (text: string) =&gt; number[] | undefined</code></pre>
             <div class="entry-footer">
               <a
                 class="source-pill"
-                href="https://git.waozi.xyz/ziran/bytes/src/commit/e595aefbad501c9e89b75a71a11a1c70a6c44ef6/hex.ts"
+                href="https://git.waozi.xyz/ziran/bytes/src/commit/72b84ece91b5479cd7664c8eacd51fba489e4f88/hex.ts"
                 >Source · hex.ts ↗</a
               >
               <div class="tags">
@@ -521,7 +521,7 @@ decodeHex: (text: string) =&gt; number[] | undefined</code></pre>
             <div class="entry-footer">
               <a
                 class="source-pill"
-                href="https://git.waozi.xyz/ziran/bytes/src/commit/e595aefbad501c9e89b75a71a11a1c70a6c44ef6/array.ts"
+                href="https://git.waozi.xyz/ziran/bytes/src/commit/72b84ece91b5479cd7664c8eacd51fba489e4f88/array.ts"
                 >Source · array.ts ↗</a
               >
               <div class="tags">
@@ -597,7 +597,7 @@ decodeBase64Url: (text: string, maximum: number) =&gt; number[] | undefined</cod
             <div class="entry-footer">
               <a
                 class="source-pill"
-                href="https://git.waozi.xyz/ziran/bytes/src/commit/e595aefbad501c9e89b75a71a11a1c70a6c44ef6/base64url.ts"
+                href="https://git.waozi.xyz/ziran/bytes/src/commit/72b84ece91b5479cd7664c8eacd51fba489e4f88/base64url.ts"
                 >Source · base64url.ts ↗</a
               >
               <div class="tags">
@@ -686,7 +686,7 @@ export interface BufferConstructor {
             <div class="entry-footer">
               <a
                 class="source-pill"
-                href="https://git.waozi.xyz/ziran/bytes/src/commit/e595aefbad501c9e89b75a71a11a1c70a6c44ef6/buffer.ts"
+                href="https://git.waozi.xyz/ziran/bytes/src/commit/72b84ece91b5479cd7664c8eacd51fba489e4f88/buffer.ts"
                 >Source · buffer.ts ↗</a
               >
               <div class="tags">
@@ -722,23 +722,27 @@ export interface BufferConstructor {
         <details
           class="entry"
           id="api-encoding"
-          data-api-search="bytes/encoding decodeutf32, decodeutf16, textdecoder, textencoder textencoder and textdecoder handle utf-8; flush streamed input with an empty decode call. decodeutf16 and decodeutf32 take integer bytes and an explicit littleendian flag. check ok, then read text or the neutral code, offset and length in bytes. they preserve a leading bom and reject malformed input without replacement or streaming."
+          data-api-search="bytes/encoding decodeutf32, decodeutf16, decodebase64, encodebase64, textdecoder, textencoder encodebase64 and decodebase64 use padded standard base64 when url is false and unpadded base64url when true. decoding returns null for invalid input or output beyond maximum bytes. textencoder and textdecoder handle utf-8. flush streamed input with an empty decode call. decodeutf16 and decodeutf32 take integer bytes and an explicit littleendian flag. check ok, then read text or the neutral code, offset and length in bytes. they preserve a leading bom and reject malformed input without replacement or streaming."
         >
           <summary>
             <div class="entry-title">
-              <code>bytes/encoding</code><span class="entry-count">4 exports</span>
+              <code>bytes/encoding</code><span class="entry-count">6 exports</span>
             </div>
             <span class="entry-symbols"
-              >decodeUtf32, decodeUtf16, TextDecoder, TextEncoder</span
+              >decodeUtf32, decodeUtf16, decodeBase64, encodeBase64, TextDecoder,
+              TextEncoder</span
             >
           </summary>
           <div class="entry-body">
             <p class="entry-note">
-              TextEncoder and TextDecoder handle UTF-8; flush streamed input with an
-              empty decode call. decodeUtf16 and decodeUtf32 take integer bytes and an
-              explicit littleEndian flag. Check ok, then read text or the neutral code,
-              offset and length in bytes. They preserve a leading BOM and reject
-              malformed input without replacement or streaming.
+              encodeBase64 and decodeBase64 use padded standard Base64 when url is false
+              and unpadded Base64url when true. Decoding returns null for invalid input
+              or output beyond maximum bytes. TextEncoder and TextDecoder handle UTF-8.
+              Flush streamed input with an empty decode call. decodeUtf16 and
+              decodeUtf32 take integer bytes and an explicit littleEndian flag. Check
+              ok, then read text or the neutral code, offset and length in bytes. They
+              preserve a leading BOM and reject malformed input without replacement or
+              streaming.
             </p>
             <div class="api-sub">
               <h3>Exports</h3>
@@ -746,6 +750,8 @@ export interface BufferConstructor {
                 class="signatures"
               ><code class="language-typescript">decodeUtf32: (arg0: Uint8Array | number[], arg1: boolean) =&gt; UnicodeDecoded
 decodeUtf16: (arg0: Uint8Array | number[], arg1: boolean) =&gt; UnicodeDecoded
+decodeBase64: (arg0: string, arg1: boolean, arg2: number) =&gt; number[] | null
+encodeBase64: (arg0: number[] | Uint8Array, arg1: boolean) =&gt; string | null
 TextDecoder: new (arg0?: string, arg1?: { fatal?: boolean; ignoreBOM?: boolean; }) =&gt; TextDecoder
 TextEncoder: new () =&gt; TextEncoder</code></pre>
             </div>
@@ -775,12 +781,14 @@ export interface TextEncoder {
               <ul class="error-list">
                 <li><code>decodeUtf32 → UnicodeDecoded</code></li>
                 <li><code>decodeUtf16 → UnicodeDecoded</code></li>
+                <li><code>decodeBase64 → returns null when absent</code></li>
+                <li><code>encodeBase64 → returns null when absent</code></li>
               </ul>
             </div>
             <div class="entry-footer">
               <a
                 class="source-pill"
-                href="https://git.waozi.xyz/ziran/bytes/src/commit/e595aefbad501c9e89b75a71a11a1c70a6c44ef6/encoding.c"
+                href="https://git.waozi.xyz/ziran/bytes/src/commit/72b84ece91b5479cd7664c8eacd51fba489e4f88/encoding.c"
                 >Source · encoding.c ↗</a
               >
               <div class="tags">
@@ -820,7 +828,7 @@ export interface TextEncoder {
             <p class="eyebrow">Native C99 interface</p>
             <h2>C99 headers</h2>
           </div>
-          <span class="muted">7 public headers</span>
+          <span class="muted">8 public headers</span>
         </div>
         <details class="entry header-entry" id="header-ieee754-h">
           <summary>
@@ -838,7 +846,7 @@ static inline double ziran_unpack_float_ordered(const uint8_t *src, int width, i
             <div class="entry-footer">
               <a
                 class="source-pill"
-                href="https://git.waozi.xyz/ziran/bytes/src/commit/e595aefbad501c9e89b75a71a11a1c70a6c44ef6/ieee754.h"
+                href="https://git.waozi.xyz/ziran/bytes/src/commit/72b84ece91b5479cd7664c8eacd51fba489e4f88/ieee754.h"
                 >Header · ieee754.h ↗</a
               >
             </div>
@@ -859,7 +867,7 @@ static inline char *zx_percent_decode(const char *s, size_t len, int plus, size_
             <div class="entry-footer">
               <a
                 class="source-pill"
-                href="https://git.waozi.xyz/ziran/bytes/src/commit/e595aefbad501c9e89b75a71a11a1c70a6c44ef6/percent.h"
+                href="https://git.waozi.xyz/ziran/bytes/src/commit/72b84ece91b5479cd7664c8eacd51fba489e4f88/percent.h"
                 >Header · percent.h ↗</a
               >
             </div>
@@ -886,7 +894,7 @@ static ZxWideDecoded zx_bytes_decode_wide(zx_value bytes, int width, int little)
             <div class="entry-footer">
               <a
                 class="source-pill"
-                href="https://git.waozi.xyz/ziran/bytes/src/commit/e595aefbad501c9e89b75a71a11a1c70a6c44ef6/unicode.h"
+                href="https://git.waozi.xyz/ziran/bytes/src/commit/72b84ece91b5479cd7664c8eacd51fba489e4f88/unicode.h"
                 >Header · unicode.h ↗</a
               >
             </div>
@@ -922,7 +930,7 @@ static zx_value read_utf8(zx_value bytes, double start, double end, zx_value *pe
             <div class="entry-footer">
               <a
                 class="source-pill"
-                href="https://git.waozi.xyz/ziran/bytes/src/commit/e595aefbad501c9e89b75a71a11a1c70a6c44ef6/utf8.h"
+                href="https://git.waozi.xyz/ziran/bytes/src/commit/72b84ece91b5479cd7664c8eacd51fba489e4f88/utf8.h"
                 >Header · utf8.h ↗</a
               >
             </div>
@@ -941,7 +949,7 @@ static zx_value read_utf8(zx_value bytes, double start, double end, zx_value *pe
             <div class="entry-footer">
               <a
                 class="source-pill"
-                href="https://git.waozi.xyz/ziran/bytes/src/commit/e595aefbad501c9e89b75a71a11a1c70a6c44ef6/encoding.h"
+                href="https://git.waozi.xyz/ziran/bytes/src/commit/72b84ece91b5479cd7664c8eacd51fba489e4f88/encoding.h"
                 >Header · encoding.h ↗</a
               >
             </div>
@@ -968,7 +976,7 @@ static inline int zx_base64url_decode_digit(uint16_t code, unsigned *accumulator
             <div class="entry-footer">
               <a
                 class="source-pill"
-                href="https://git.waozi.xyz/ziran/bytes/src/commit/e595aefbad501c9e89b75a71a11a1c70a6c44ef6/ziran_bytes.h"
+                href="https://git.waozi.xyz/ziran/bytes/src/commit/72b84ece91b5479cd7664c8eacd51fba489e4f88/ziran_bytes.h"
                 >Header · ziran_bytes.h ↗</a
               >
             </div>
@@ -1003,8 +1011,39 @@ static inline uint64_t zb_load(const uint8_t *p, unsigned size, unsigned big);</
             <div class="entry-footer">
               <a
                 class="source-pill"
-                href="https://git.waozi.xyz/ziran/bytes/src/commit/e595aefbad501c9e89b75a71a11a1c70a6c44ef6/binary.h"
+                href="https://git.waozi.xyz/ziran/bytes/src/commit/72b84ece91b5479cd7664c8eacd51fba489e4f88/binary.h"
                 >Header · binary.h ↗</a
+              >
+            </div>
+          </div>
+        </details>
+        <details class="entry header-entry" id="header-base64-h">
+          <summary>
+            <div class="entry-title">
+              <code>base64.h</code><span class="entry-count">4 fns · 1 type</span>
+            </div>
+            <span class="entry-symbols">#include &quot;base64.h&quot;</span>
+          </summary>
+          <div class="entry-body">
+            <h4>C types &amp; enums</h4>
+            <pre><code class="language-c">enum {
+  ZX_B64_OK,
+  ZX_B64_SYMBOL,
+  ZX_B64_LENGTH,
+  ZX_B64_PADDING,
+  ZX_B64_TRAILING_BITS,
+  ZX_B64_CAPACITY
+};</code></pre>
+            <h4>C functions</h4>
+            <pre><code class="language-c">static inline size_t zx_b64_encoded_size(size_t n, int url);
+static inline int zx_b64_encode(const uint8_t *src, size_t n, int url, char *dst, size_t cap);
+static inline int zx_b64_digit(uint8_t c, int url);
+static inline int zx_b64_decode(const uint8_t *src, size_t n, int url, uint8_t *dst, size_t cap, size_t *result);</code></pre>
+            <div class="entry-footer">
+              <a
+                class="source-pill"
+                href="https://git.waozi.xyz/ziran/bytes/src/commit/72b84ece91b5479cd7664c8eacd51fba489e4f88/base64.h"
+                >Header · base64.h ↗</a
               >
             </div>
           </div>

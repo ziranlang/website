@@ -48,7 +48,7 @@ NOTES = {
     'bytes/array': 'Check that every item is an integer from 0 through 255. An empty array is valid.',
     'bytes/base64url': 'Encode unpadded URL-safe Base64. Decoding requires canonical input within the supplied byte limit and returns undefined on failure.',
     'bytes/buffer': 'Create, allocate or concatenate byte buffers. Read integers in big-endian order and convert text with the listed encodings.',
-    'bytes/encoding': 'TextEncoder and TextDecoder handle UTF-8; flush streamed input with an empty decode call. decodeUtf16 and decodeUtf32 take integer bytes and an explicit littleEndian flag. Check ok, then read text or the neutral code, offset and length in bytes. They preserve a leading BOM and reject malformed input without replacement or streaming.',
+    'bytes/encoding': 'encodeBase64 and decodeBase64 use padded standard Base64 when url is false and unpadded Base64url when true. Decoding returns null for invalid input or output beyond maximum bytes. TextEncoder and TextDecoder handle UTF-8. Flush streamed input with an empty decode call. decodeUtf16 and decodeUtf32 take integer bytes and an explicit littleEndian flag. Check ok, then read text or the neutral code, offset and length in bytes. They preserve a leading BOM and reject malformed input without replacement or streaming.',
     'bytes/hex': 'Encode as lowercase hex or accept either case on input. Decoding an odd number of digits or a non-hex character returns undefined. The length check counts digits.',
     'color/rgb': 'Convert three channel values from 0 through 255 to a six-digit color string with a leading #.',
     'crypto/blake2b': 'Compute a BLAKE2b digest with a requested size in bytes. Supply a key for keyed hashing.',
