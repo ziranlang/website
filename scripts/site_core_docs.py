@@ -80,6 +80,8 @@ NOTES = {
         'Use extensions to list the registered suffixes for a media type. Each database keeps its own mappings.'
     ),
     'http/text': (
+        'parseEvents accepts a record with a bytes array and returns complete server-sent events. '
+        'Each event has event, data, id and retryMs. The delay is decimal text or an empty string when absent. '
         'dateSeconds parses IMF-fixdate, RFC 850 and asctime dates as Unix seconds from 1970 through 9999. '
         'Pass the last year of the two-digit year window. Invalid dates return −1. '
         'Set timeout in milliseconds and maxBytes in bytes. Call start, then poll the returned ID until done or error. '

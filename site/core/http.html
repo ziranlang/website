@@ -456,7 +456,7 @@ public class Main {
         <details
           class="entry"
           id="api-text"
-          data-api-search="http/text executebinary, executedevice, devicekey, executepinned, readbytes, pollbytes, startbytes, cancel, poll, start, dateseconds dateseconds parses imf-fixdate, rfc 850 and asctime dates as unix seconds from 1970 through 9999. pass the last year of the two-digit year window. invalid dates return −1. set timeout in milliseconds and maxbytes in bytes. call start, then poll the returned id until done or error. check status even on done, since an http 404 completes the transfer. call cancel to release an outstanding id. for binary gets, call startbytes, wait for pollbytes to report the length, then call readbytes until last is true. use executebinary to send integer bytes from 0 to 255 and receive status, headers and raw bytes in one call. get and head require an empty body. on linux this call blocks the calling thread. in chromium, the program pauses while fetch runs and resumes once, leaving the browser event loop free. android device behavior remains unverified."
+          data-api-search="http/text executebinary, executedevice, devicekey, executepinned, readbytes, pollbytes, startbytes, cancel, poll, start, dateseconds parseevents accepts a record with a bytes array and returns complete server-sent events. each event has event, data, id and retryms. the delay is decimal text or an empty string when absent. dateseconds parses imf-fixdate, rfc 850 and asctime dates as unix seconds from 1970 through 9999. pass the last year of the two-digit year window. invalid dates return −1. set timeout in milliseconds and maxbytes in bytes. call start, then poll the returned id until done or error. check status even on done, since an http 404 completes the transfer. call cancel to release an outstanding id. for binary gets, call startbytes, wait for pollbytes to report the length, then call readbytes until last is true. use executebinary to send integer bytes from 0 to 255 and receive status, headers and raw bytes in one call. get and head require an empty body. on linux this call blocks the calling thread. in chromium, the program pauses while fetch runs and resumes once, leaving the browser event loop free. android device behavior remains unverified."
           open
         >
           <summary>
@@ -470,14 +470,17 @@ public class Main {
           </summary>
           <div class="entry-body">
             <p class="entry-note">
-              dateSeconds parses IMF-fixdate, RFC 850 and asctime dates as Unix seconds
-              from 1970 through 9999. Pass the last year of the two-digit year window.
-              Invalid dates return −1. Set timeout in milliseconds and maxBytes in
-              bytes. Call start, then poll the returned ID until done or error. Check
-              status even on done, since an HTTP 404 completes the transfer. Call cancel
-              to release an outstanding ID. For binary GETs, call startBytes, wait for
-              pollBytes to report the length, then call readBytes until last is true.
-              Use executeBinary to send integer bytes from 0 to 255 and receive status,
+              parseEvents accepts a record with a bytes array and returns complete
+              server-sent events. Each event has event, data, id and retryMs. The delay
+              is decimal text or an empty string when absent. dateSeconds parses
+              IMF-fixdate, RFC 850 and asctime dates as Unix seconds from 1970 through
+              9999. Pass the last year of the two-digit year window. Invalid dates
+              return −1. Set timeout in milliseconds and maxBytes in bytes. Call start,
+              then poll the returned ID until done or error. Check status even on done,
+              since an HTTP 404 completes the transfer. Call cancel to release an
+              outstanding ID. For binary GETs, call startBytes, wait for pollBytes to
+              report the length, then call readBytes until last is true. Use
+              executeBinary to send integer bytes from 0 to 255 and receive status,
               headers and raw bytes in one call. GET and HEAD require an empty body. On
               Linux this call blocks the calling thread. In Chromium, the program pauses
               while Fetch runs and resumes once, leaving the browser event loop free.
