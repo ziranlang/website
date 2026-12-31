@@ -91,6 +91,7 @@ NOTES = {
         'GET and HEAD require an empty body. On Linux this call blocks the calling thread. In Chromium, the program pauses '
         'while Fetch runs and resumes once, leaving the browser event loop free. Android device behavior remains unverified.'
     ),
+    'i18n/decimal': 'Pass a locale tag and a canonical signed 64-bit decimal string. The result uses local digits, grouping and signs. Invalid or out-of-range integers return null.',
     'i18n/i18n': 'Build a translation function from ordered catalogs. The function reads the array on each call, so replacing a catalog updates later translations.',
     'i18n/languages': 'Use matching indices to pair language codes with names and writing directions. Query systemLanguage for the host selection.',
     'json/diagnostics': (
