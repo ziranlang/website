@@ -306,7 +306,7 @@ $panels
         <a class="brand" href="index.html"><img class="brand-icon" src="assets/logo-capybara.png" alt="" width="36" height="36" /><span>Ziran</span></a>
         <nav aria-label="Footer"><a href="get-started.html">Get started</a><a href="examples.html">Examples</a><a href="ui.html">UI</a><a href="docs.html">Docs</a><a href="coverage.html">Coverage</a><a href="index.html#support">Support</a><a href="showcase.html">Showcase</a><a href="https://git.waozi.xyz/ziran/ziran">Gitea ↗</a></nav>
       </div>
-      <div class="footer-bottom"><p>A language for useful software.</p><p>© 2026 Kryon Labs · <a href="https://waozi.xyz/">Made by Waozi</a></p></div>
+      <div class="footer-bottom"><p>A language for useful software.</p></div>
     </footer>
   </body>
 </html>
