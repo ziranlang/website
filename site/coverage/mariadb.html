@@ -164,21 +164,20 @@
           <div>
             <h1>MariaDB</h1>
             <p>
-              <strong>103 / 106 passed</strong> · Functions of the C client · 2027-01-01
+              <strong>104 / 106 passed</strong> · Functions of the C client · 2027-01-01
             </p>
             <p>
-              Each function in the list of MariaDB client API, December 2026 counts
-              once. It passes when an app can link it and a test program calls it
-              without errors. The functions belong to Ziran’s own client, not to a
-              library of MySQL or MariaDB. The test programs use a private MariaDB
-              server with TLS. A pass does not cover every parameter or server. Tested
-              on Linux.
+              Each function in the list of MariaDB C API, Dec 2026 counts once. It
+              passes when an app can link it and a test program calls it without errors.
+              The functions belong to Ziran’s own client, not to a library of MySQL or
+              MariaDB. The test programs use a private MariaDB server with TLS. A pass
+              does not cover every parameter or server. Tested on Linux.
             </p>
             <nav class="report-links">
               <a href="/coverage?category=Databases">Databases</a>
               <a
                 href="https://github.com/mariadb-corporation/mariadb-docs/blob/a6d603eebfd4bc1ef4657732ae3d945bce5a9ba1/connectors/SUMMARY.md"
-                >MariaDB client API, December 2026 reference</a
+                >MariaDB C API, Dec 2026 reference</a
               ><a href="https://git.waozi.xyz/ziran/mysql/src/branch/master/tests"
                 >C programs for the tests</a
               >
@@ -191,7 +190,7 @@
             aria-labelledby="mariadb-diagram-title"
           >
             <title id="mariadb-diagram-title">
-              MariaDB · 103 passed, 3 failing, 0 untested
+              MariaDB · 104 passed, 1 failing, 1 untested
             </title>
             <circle class="ring-track" cx="60" cy="60" r="44" />
             <circle
@@ -199,7 +198,7 @@
               cx="60"
               cy="60"
               r="44"
-              stroke-dasharray="268.63581 276.46015"
+              stroke-dasharray="271.24392 276.46015"
               transform="rotate(-90 60 60)"
             />
             <circle
@@ -207,11 +206,11 @@
               cx="60"
               cy="60"
               r="44"
-              stroke-dasharray="7.82434 276.46015"
-              stroke-dashoffset="-268.63581"
+              stroke-dasharray="2.60811 276.46015"
+              stroke-dashoffset="-271.24392"
               transform="rotate(-90 60 60)"
             />
-            <text class="ring-value" x="60" y="58" text-anchor="middle">97.2%</text>
+            <text class="ring-value" x="60" y="58" text-anchor="middle">98.1%</text>
             <text class="ring-label" x="60" y="73" text-anchor="middle">passed</text>
           </svg>
         </div>
@@ -250,28 +249,23 @@
                     >16</a
                   >
                 </td>
-                <td data-label="Failing">
+                <td data-label="Failing">0</td>
+                <td data-label="Untested">
                   <a
-                    href="/coverage/mariadb?state=fail&amp;category=Client+API#mariadb-features"
+                    href="/coverage/mariadb?state=untested&amp;category=Client+API#mariadb-features"
                     >1</a
                   >
                 </td>
-                <td data-label="Untested">0</td>
               </tr>
               <tr>
                 <th scope="row">Nonblocking API</th>
                 <td data-label="Passed">
                   <a
                     href="/coverage/mariadb?state=pass&amp;category=Nonblocking+API#mariadb-features"
-                    >74</a
+                    >75</a
                   >
                 </td>
-                <td data-label="Failing">
-                  <a
-                    href="/coverage/mariadb?state=fail&amp;category=Nonblocking+API#mariadb-features"
-                    >1</a
-                  >
-                </td>
+                <td data-label="Failing">0</td>
                 <td data-label="Untested">0</td>
               </tr>
               <tr>
@@ -323,7 +317,7 @@
             <label
               >Case coverage<select id="mariadb-depth">
                 <option value="all">All cases</option>
-                <option value="single">With one registered case (3)</option>
+                <option value="single">With one registered case (1)</option>
               </select></label
             >
             <label
@@ -356,7 +350,28 @@
           <p id="mariadb-empty" hidden>No features match these filters.</p>
           <noscript><p>Enable JavaScript to search the feature matrix.</p></noscript>
         </details>
-        <h2 id="failing">Failing · 3</h2>
+        <h2 id="failing">Failing · 1</h2>
+        <div class="table-wrap">
+          <table class="inventory">
+            <thead>
+              <tr>
+                <th scope="col">Group</th>
+                <th scope="col">Checks</th>
+                <th scope="col">Cause</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Binary log</th>
+                <td data-label="Checks"><code>mariadb_rpl_extract_rows()</code></td>
+                <td data-label="Cause">
+                  The &lt;mysql.h&gt; of Ziran’s module does not have this function.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h2 id="untested">Untested · 1</h2>
         <div class="table-wrap">
           <table class="inventory">
             <thead>
@@ -371,21 +386,8 @@
                 <th scope="row">Client API</th>
                 <td data-label="Checks"><code>mariadb_convert_string()</code></td>
                 <td data-label="Cause">
-                  The &lt;mysql.h&gt; of Ziran’s module does not have this function.
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">Binary log</th>
-                <td data-label="Checks"><code>mariadb_rpl_extract_rows()</code></td>
-                <td data-label="Cause">
-                  The &lt;mysql.h&gt; of Ziran’s module does not have this function.
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">Nonblocking API</th>
-                <td data-label="Checks"><code>mysql_get_server_name()</code></td>
-                <td data-label="Cause">
-                  The &lt;mysql.h&gt; of Ziran’s module does not have this function.
+                  Deprecated. MariaDB&#x27;s standard library always returns an error,
+                  and so does Ziran&#x27;s own client.
                 </td>
               </tr>
             </tbody>
@@ -421,8 +423,8 @@ python3 -B website/scripts/site_databases.py</code></pre>
             "features": 106
           },
           "shards": {
-            "features": ["/assets/coverage/mariadb/features-0.json?v=9dd45f9fcfa9e61d"],
-            "results": ["/assets/coverage/mariadb/results-0.json?v=b204140175704f6d"]
+            "features": ["/assets/coverage/mariadb/features-0.json?v=77ee972777d8d6fb"],
+            "results": ["/assets/coverage/mariadb/results-0.json?v=87e239677afd1aab"]
           }
         },
         "measurements": {
@@ -431,7 +433,7 @@ python3 -B website/scripts/site_databases.py</code></pre>
         "groups": {
           "single": {
             "title": "with one registered case",
-            "indices": [3, 13, 37]
+            "indices": [13]
           }
         }
       }
