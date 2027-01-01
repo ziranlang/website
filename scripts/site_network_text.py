@@ -5,8 +5,11 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 
 from site_paths import SDK as ROOT
+sys.path.insert(0, str(ROOT / 'tools'))
+from packages import sdk_modules
 ASSET = ROOT / 'website/site/assets/network-text.json'
 GROUPS = {'networking': ('wire', 'web-protocols', 'network-peers', 'international-hosts'), 'text': ('unicode', 'text-operations')}
 INFO = {
@@ -68,8 +71,8 @@ def freshness(data):
         source = ROOT / path
         if not source.is_file() or hashlib.sha256(source.read_bytes()).hexdigest() != digest:
             return 'Saved run · test inputs changed'
-    pins = subprocess.check_output(['git', 'ls-tree', 'HEAD', 'modules/'], cwd=ROOT, text=True)
-    if any(f'commit {sha}\tmodules/{name}\n' not in pins for name, sha in data['modules'].items()):
+    pins = sdk_modules.committed(ROOT)
+    if any(pins.get(name) != sha for name, sha in data['modules'].items()):
         return 'Saved run · module pins changed'
     return 'Module pins and test files matched at publication'
 

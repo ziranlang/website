@@ -16,6 +16,7 @@ from site_assets import SITE, version_assets
 
 from site_paths import SDK as ROOT
 sys.path.insert(0, str(ROOT / 'tools'))
+from packages import sdk_modules
 from core_modules import CORE, LANGUAGES, catalog, inspect, library_examples
 
 GIT = 'https://git.waozi.xyz/ziran/'
@@ -588,9 +589,7 @@ def detail(name, data, graph, manifest, docs, revision, headers):
 
 def render():
     data = json.loads((SITE / 'assets/core-results.json').read_text())
-    index = subprocess.check_output(['git', 'ls-files', '--stage', '--', 'modules'], cwd=ROOT, text=True)
-    pins = {row.split('\t')[1].removeprefix('modules/'): row.split()[1]
-            for row in index.splitlines() if row.startswith('160000 ')}
+    pins = sdk_modules.committed(ROOT)
     manifests = catalog(pins)
     examples = library_examples(manifests, core_only=True)
     graph = inspect(manifests, pins=pins)
