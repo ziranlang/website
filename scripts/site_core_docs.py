@@ -139,6 +139,7 @@ NOTES = {
     'text/ascii': 'Trim text, compare strings ignoring ASCII case or parse an integer.',
     'text/concat': 'Join a sequence of strings in order. Include any separators in the parts array.',
     'text/fit': 'Match candidate sizes to measured heights and choose a fit under the supplied maximum height.',
+    'text/glob': 'Tell whether a path matches a pattern with *, ?, **, [a-z] and {a,b}, as ripgrep reads them. Only ** and classes cross a slash. An invalid pattern throws.',
     'text/format': 'Fill one or two %d placeholders with numbers in argument order.',
     'text/html_format': 'Parse an HTML fragment into neutral element and text nodes with attributes and children. The HTML tokenizer decodes character references. Parsing is inert; the caller chooses which elements, attributes and URLs to render or execute.',
     'ip/wire': 'Build single DNS, mDNS, DoH, NTP, STUN, TURN, MQTT, SSH, SFTP and mail messages. Wire.answer decodes an indexed A, AAAA, PTR or CNAME answer. Connections and authentication belong to the caller.',
