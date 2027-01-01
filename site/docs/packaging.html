@@ -149,12 +149,9 @@ converters = [&quot;zx2native&quot;, &quot;zx2exe&quot;]
             <a
               href="https://git.waozi.xyz/ziran/ziran/src/branch/master/tools/converters/pins.json"
               >the commit and SHA-256 of each image</a
-            >. It verifies the bytes before running them, including on cache hits.
-            Cached converters work offline. A missing download or damaged image stops
-            the build. Remove a damaged file from
-            <code>$XDG_CACHE_HOME/ziran/converters</code> (by default
-            <code>~/.cache/ziran/converters</code>) to fetch it again. Set
-            <code>ZIRAN_CONVERTER_CACHE</code> to use another absolute directory. Each
+            >. They lie in <code>build/tools/converters</code> of the SDK and work
+            offline. It verifies the bytes each time before running them, and fetches a
+            damaged or outdated file again. Each
             target still needs its host toolchain. App libraries remain separate and use
             <code>ziran.lock</code>.
           </p>
