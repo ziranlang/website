@@ -111,7 +111,12 @@ const manifest = Promise.all([
   readIndex("benchmark-platforms"),
   readIndex("benchmark-pairs")
 ]).then(([index, paired]) => {
-  const groups = { runtimes: [], workloads: [], applications: [] };
+  const groups = {
+    runtimes: [],
+    workloads: [],
+    databases: Object.keys(paired.databases.tests).map((name) => [name, name]),
+    applications: []
+  };
   for (const [id, name] of Object.entries(runtimes)) {
     if (Object.values(paired.cases).some((row) => row.zx01 && row[id])) {
       groups.runtimes.push([id, `ZX01 / ${name}`]);
@@ -2358,6 +2363,50 @@ function comparisonTable(headings, rows) {
   byId("paired-table").replaceChildren(table);
 }
 
+function showPaired(title) {
+  document.title = `${title} benchmarks · Ziran`;
+  byId("paired").hidden = false;
+  byId("status").hidden = true;
+  if (location.hash === "#paired-method") {
+    byId("paired-method").scrollIntoView();
+  }
+}
+
+function showDatabase(data, name) {
+  const server = !["SQLite", "DuckDB"].includes(name);
+  const own = ["MySQL", "MariaDB"].includes(name);
+  byId("paired-method").open = location.hash === "#paired-method";
+  byId("paired-title").textContent = name;
+  byId("paired-context").textContent =
+    `Time · median · ${data.pairs} pairs · Linux · ${measurementDate(data.measured)}`;
+  comparisonTable(
+    ["Test (ms)", "Ziran", "Native C", "Faster"],
+    Object.entries(data.tests[name]).map(([test, times]) => [
+      test,
+      times,
+      (n) => n.toFixed(1)
+    ])
+  );
+  byId("paired-notes").replaceChildren(
+    element(
+      "p",
+      `The same C program ran as a packaged .zx app and as a native program. ${
+        own
+          ? "The app used Ziran’s own client, the native program MySQL’s client library."
+          : "Both used the same database library."
+      }${server ? " The server was a private one on the same computer." : ""}`
+    ),
+    element(
+      "p",
+      "The programs took turns after one run of each that does not count. Both had to read the same data. The times cover the work of a test, without the start of the program."
+    ),
+    element("p", data.cpu)
+  );
+  byId("paired-download").href =
+    `https://git.waozi.xyz/ziran/ziran/raw/branch/master/${data.source}`;
+  showPaired(name);
+}
+
 function showPairs(data, id, url, platform) {
   const app = id === "gui" || Object.hasOwn(data.apps, id);
   const title = byId("paired-title");
@@ -2473,12 +2522,7 @@ function showPairs(data, id, url, platform) {
     link.href = `https://git.waozi.xyz/ziran/ziran/raw/branch/master/${data.source}`;
   }
   byId("pair-metric-label").hidden = app;
-  document.title = `${title.textContent} benchmarks · Ziran`;
-  byId("paired").hidden = false;
-  byId("status").hidden = true;
-  if (location.hash === "#paired-method") {
-    byId("paired-method").scrollIntoView();
-  }
+  showPaired(title.textContent);
 }
 
 async function fromLocation() {
@@ -2493,6 +2537,7 @@ async function fromLocation() {
     const choices = [
       ["runtimes", "Runtimes"],
       ["workloads", "Frameworks"],
+      ["databases", "Databases"],
       ["applications", "Games & apps"]
     ].filter(([key]) => index.groups[key].length);
     const kind =
@@ -2506,7 +2551,7 @@ async function fromLocation() {
     const id = wanted || entries[0][0];
     const app = kind === "applications";
     const gui = app && (id === "gui" || Object.hasOwn(index.paired.apps, id));
-    const paired = kind === "runtimes" || gui;
+    const paired = kind === "runtimes" || kind === "databases" || gui;
     options("benchmark-kind", choices, kind);
     options("framework", app ? [] : entries, id);
     options("application", app ? entries : [], id);
@@ -2568,7 +2613,11 @@ async function fromLocation() {
     if (paired) {
       request?.abort();
       selection = null;
-      showPairs(index.paired, id, url, platform);
+      if (kind === "databases") {
+        showDatabase(index.paired.databases, id);
+      } else {
+        showPairs(index.paired, id, url, platform);
+      }
     } else if (selection !== `${kind}/${id}/${platform}`) {
       await select(id, platform, kind);
     }

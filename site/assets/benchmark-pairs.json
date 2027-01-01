@@ -1206,6 +1206,180 @@
       }
     }
   },
+  "databases": {
+    "measured": "2027-01-01T06:01:31Z",
+    "pairs": 7,
+    "cpu": "Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz",
+    "source": "tests/benchmarks/databases/results.json",
+    "tests": {
+      "SQLite": {
+        "Insert rows": [
+          197.207,
+          79.055
+        ],
+        "Read all rows": [
+          66.004,
+          26.664
+        ],
+        "Find rows by key": [
+          193.058,
+          125.059
+        ],
+        "Update rows": [
+          126.004,
+          90.127
+        ],
+        "Rows through a callback": [
+          57.417,
+          13.369
+        ],
+        "Write and read 2 kB blobs": [
+          51.458,
+          31.466
+        ],
+        "SQL function written in C": [
+          61.963,
+          8.932
+        ],
+        "Prepare statements": [
+          60.401,
+          27.897
+        ],
+        "Group and sort in SQL": [
+          74.518,
+          61.25
+        ]
+      },
+      "PostgreSQL": {
+        "Copy rows to the server": [
+          190.452,
+          189.994
+        ],
+        "Read a stored result": [
+          11.056,
+          7.513
+        ],
+        "Fetch a large result": [
+          82.651,
+          61.411
+        ],
+        "Read rows one by one": [
+          41.346,
+          14.529
+        ],
+        "Copy rows from the server": [
+          48.28,
+          45.722
+        ],
+        "Find rows by key": [
+          258.405,
+          236.772
+        ],
+        "Insert rows in a pipeline": [
+          160.825,
+          140.654
+        ],
+        "Escape texts": [
+          41.693,
+          16.518
+        ]
+      },
+      "MySQL": {
+        "Insert rows as text": [
+          573.04,
+          573.028
+        ],
+        "Fetch a large result": [
+          65.389,
+          62.963
+        ],
+        "Read rows one by one": [
+          59.369,
+          58.96
+        ],
+        "Fetch a prepared result": [
+          113.922,
+          67.485
+        ],
+        "Find rows by key": [
+          383.833,
+          368.806
+        ],
+        "Insert prepared rows": [
+          264.483,
+          239.547
+        ],
+        "Escape texts": [
+          45.153,
+          65.555
+        ]
+      },
+      "MariaDB": {
+        "Insert rows as text": [
+          407.347,
+          409.982
+        ],
+        "Fetch a large result": [
+          64.146,
+          62.258
+        ],
+        "Read rows one by one": [
+          58.71,
+          57.928
+        ],
+        "Fetch a prepared result": [
+          109.92,
+          63.58
+        ],
+        "Find rows by key": [
+          314.908,
+          335.891
+        ],
+        "Insert prepared rows": [
+          232.841,
+          219.405
+        ],
+        "Escape texts": [
+          44.934,
+          64.771
+        ]
+      },
+      "DuckDB": {
+        "Append rows": [
+          143.283,
+          130.723
+        ],
+        "Append columns of numbers": [
+          56.516,
+          52.209
+        ],
+        "Read columns of numbers": [
+          26.8,
+          20.42
+        ],
+        "Read columns of texts": [
+          10.66,
+          7.627
+        ],
+        "Read single values": [
+          10.025,
+          8.087
+        ],
+        "Find rows by key": [
+          829.839,
+          737.325
+        ],
+        "SQL function written in C": [
+          8.463,
+          3.687
+        ],
+        "Group and sort in SQL": [
+          3.939,
+          4.008
+        ]
+      }
+    }
+  },
   "apps": {
     "counter": {
       "title": "Counter",

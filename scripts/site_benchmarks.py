@@ -11,6 +11,7 @@ from statistics import median
 from site_paths import SDK as ROOT
 ASSETS = ROOT / 'website/site/assets'
 SOURCE = ROOT / 'tests/benchmarks/suites/omega-20261226/zx01.json'
+DATABASES = ROOT / 'tests/benchmarks/databases/results.json'
 OUTPUT = ASSETS / 'benchmark-pairs.json'
 
 
@@ -96,13 +97,27 @@ def gui_pairs(report):
     return result
 
 
+def databases(source):
+    """The median times of each test in milliseconds: the app, then the native program."""
+    data = json.loads(source.read_text())
+    tests = {name: {} for name in data['databases']}
+    for name, rows in data['databases'].items():
+        for test, row in rows.items():
+            series = [row['ziran_us'], row['native_us']]
+            require(all(len(times) == data['pairs'] and min(times) > 0 for times in series),
+                    f'Incomplete times of {name}')
+            tests[name][test] = [median(times) / 1000 for times in series]
+    return dict(measured=data['measured'], pairs=data['pairs'], cpu=data['machine']['cpu'],
+                source=source.relative_to(ROOT).as_posix(), tests=tests)
+
+
 def generate(source):
     raw = source.read_bytes()
     data = json.loads(raw)
     gui = json.loads((ASSETS / 'gui-benchmarks.json').read_text())
     return dict(schema=1, measured=data['timing_start']['at'], pairs=data['pairs'],
                 source=source.relative_to(ROOT).as_posix(), sha256=hashlib.sha256(raw).hexdigest(),
-                cases=paired_cases(data), apps=gui_pairs(gui))
+                cases=paired_cases(data), databases=databases(DATABASES), apps=gui_pairs(gui))
 
 
 def build(check=False):
@@ -112,7 +127,8 @@ def build(check=False):
         require(OUTPUT.read_text() == text, 'Benchmark comparisons need regeneration')
     else:
         OUTPUT.write_text(text)
-    print(f"{len(data['cases'])} runtime workloads and {len(data['apps'])} paired apps checked")
+    print(f"{len(data['cases'])} runtime workloads, {len(data['databases']['tests'])} databases "
+          f"and {len(data['apps'])} paired apps checked")
 
 
 if __name__ == '__main__':
