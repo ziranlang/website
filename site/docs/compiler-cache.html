@@ -6,16 +6,16 @@
     <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
-      content="Which files the compiler keeps and when it clears them."
+      content="What a build keeps for the next one, where it lies and when it goes."
     />
-    <title>Compiler cache retention — Ziran docs</title>
+    <title>Build folders — Ziran docs</title>
     <link rel="canonical" href="https://ziran.run/docs/compiler-cache" />
     <link rel="icon" href="../assets/logo-capybara.png" type="image/png" />
     <script src="../assets/header.js?v=454920813960"></script>
     <link rel="stylesheet" href="../assets/header.css?v=4228c33edbd0" />
     <link rel="stylesheet" href="../styles.css?v=797976bf60d7" />
     <meta property="og:type" content="article" />
-    <meta property="og:title" content="Compiler cache retention — Ziran docs" />
+    <meta property="og:title" content="Build folders — Ziran docs" />
     <meta name="twitter:card" content="summary" />
     <script defer src="../site.js?v=eb495e352601"></script>
     <link rel="stylesheet" href="../assets/guides.css?v=c9a70e3b0085" />
@@ -105,58 +105,116 @@
     <main id="main" class="article-layout">
       <div class="article-head">
         <p class="eyebrow">Documentation</p>
-        <h1 id="compiler-cache-retention">Compiler cache retention</h1>
-        <p>Which files the compiler keeps and when it clears them.</p>
+        <h1 id="build-folders">Build folders</h1>
+        <p>What a build keeps for the next one, where it lies and when it goes.</p>
       </div>
       <div class="article-grid">
+        <nav class="page-toc guide-toc" aria-label="On this page">
+          <strong>On this page</strong
+          ><a href="#interrupted-and-simultaneous-builds"
+            >Interrupted and simultaneous builds</a
+          ><a href="#installed-apps">Installed apps</a
+          ><a href="#older-versions">Older versions</a><a href="#checks">Checks</a>
+        </nav>
         <article class="article-body">
           <p>
-            Ziran bounds disposable compiler caches under
-            <code>$XDG_CACHE_HOME/ziran</code> (or <code>$HOME/.cache/ziran</code>) to
-            an 8 GiB high watermark and a 6 GiB low watermark. The shared native C99
-            policy runs in the compiler and the existing archive build helper. There is
-            no service or timer. Ordinary scans run at most once per five minutes;
-            skipped scans retry on subsequent compiler/build completions. The scan
-            streams directories with bounded memory. The budget counts allocated
-            regular-file blocks in the recognized cache entries.
+            Every module has one build folder, <code>build/</code>, and it holds only
+            what belongs to the latest version of the module. A new build replaces the
+            old results, so the folder does not grow. An app is a module too. Git
+            ignores the folder, and <code>ziran clean</code> removes it.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Place</th>
+                <th>What lies there</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>build/</code></td>
+                <td>
+                  the results you asked for, such as <code>build/app.zx</code> or
+                  <code>build/app</code>
+                </td>
+              </tr>
+              <tr>
+                <td><code>build/parts/TARGET/</code></td>
+                <td>
+                  the compiled parts of the module for Linux, Windows, one Android
+                  processor or the web
+                </td>
+              </tr>
+              <tr>
+                <td><code>build/parts/TARGET/ENTRY/</code></td>
+                <td>what belongs to one program of the module</td>
+              </tr>
+              <tr>
+                <td><code>build/parts/run/</code></td>
+                <td>
+                  machine code and notes of <code>ziran run</code>, which make the next
+                  start fast
+                </td>
+              </tr>
+              <tr>
+                <td><code>modules/</code> of an app</td>
+                <td>the packages of its <code>ziran.lock</code>, each once</td>
+              </tr>
+              <tr>
+                <td><code>build/tools/</code> of the SDK</td>
+                <td>downloaded or built tools, in the version that this Ziran needs</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            Names are fixed: they contain no version and no checksum. Beside each part a
+            small note, for example <code>dom.c.o.from</code>, says what it was made
+            from: the compiler, its options and the content of every file it read. If
+            that is still the same, the part is used again. Otherwise it is built and
+            replaces the old one.
           </p>
           <p>
-            The budget covers <code>artifacts</code>, <code>frontend</code>,
-            <code>native</code> and <code>objects</code>, plus <code>compiler</code>,
-            <code>build</code> and <code>web-artifacts</code> under
-            <code>projects/&lt;sha256&gt;/</code>. Cleanup also recognizes legacy
-            <code>zx2c</code> directories. Project outputs, package downloads, sources,
-            SDKs and histories stay outside this budget. Flat cache entries must have
-            recognized compiler hash names and suffixes. Symlinks, multiply linked
-            files, foreign-owned or writable-by-others entries, lock files and entries
-            read or written during the last hour are preserved. Eligible old files are
-            removed in streaming directory order until the low watermark is reached.
-            Individual disposable cache files can be regenerated independently; missing
-            archive manifests or sidecar receipts force a rebuild.
+            An app uses the parts in the build folders of the modules it imports and
+            does not copy them. So two apps beside each other compile a module once.
+            Packages that an app downloads have their parts in
+            <code>modules/OWNER/NAME/build/</code>, and an update replaces both.
           </p>
           <p>
-            Every compiler and archive build holds a shared lease inherited by
-            descendants. Cleanup needs a separate exclusive lease and cannot run while
-            any such job is active. Linux also defers for an older compiler using the
-            same cache without a lease, or when process inspection cannot establish its
-            cache location. Running applications, builds and tasks are never stopped.
-            Protected working sets can temporarily exceed the bound.
+            For a single file outside any project, its folder counts as the module. It
+            gets a <code>build/</code> folder only when you build into one, or when
+            <code>ziran run</code> has something to keep: for a Python script, or for a
+            program with much to compute.
+          </p>
+          <h2 id="interrupted-and-simultaneous-builds">
+            Interrupted and simultaneous builds
+          </h2>
+          <p>
+            A part is written under a temporary name in its folder and renamed when it
+            is complete. A build that fails or is killed leaves the last good part, and
+            the next one removes what was unfinished.
           </p>
           <p>
-            The cache filesystem also has a default 10 GiB free-space reserve,
-            configurable with <code>ZIRAN_CACHE_RESERVE_GIB</code> (an integer GiB
-            value, <code>0</code> disables this pressure threshold). Free-space pressure
-            bypasses the scan interval and removes eligible old files even below the
-            size watermark. This policy only reclaims disposable compiler caches; it
-            cannot guarantee free space against unrelated writers.
+            Two builds of one module follow each other: the second waits for that module
+            only and then uses the finished parts. Builds of other modules do not wait.
           </p>
+          <h2 id="installed-apps">Installed apps</h2>
           <p>
-            <code>build/ziran-cache</code> requests an immediate eligible maintenance
-            pass and reports whether it scanned or deferred; with command arguments it
-            holds a lease while running that command. The normal compiler build creates
-            this small helper automatically. Focused isolated checks:
+            An installed app has its machine code in one file beside it. An update of
+            the app replaces it.
           </p>
-          <pre><code class="language-sh">python3 tests/cache_retention.py
+          <h2 id="older-versions">Older versions</h2>
+          <p>
+            Up to version 0.14 Ziran kept build results of all projects in
+            <code>~/.cache/ziran</code>. Such a version can run beside this one.
+            <code>ziran install</code> and <code>ziran update</code> remove the old
+            results of their project. Once a day they also remove what no older version
+            has used lately: single results after two days, packages and tools after two
+            weeks. Files of apps stay.
+          </p>
+          <h2 id="checks">Checks</h2>
+          <pre><code class="language-sh">python3 tests/build_folders.py  # after many changes the folders hold what one fresh build leaves
+python3 tests/build_places.py   # no source writes build results anywhere else
+python3 tests/old_cache.py      # what older versions left is cleared
 </code></pre>
         </article>
       </div>

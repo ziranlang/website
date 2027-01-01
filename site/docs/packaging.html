@@ -114,9 +114,14 @@
           ><a href="#project-dependencies">Project dependencies</a
           ><a href="#local-module-development">Local module development</a
           ><a href="#c-providers-in-packages">C providers in packages</a
+          ><a href="#native-sqlite-extensions">Native SQLite extensions</a
           ><a href="#app-owned-host-services">App-owned host services</a
           ><a href="#build-entries">Build entries</a
           ><a href="#editor-previews">Editor previews</a
+          ><a href="#pages-with-a-content-security-policy"
+            >Pages with a Content-Security-Policy</a
+          ><a href="#web-builds-translate-while-they-run"
+            >Web builds translate while they run</a
           ><a href="#installed-application-services-on-linux"
             >Installed application services on Linux</a
           >
@@ -151,13 +156,13 @@ converters = [&quot;zx2native&quot;, &quot;zx2exe&quot;]
               >the commit and SHA-256 of each image</a
             >. They lie in <code>build/tools/converters</code> of the SDK and work
             offline. It verifies the bytes each time before running them, and fetches a
-            damaged or outdated file again. Each
-            target still needs its host toolchain. App libraries remain separate and use
-            <code>ziran.lock</code>.
+            damaged or outdated file again. Each target still needs its host toolchain.
+            App libraries remain separate and use <code>ziran.lock</code>.
           </p>
           <p>
             Each converter has its own source, tests and runnable image in
-            <a href="https://git.waozi.xyz/ziran/zx2native"><code>zx2native</code></a
+            <a href="https://git.waozi.xyz/ziran/zx2asm"><code>zx2asm</code></a
+            >, <a href="https://git.waozi.xyz/ziran/zx2native"><code>zx2native</code></a
             >, <a href="https://git.waozi.xyz/ziran/zx2exe"><code>zx2exe</code></a
             >, <a href="https://git.waozi.xyz/ziran/zx2wasm"><code>zx2wasm</code></a> or
             <a href="https://git.waozi.xyz/ziran/zx2apk"><code>zx2apk</code></a
@@ -169,6 +174,7 @@ converters = [&quot;zx2native&quot;, &quot;zx2exe&quot;]
             image, start with the converter commands.
           </p>
           <pre><code class="language-sh">ZIRAN_DISTRIBUTION=direct ./ziran build examples/counter/main.tsx -o build/counter.zx
+./ziran zx2asm build/counter.zx -o build/counter.s
 ./ziran zx2native build/counter.zx -o build/counter
 ./ziran zx2wasm build/counter.zx -o build/counter.wasm
 ./ziran zx2apk build/counter.zx -o build/counter.apk
@@ -180,12 +186,16 @@ converters = [&quot;zx2native&quot;, &quot;zx2exe&quot;]
             <code>make install-cli</code>.
           </p>
           <p>
-            <code>zx2native</code>, <code>zx2wasm</code> and <code>zx2apk</code> take
-            one saved <code>.zx</code> and an optional <code>-o OUTPUT</code>. Relative
-            paths start in the caller’s directory. Omit <code>-o</code> for the
-            packager’s default name under <code>build/</code>.
+            <code>zx2asm</code>, <code>zx2native</code>, <code>zx2wasm</code> and
+            <code>zx2apk</code> take one saved <code>.zx</code> and an optional
+            <code>-o OUTPUT</code>. Relative paths start in the caller’s directory. Omit
+            <code>-o</code> for the packager’s default name under <code>build/</code>.
           </p>
           <ul>
+            <li>
+              <code>zx2asm</code> emits the optimized assembly for the application on
+              Linux with Clang and LLD.
+            </li>
             <li>
               <code>zx2native</code> uses <code>ziran build --target native</code> for
               the current host.
@@ -224,17 +234,18 @@ converters = [&quot;zx2native&quot;, &quot;zx2exe&quot;]
             by the linked app and signs a development APK by default. Projects can
             supply an Android manifest and resources through
             <code>ZIRAN_ANDROID_MANIFEST</code> and <code>ZIRAN_ANDROID_RES</code>. Use
-            the app's own Android build script when it has one. Rebuild previously
-            generated scene images from their original source on the current compiler.
-            Keep the package ID, Android application ID and app signing identity when
-            upgrading an existing installation.
+            the app's own Android build script when it has one. An app whose manifest
+            names one of Android's own themes (<code>@android:style/…</code>) gets a
+            start window with its icon. Name a theme of your own to choose another one.
+            Rebuild previously generated scene images from their original source on the
+            current compiler. Keep the package ID, Android application ID and app
+            signing identity when upgrading an existing installation.
           </p>
           <p>
             Native sources compile in parallel, four at a time unless
-            <code>ZIRAN_ANDROID_JOBS</code> sets the number. Each compiled object is
-            kept in the project's <code>build/objects</code> cache under a key of the
-            compiler, its options and the preprocessed source, so later builds recompile
-            only changed sources. The compiler cache retention bounds these objects.
+            <code>ZIRAN_ANDROID_JOBS</code> sets the number. Each compiled object stays
+            in the <a href="compiler-cache.html">build folder</a> of its module, so
+            later builds recompile only changed sources.
           </p>
           <p>
             Direct and F-Droid builds support
@@ -248,6 +259,14 @@ converters = [&quot;zx2native&quot;, &quot;zx2exe&quot;]
             Gradle executable if needed. For an unsigned Play bundle, use build mode
             with <code>ZIRAN_ANDROID_SIGNING=unsigned</code> and set
             <code>ZIRAN_ANDROID_BUNDLE</code> to the output <code>.aab</code> path.
+          </p>
+          <p>
+            A host service can list exact Maven libraries in its
+            <code>service.json</code> as
+            <code>"android": {"maven": ["group:artifact:version"]}</code>. When the
+            image uses such a service, Gradle 8.13 packages the app with those
+            libraries, their manifests, resources and native code. The F-Droid edition
+            and maximum compression refuse them.
           </p>
           <p>
             An optional <code>ZIRAN_ANDROID_RECEIPT</code> names a JSON file relative to
@@ -295,11 +314,13 @@ homedir = &quot;ziran/process/os&quot;
             in <code>[dependencies]</code> for these packages and for any of their peers
             marked <code>latest</code>. Transitive exact pins come from
             <code>zx-package.json</code>. Both <code>update</code> and
-            <code>install</code> read committed files at those revisions into the
-            managed package cache. The lock records their SHA-256 hashes. A fully
-            source-pinned graph installs offline when the specified Git objects are
-            available. Use published dependencies for projects that will themselves be
-            published to the registry.
+            <code>install</code> read committed files at those revisions into
+            <code>modules/</code>. The lock records their SHA-256 hashes. A package
+            locked this way, or linked from a checkout, also gives its other files by
+            name, such as <code>ziran/bytes/buffer.c</code>; an installed image gives
+            only its published entries. A fully source-pinned graph installs offline
+            when the specified Git objects are available. Use published dependencies for
+            projects that will themselves be published to the registry.
           </p>
           <p>
             Run <code>ziran update</code> from the app directory. It takes one snapshot
@@ -334,20 +355,21 @@ homedir = &quot;ziran/process/os&quot;
             <code>modules/ziran/audio.zx</code>. A package with multiple images keeps
             its own folder, for example <code>modules/ziran/love/love.zx</code> and
             <code>modules/ziran/love/ui.zx</code>. Imports keep their published names,
-            including <code>ziran/audio</code> and <code>ziran/love/ui</code>.
-            Declarations, manifests, assets and platform provider inputs live in the
-            lock-addressed project cache. The compiler links the installed ZX images
-            directly; it resolves language declarations and host build inputs from that
-            cache. The inspector presents language-agnostic ZX identities such as
-            <code>modules/ziran/audio.zx</code>, with C source origins or C host
+            including <code>ziran/audio</code> and <code>ziran/love/ui</code>. The
+            folder <code>modules/OWNER/NAME/</code> also holds the package's manifest,
+            declarations, assets and platform provider inputs. <code>modules/</code> has
+            one copy of each package, in the version of the lock. An update replaces the
+            packages that changed and removes those that the lock no longer names. An
+            older or newer layout reads as out of date until
+            <code>ziran install</code> replaces it. Build and run use the installed
+            files offline. The inspector presents language-agnostic ZX identities such
+            as <code>modules/ziran/audio.zx</code>, with C source origins or C host
             bindings when recorded. Stored linker IDs and language declarations are
-            compatibility metadata, not module implementation labels. A
-            <code>modules/</code> installed with another layout reads as out of date
-            until <code>ziran install</code> replaces it. Build and run use the
-            installed files offline. Downloads stage under the project’s external cache
-            in <code>${XDG_CACHE_HOME:-$HOME/.cache}/ziran/projects/</code>.
-            <code>ziran clean</code> preserves installed package inputs while removing
-            build output. The package commands need <code>curl</code> and
+            compatibility metadata, not module implementation labels. Downloads are
+            collected and checked in <code>modules/.install</code> first. An install
+            that was stopped leaves the old packages in place, or the next install
+            finishes it. <code>ziran clean</code> keeps <code>modules/</code> while
+            removing build output. The package commands need <code>curl</code> and
             <code>tar</code>. For private packages, set
             <code>ZIRAN_GITEA_TOKEN</code> or put a read token in
             <code>${XDG_CONFIG_HOME:-$HOME/.config}/ziran/package-token</code>.
@@ -364,7 +386,22 @@ homedir = &quot;ziran/process/os&quot;
             Compiled entries share dependencies by their module paths within the
             installed package layout. A shared module initializes once, preserving its
             exported state, function and resource identities. Linking conflicting
-            compiled copies fails.
+            compiled copies fails. In a package image every file is known by its package
+            and path, such as <code>package://ziran/react/react.c</code>. An app that
+            uses several entries of a package, or other packages built on it, gets each
+            file once, with one state. A package linked from a checkout replaces the
+            copies in installed packages. An app's own files never belong to a package.
+          </p>
+          <p>
+            A package image compiles each of these files on its own. Its C code keeps
+            its own <code>errno</code>, floating-point environment and
+            <code>atexit</code> list there, which only a C <code>main</code> runs. A
+            <code>longjmp</code> can leave such a file, but it stops with an error when
+            it starts in a callback that the file called. A <code>longjmp</code> through
+            <code>zxv_call</code> is lost without an error; return a value there
+            instead. JSON and the Python standard library always come from the SDK that
+            builds the app. When a package holds a copy whose exports no longer fit, the
+            build names it, so you can update it.
           </p>
           <p>
             When building an application, the linker follows its entry exports,
@@ -390,9 +427,8 @@ homedir = &quot;ziran/process/os&quot;
             package slug, or its only entry. A published resource keeps its path and
             extension, for example <code>import "ziran/mui/foundation.css"</code>. A
             published type source can be imported with <code>import type</code>. The
-            Ziran compiler resolves declarations from the managed cache; standalone
-            TypeScript tooling needs declaration paths mapped to that cache rather than
-            the image-only <code>modules/</code> directory.
+            Ziran compiler resolves declarations from <code>modules/</code>. Standalone
+            TypeScript tooling needs its paths mapped to that folder.
           </p>
           <h2 id="local-module-development">Local module development</h2>
           <p>
@@ -446,6 +482,30 @@ homedir = &quot;ziran/process/os&quot;
             <code>linkFlags</code> and a provider that opens its own window with
             <code>windowed</code>; see
             <a href="windows.html#prebuilt-c-libraries">Windows compiler hosts</a>.
+          </p>
+          <p>
+            A module whose C provider calls the HTML document itself, such as
+            <code>html_document_parse</code>, says so with <code>"html": true</code> in
+            its <code>service.json</code>. The Linux runner then loads the document
+            before the provider.
+          </p>
+          <h2 id="native-sqlite-extensions">Native SQLite extensions</h2>
+          <p>
+            An app may load SQLite extensions, which are native code, when its
+            <code>ziran.toml</code> says so:
+          </p>
+          <pre><code class="language-toml">[app]
+native_extensions = &quot;sqlite&quot;
+</code></pre>
+          <p>
+            The image keeps the setting. It is off by default, and a package that the
+            app uses cannot turn it on. <code>sqlite</code> is the only value. An
+            extension runs outside the memory safety of ZX and fits one operating system
+            and processor; see
+            <a
+              href="https://git.waozi.xyz/ziran/ziran/src/branch/master/modules/sqlite/README.md#native-extensions"
+              >the SQLite module</a
+            >.
           </p>
           <h2 id="app-owned-host-services">App-owned host services</h2>
           <p>
@@ -513,7 +573,12 @@ dew-host = &quot;host/dew-host&quot;
             <code>source</code> relative to the descriptor and a <code>path</code> under
             <code>/ziran/&lt;module&gt;/</code> in the browser filesystem. The package
             keeps these files in its host bundle. The compiler checks the paths and
-            passes the files to the WebAssembly build.
+            passes the files to the WebAssembly build. If the provider answers some
+            requests later while the program waits in the middle of a call, it lists
+            their names in <code>waits</code>, as they are written in the request. Only
+            a program with one of these names in a text gets the engine that can wait
+            so, which is about 110 KB larger. All other requests have to be answered at
+            once.
           </p>
           <p>
             The browser build compiles the sources with the app's native module and
@@ -576,6 +641,49 @@ cell = &quot;src/cell.ts&quot;
             bindings require a new web build. Leave the variable unset for distribution
             builds.
           </p>
+          <h2 id="pages-with-a-content-security-policy">
+            Pages with a Content-Security-Policy
+          </h2>
+          <p>
+            Every web build needs WebAssembly, because the reader of
+            <code>.zx</code> images is made of it. If the page's server sends a
+            Content-Security-Policy, its <code>script-src</code> needs
+            <code>'wasm-unsafe-eval'</code>. Without it the page shows a message that
+            says so.
+          </p>
+          <h2 id="web-builds-translate-while-they-run">
+            Web builds translate while they run
+          </h2>
+          <p>
+            An engine that runs a program in the browser contains a small translator.
+            The program starts in the interpreter at once, and its busy functions and
+            loops become WebAssembly while it runs. The same happens to a downloaded
+            <code>.zx</code> image in the web runner. Only programs that use the page
+            itself, through <code>document</code>, still run in the TypeScript runner,
+            which is not translated.
+          </p>
+          <p>
+            Functions are translated between pictures, for about 2 ms at a time, and the
+            browser compiles them beside the page. A function that would take more than
+            4 ms waits until the page is idle. Only a computation that has held up the
+            page for 50 ms gets its translation at once, except in Chrome before version
+            115, which compiles too little at once for that. After 500 modules or 32 MB
+            of code the rest stays interpreted.
+          </p>
+          <p>
+            A page can set <code>globalThis.zxLiveCode</code> before the program starts,
+            to look for a mistake: <code>"off"</code> leaves everything interpreted,
+            <code>"now"</code> translates each function as soon as it is busy, and
+            <code>"all"</code> translates every function first.
+            <code>npm run check:live-code</code> compares these ways to run in Node,
+            with random programs too, and
+            <code>tests/zx-image/live_browsers.py</code> compares them in a page of
+            Chromium, Firefox, WebKitGTK or Chrome on an attached phone.
+            <code>npm run check:web-files</code> builds every test program for the web
+            and compares what its page prints in Chromium with the native program;
+            <code>tests/zx-image/web_files.txt</code> lists those that differ, with the
+            reason.
+          </p>
           <h2 id="installed-application-services-on-linux">
             Installed application services on Linux
           </h2>
@@ -600,6 +708,59 @@ cell = &quot;src/cell.ts&quot;
             service export or advertised capabilities records
             <code>ui_service: false</code> and opens without a request listener. An app
             advertising capabilities must still export its service.
+          </p>
+          <p>
+            Linux UI packages carry <code>ziran-app-id</code> and the PNG from
+            <code>[package].icon</code> or <code>assets/icon.png</code> next to the
+            renderer. Keep those files with <code>ziran-ui</code>. To follow the Linux
+            icon theme, declare a freedesktop icon name in the manifest.
+          </p>
+          <pre><code class="language-toml">[desktop]
+icon = &quot;system-file-manager&quot;
+</code></pre>
+          <p>
+            This desktop setting takes precedence over the packaged image. It needs GTK
+            3 and PyGObject. Set <code>ZIRAN_ICON_THEME</code> to select a theme when
+            installing outside a desktop session. The launcher keeps the icon name so
+            theme changes apply. Refresh the window artwork with
+            <code>python3 tools/linux-desktop.py --native /path/to/ziran.toml</code> for
+            an existing standalone launcher, or
+            <code>--native-theme APP_ID ICON_NAME</code> for a local executable without
+            a manifest. Missing artwork stops a desktop install before the active
+            revision changes.
+          </p>
+          <p>
+            The default registry installer uses Python 3.11 and Pillow to publish seven
+            hicolor sizes and update matching desktop launchers. It preserves arguments,
+            localized names and actions. Private registries
+            (<code>ZIRAN_APPS_ROOT</code>) and services leave the desktop alone. To
+            refresh the launchers of an existing UI, run
+            <code>python3 tools/linux-desktop.py /path/to/ziran.toml</code>.
+          </p>
+          <p>
+            The X11 renderer also serves XWayland. An explicit
+            <code>windowClass</code> takes priority over <code>ZIRAN_DESKTOP_ID</code>,
+            the registry ID, the packaged ID and the executable name. Match
+            <code>StartupWMClass</code> to that value. A standalone native binary can
+            use a matching PNG under <code>icons/hicolor/512x512/apps</code> in the user
+            data directory. Set <code>ZIRAN_DESKTOP_ICON</code> to an absolute PNG path
+            to override the packaged artwork for a shared runner. Run
+            <code>python3 tools/linux-desktop.py --mascot</code> to refresh the ZX
+            runner and <code>.zx</code> file association icons. This also reconnects a
+            retired bootstrap launcher to the current SDK if its original executable is
+            missing.
+          </p>
+          <p>
+            For an older SDL executable whose window lacks an icon, verify that both
+            <code>WM_CLASS</code> fields match its executable name. Run
+            <code>make build/ziran-sdl-icon</code>
+            with the X11 and GDK 3 development libraries installed. Then run
+            <code>python3 tools/linux-desktop.py --legacy-sdl APP_ID</code> for that
+            installation. This updates a matching
+            <code>X-Kryon-Installed</code> launcher and leaves the original executable
+            in place. On launch, the helper checks the new process ID and class before
+            filling a missing X11 icon. It exits after the match or ten seconds.
+            Existing windows keep their current state.
           </p>
           <p>
             For a UI with a service, requests go to the running process while its window
@@ -634,10 +795,14 @@ cell = &quot;src/cell.ts&quot;
             building a web application with native providers. Its contents are packaged
             at <code>/app</code>, the LÖVE source directory, and loaded before the
             program starts. Only files placed in that directory are included; build a
-            public asset set there rather than pointing at a development checkout.
-            Publish the generated <code>.data</code> file alongside the HTML,
-            JavaScript, Wasm and ZX outputs. Native provider resources remain in
-            <code>/ziran</code> and cannot be replaced by this application package.
+            public asset set there rather than pointing at a development checkout. Keep
+            the generated <code>.data</code> file or the
+            <a href="distribution.html#application-files-in-fixed-builds"
+              >prepared engine</a
+            >
+            build’s <code>NAME-assets.bin</code> alongside the HTML, JavaScript, Wasm
+            and ZX outputs. Native provider resources remain in <code>/ziran</code> and
+            cannot be replaced by this application package.
           </p>
           <pre><code class="language-sh">ZIRAN_WEB_ASSETS=/absolute/path/to/staged-assets ./ziran build game/main.lua --target web -o build/game
 </code></pre>

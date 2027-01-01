@@ -186,13 +186,44 @@ build/greetings
               <strong>Profiles.</strong> By default, the compiler emits every linked
               function. <code>ZIRAN_NATIVE_PROFILE</code> selects functions by call
               count and must match the image hash. The ZX interpreter runs the remaining
-              functions and dynamically loaded code. See
+              functions and dynamically loaded code. <code>ziran run</code> picks them
+              itself: after a second of computing it compiles the busiest functions in
+              the background, eight at a time, and uses them at once. When nothing new
+              is busy it makes one library of them all and keeps it beside the program
+              for later runs. Shorter launches add up in a record beside that library.
+              After a second of them it compiles every function they used, and the
+              launches after that start with the result. See
               <a
                 href="https://git.waozi.xyz/ziran/ziran/src/commit/7c5b86ce5646ad1fbc3b78398fa9d0ad442c2233/plans/zx01/llvm.md"
                 >LLVM lowering and measurements</a
               >.
             </li>
           </ul>
+          <h3 id="functions-compiled-for-the-browser">
+            Functions compiled for the browser
+          </h3>
+          <p>
+            The browser engine interprets ZX. When a web build compiles its engine with
+            Emscripten anyway, it also compiles the functions named in
+            <code>compiled-functions.txt</code> and links them in. A package lists its
+            own functions beside <code>zx-package.json</code>, an app beside its
+            <code>ziran.toml</code>. All other functions are interpreted, so the list
+            only changes speed and download size, never what a program does. When tasks
+            can suspend, the resumable engine interprets both lists so waiting tasks can
+            release the C stack. Host services that require Asyncify already preserve
+            the stack and can still link listed functions. Editor previews interpret
+            everything.
+          </p>
+          <p>Record the file by using the program once:</p>
+          <pre><code class="language-sh">python3 tools/compiled-functions.py main.lua
+python3 tools/compiled-functions.py main.lua --package ziran/lua modules/lua --add
+</code></pre>
+          <p>
+            The command runs the program and, when it ends, writes the functions that
+            did 99 % of the work. <code>--share</code> changes that figure,
+            <code>--add</code> keeps the functions already listed. If a listed function
+            no longer exists, the build names it and goes on; record the file again.
+          </p>
           <h2 id="source-ownership">Source ownership</h2>
           <table>
             <thead>
@@ -372,7 +403,7 @@ build/greetings
             need separation.
           </p>
           <p>
-            Compiler operation directories live in the owning project's external cache.
+            Compiler operation directories live in <code>build/work</code> of the SDK.
             The driver tracks directories it creates independently of frontend arenas,
             removes them on completion and retires outstanding directories during
             process exit after fatal diagnostics.
@@ -413,14 +444,12 @@ build/greetings
             code.
           </p>
           <p>
-            Compiler-cache jobs keep their compiler/linker temporary files in the same
-            managed external cache scope as their objects. Native-provider preparation
-            also uses a per-project cache directory. Those temporary scopes clean up
-            after both success and failure; <code>make -jN</code> also bounds the Python
-            worker pool. Verify with
-            <code>python3 tests/compiler/cache_scratch.py</code>. Persistent archives
-            remain cached; benchmark evidence belongs with the benchmark, not in
-            temporary directories.
+            Jobs of <code>tools/compiler-cache.py</code> keep their temporary files in
+            the <a href="compiler-cache.html">build folder</a> of the module they
+            compile. They clean up after both success and failure;
+            <code>make -jN</code> also bounds the Python worker pool. Verify with
+            <code>python3 tests/compiler/cache_scratch.py</code>. Benchmark evidence
+            belongs with the benchmark, not in temporary directories.
           </p>
           <h2 id="services-and-natives">Services and natives</h2>
           <ul>
@@ -439,7 +468,12 @@ build/greetings
               <code>native("module.name")</code> binds a C function directly via
               <code>modules/&lt;module&gt;/native.json</code> (sources, pkg-config
               packages, registration). C objects cross as userdata with a
-              <code>ZxClass</code> finalizer and methods object.
+              <code>ZxClass</code> finalizer and methods object. In its
+              <code>web</code> block a module can list browser
+              <code>features</code> that its C code needs, such as <code>webgl2</code>,
+              and under <code>engine</code> the natives whose values and callbacks live
+              in the C engine; an image that uses one of these runs in that engine as a
+              whole.
             </li>
             <li>
               Browser builds link the selected providers and the C value engine into one
@@ -449,19 +483,78 @@ build/greetings
           </ul>
           <h3 id="window-operations">Window operations</h3>
           <p>
-            The linker and the saved-image runner recognize seven exact window imports.
-            Linux resolves even cold imports before initialization. Android binds them
-            to the activity. For Linux and browser UI images, the capability query
-            <code>window.pictureInPictureAvailable</code> returns false. The host also
-            returns false for <code>window.enterPictureInPicture</code>,
+            The linker and the saved-image runner recognize an explicit list of window
+            imports. Linux resolves even cold imports before initialization. Android
+            binds them to the activity. For Linux and browser UI images, the capability
+            query <code>window.pictureInPictureAvailable</code> returns false. The host
+            also returns false for <code>window.enterPictureInPicture</code>,
             <code>window.backgroundPlayback</code> and <code>window.keepScreenOn</code>,
             which Android honors by keeping the window's screen on. It retains no
             listener. Calls to <code>window.pictureInPicture</code>,
-            <code>window.tilt</code> and <code>window.accessibilityEnabled</code> raise
-            an error naming the unavailable operation. The latter two require real
-            sensor or accessibility state. These bindings are unavailable to headless
-            Linux and browser images and to downloaded guests. Windows rejects UI
-            images. Run <code>python3 tests/window-host/run.py</code> for the
+            <code>window.tilt</code> and <code>window.accessibilityEnabled</code>
+            raise an error naming the unavailable operation.
+            <code>window.textSize(text, size, weight)</code> gives the width and height
+            of a line in the window's font, or nothing while it opens. Tilt and
+            accessibility require real sensor or accessibility state. These bindings are
+            unavailable to headless Linux and browser images and to downloaded guests.
+            Windows runs UI images (<a href="windows.html">Windows</a>) but registers
+            none of these bindings. On an open X11 window,
+            <code>native("window.control")</code> accepts an action string and returns
+            whether the host accepted the request. Check <code>available</code> before
+            using <code>clientFrame</code> to hide system decorations. Use
+            <code>systemFrame</code> to restore them. Call <code>move</code> or
+            <code>resize</code> from a primary pointer press to start a desktop move or
+            bottom-right resize. <code>minimize</code> and
+            <code>toggleMaximize</code> ask the window manager to change state. Check
+            <code>fullscreenAvailable</code> before offering
+            <code>toggleFullscreen</code>. <code>keepAbove</code> and
+            <code>keepNormal</code> change the stacking layer.
+            <code>hide</code> withdraws the window while the app keeps running.
+            <code>show</code> returns it with the same state, raises it and asks for the
+            focus. <code>started ID</code> completes the startup notification of another
+            launch that this window answered. <code>opacity N</code> sets a percentage
+            for compositing window managers. <code>size WIDTH HEIGHT</code> resizes the
+            window without moving it. <code>bell</code> rings the display's bell.
+            <code>urgent</code> asks the desktop to point out the window until it gets
+            the focus. Read the resulting state from <code>viewport()</code>.
+            <code>native("window.position")</code> returns the client area's
+            <code>{x, y}</code> on the desktop, or <code>undefined</code> while the
+            window is hidden. <code>monitorBounds()</code> then returns the monitor with
+            the pointer. Embedded windows and unsupported hosts return false.
+          </p>
+          <p>
+            <code>&lt;window&gt;</code> takes the initial state of an X11 window:
+            <code>minimized</code>, <code>maximized</code>, <code>fullscreen</code>,
+            <code>alwaysOnTop</code> and <code>utility</code>, which keeps it on every
+            workspace and out of task lists. <code>windowRole</code> sets
+            <code>WM_WINDOW_ROLE</code>. <code>display</code> names the X11 display to
+            open on, and programs started by the app inherit it. The window completes
+            the startup notification in <code>startupId</code> or
+            <code>DESKTOP_STARTUP_ID</code>, and removes the variable so that child
+            programs do not repeat it.
+          </p>
+          <p>
+            A window that starts with <code>bg="transparent"</code> shows the desktop
+            wherever its contents do not cover it. Check
+            <code>transparentAvailable</code>: it is false without a compositing manager
+            and in a window that started with another background. <code>bg</code> can
+            later change to a color and back. Run
+            <code>python3 tests/window-states/run.py</code> to check these under xfwm4
+            on a private display.
+          </p>
+          <p>
+            X11 windows need a server with DRI3 to share pictures with the GPU. A nested
+            server such as Xephyr has none, and the driver then draws on the processor.
+            Set <code>ZIRAN_X11_GPU=device</code> in the environment of such a session.
+            Its windows draw on the first hardware GPU that EGL lists and send only
+            changed pixels through shared memory, at most once per display refresh. The
+            server needs MIT-SHM and Present on the same computer. Without a hardware
+            GPU the app ends with an error. Leave the variable unset on a server with
+            DRI3. Run <code>python3 tests/gpu-ui/run-x11.py --device</code> to check a
+            computer's GPU on a private display.
+          </p>
+          <p>
+            Run <code>python3 tests/window-host/run.py</code> for the
             <a
               href="https://git.waozi.xyz/ziran/ziran/src/branch/master/tests/window-host/run.py"
               >Linux contract</a

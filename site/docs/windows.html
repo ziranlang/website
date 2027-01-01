@@ -8,14 +8,14 @@
       name="description"
       content="Build tools and native executables for Windows."
     />
-    <title>Windows compiler hosts — Ziran docs</title>
+    <title>Windows — Ziran docs</title>
     <link rel="canonical" href="https://ziran.run/docs/windows" />
     <link rel="icon" href="../assets/logo-capybara.png" type="image/png" />
     <script src="../assets/header.js?v=454920813960"></script>
     <link rel="stylesheet" href="../assets/header.css?v=4228c33edbd0" />
     <link rel="stylesheet" href="../styles.css?v=797976bf60d7" />
     <meta property="og:type" content="article" />
-    <meta property="og:title" content="Windows compiler hosts — Ziran docs" />
+    <meta property="og:title" content="Windows — Ziran docs" />
     <meta name="twitter:card" content="summary" />
     <script defer src="../site.js?v=eb495e352601"></script>
     <link rel="stylesheet" href="../assets/guides.css?v=c9a70e3b0085" />
@@ -105,27 +105,503 @@
     <main id="main" class="article-layout">
       <div class="article-head">
         <p class="eyebrow">Documentation</p>
-        <h1 id="windows-compiler-hosts">Windows compiler hosts</h1>
+        <h1 id="windows">Windows</h1>
         <p>Build tools and native executables for Windows.</p>
       </div>
       <div class="article-grid">
         <nav class="page-toc guide-toc" aria-label="On this page">
           <strong>On this page</strong
+          ><a href="#your-first-windows-app">Your first Windows app</a
+          ><a href="#help-with-windows">Help with Windows</a
+          ><a href="#build-the-windows-tools-on-linux"
+            >Build the Windows tools on Linux</a
           ><a href="#graphics-over-angle">Graphics over ANGLE</a
+          ><a href="#text-and-display-scaling">Text and display scaling</a
           ><a href="#input-and-text-input">Input and text input</a
           ><a href="#gui-checks">GUI checks</a
           ><a href="#prebuilt-c-libraries">Prebuilt C libraries</a
           ><a href="#local-verification">Local verification</a>
         </nav>
         <article class="article-body">
-          <p>Cross-compile the Windows SDK on Linux with MinGW-w64.</p>
+          <h2 id="your-first-windows-app">Your first Windows app</h2>
+          <p>
+            A Windows app is a folder with three files: your TypeScript, a short
+            <code>ziran.toml</code> and a <code>build.bat</code>. You write no C and no
+            headers.
+          </p>
+          <h3 id="install-once">Install once</h3>
+          <ol>
+            <li>
+              Turn on <strong>Developer Mode</strong> in the Windows settings. Ziran's
+              source uses symbolic links, and Windows lets you create them only in this
+              mode.
+            </li>
+            <li>Install <a href="https://git-scm.com/download/win">Git</a>.</li>
+            <li>
+              Download
+              <a href="https://github.com/skeeto/w64devkit/releases/tag/v2.12.1"
+                >w64devkit 2.12.1</a
+              >
+              (<code>w64devkit-x64-2.12.1.7z.exe</code>) and unpack it to
+              <code>C:\w64devkit</code>. It contains the C compiler and
+              <code>make</code>.
+            </li>
+            <li>
+              Download
+              <a href="https://github.com/mstorsjo/llvm-mingw/releases/tag/20261215"
+                >LLVM-MinGW 20261215</a
+              >
+              (<code>llvm-mingw-20261215-ucrt-x86_64.zip</code>) and unpack it to
+              <code>C:\llvm-mingw</code>. It contains Clang.
+            </li>
+            <li>
+              Open <strong>Edit environment variables for your account</strong>. Add
+              <code>C:\w64devkit\bin</code> and <code>C:\ziran</code> to
+              <code>Path</code>. Add a new variable <code>ZIRAN_CLANG</code> with the
+              value <code>C:\llvm-mingw\bin\clang.exe</code>. Leave the LLVM-MinGW
+              folder out of <code>Path</code>, because it has a <code>gcc.exe</code> of
+              its own.
+            </li>
+            <li>Open a new Command Prompt, get Ziran and build it:</li>
+          </ol>
+          <p>
+            <code
+              >bat git config --global core.symlinks true git clone --recurse-submodules
+              https://git.waozi.xyz/ziran/ziran.git C:\ziran cd C:\ziran make
+              compiler-windows</code
+            >
+          </p>
+          <p>
+            <code>make compiler-windows</code> builds the compiler. It also downloads
+            the DLLs that apps can need and checks them against
+            <code>tools/windows/libraries.txt</code>. Run it again after each update of
+            Ziran.
+          </p>
+          <h3 id="or-let-python-fetch-the-tools">Or let Python fetch the tools</h3>
+          <p>
+            With Python 3 installed, steps 3 to 5 can be one command. Do steps 1 and 2,
+            add only <code>C:\ziran</code> to <code>Path</code>, and in a new Command
+            Prompt run:
+          </p>
+          <pre><code class="language-bat">git config --global core.symlinks true
+git clone --recurse-submodules https://git.waozi.xyz/ziran/ziran.git C:\ziran
+cd C:\ziran
+python tests\windows\toolchain.py
+set PATH=C:\ziran\build\tools\windows\w64devkit\bin;%PATH%
+make compiler-windows
+</code></pre>
+          <p>
+            <code>toolchain.py</code> downloads the same w64devkit and LLVM-MinGW,
+            checks them against their SHA-256 and unpacks them into
+            <code>build\tools\windows</code>, with the <code>tar.exe</code> that comes
+            with Windows. Builds find GCC and Clang there by themselves, so
+            <code>Path</code> and <code>ZIRAN_CLANG</code> stay as they are. The
+            <code>set PATH</code> line lends <code>make</code> to this one Command
+            Prompt. With Python from python.org, type <code>py -3</code> instead of
+            <code>python</code>.
+          </p>
+          <h3 id="the-three-files">The three files</h3>
+          <p>
+            <a
+              href="https://git.waozi.xyz/ziran/ziran/src/branch/master/examples/windows-app"
+              ><code>examples/windows-app</code></a
+            >
+            is a complete project.
+          </p>
+          <p><code>main.tsx</code> is the app:</p>
+          <pre><code class="language-tsx">import { signal } from &quot;ziran&quot;;
+
+const clicks = signal(0);
+
+export default (
+  &lt;window title=&quot;Hello Windows&quot; w={360} h={220} bg=&quot;#ffffff&quot;&gt;
+    &lt;div padding={24}&gt;
+      &lt;h1&gt;Hello, Windows&lt;/h1&gt;
+      &lt;p&gt;Clicks: {clicks.value}&lt;/p&gt;
+      &lt;button
+        onClick={() =&gt; {
+          clicks.value = clicks.value + 1;
+        }}
+      &gt;
+        Click me
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/window&gt;
+);
+</code></pre>
+          <p><code>ziran.toml</code> names the program and the file it starts with:</p>
+          <pre><code class="language-toml">[entries]
+hello = &quot;main.tsx&quot;
+</code></pre>
+          <p>
+            <code>build.bat</code> builds it. If something goes wrong, the window stays
+            open so that you can read the message:
+          </p>
+          <pre><code class="language-bat">call zx2exe . || pause
+</code></pre>
+          <h3 id="build-it">Build it</h3>
+          <p>
+            Double-click <code>build.bat</code>, or type <code>zx2exe</code> in the
+            project folder. The result is in <code>build</code>:
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>File</th>
+                <th>What it is</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>hello.exe</code></td>
+                <td>Your app. It opens its window without a console.</td>
+              </tr>
+              <tr>
+                <td><code>av_libglesv2.dll</code></td>
+                <td>ANGLE, which draws through Direct3D.</td>
+              </tr>
+              <tr>
+                <td><code>licenses\av_libglesv2.txt</code></td>
+                <td>The licence of ANGLE. Pass it on with the DLL.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            An app that uses <code>readData</code> or <code>writeData</code> also gets
+            <code>sqlite3.dll</code>, and one that uses the network, as every React
+            Native app can, <code>libcurl-x64.dll</code>. To give your app to someone,
+            give them the whole <code>build</code> folder.
+          </p>
+          <p>A program without a window gets a console and needs no DLL:</p>
+          <pre><code class="language-bat">zx2exe main.ts -o out\hello.exe
+</code></pre>
+          <p>
+            <code>zx2exe</code> is short for
+            <code>ziran build … --target windows</code>. It takes a project folder, a
+            source file or a <code>.zx</code> image, and works on Linux too.
+          </p>
+          <p>
+            If a DLL is missing from the SDK or was changed, the build stops and names
+            the file and the command that brings it back.
+          </p>
+          <h3 id="icon-version-and-publisher">Icon, version and publisher</h3>
+          <pre><code class="language-toml">[package]
+name = &quot;Hello&quot;
+version = &quot;1.2.0&quot;
+publisher = &quot;Your name&quot;
+icon = &quot;icon.png&quot;
+</code></pre>
+          <p>
+            Windows shows these for the <code>.exe</code>; other targets don't read
+            <code>version</code>, <code>publisher</code> and <code>icon</code> yet. All
+            are optional. <code>icon</code> is a square PNG in the project, at least
+            256×256 pixels; the build makes the smaller sizes. People who download your
+            app still see the SmartScreen warning, because the publisher name is not a
+            signature.
+          </p>
+          <h3 id="drawing-on-the-cpu">Drawing on the CPU</h3>
+          <pre><code class="language-toml">[app]
+renderer = &quot;cpu&quot;
+</code></pre>
+          <p>
+            Windows apps use the GPU through ANGLE and Direct3D 11 by default. Set
+            <code>renderer = "cpu"</code> to draw 2D scenes on the CPU and present them
+            through GDI. CPU builds can run without <code>av_libglesv2.dll</code>. Three
+            views and custom fragment shaders require the GPU renderer.
+          </p>
+          <p>
+            A <code>.zx</code> image built from the project keeps the setting, so
+            <code>ziran-run</code> draws it on the same renderer.
+          </p>
+          <p>
+            Set <code>ZIRAN_RENDERER=cpu</code> or <code>ZIRAN_RENDERER=gpu</code> to
+            override the app setting at startup. GPU mode requires
+            <code>av_libglesv2.dll</code> even when overriding a CPU build.
+          </p>
+          <h3 id="when-your-app-stops">When your app stops</h3>
+          <p>
+            An app with a window has no console, so it writes its errors to a file
+            beside itself: <code>hello.exe</code> writes <code>hello-errors.log</code>.
+            The file has the message, the functions that were running and what your app
+            printed with <code>console.error</code>. Each start begins a new file, and a
+            run without errors leaves none. In a folder where the app can't write, such
+            as <code>C:\Program Files</code>, there is no file.
+          </p>
+          <p>
+            To see errors at once while you work, start your app from a Command Prompt:
+          </p>
+          <pre><code class="language-bat">ziran run main.tsx
+</code></pre>
+          <p>
+            This needs the runner. Install Python 3 from the Microsoft Store, because
+            the build calls <code>python3</code>, and run <code>make windows</code> in
+            <code>C:\ziran</code> once.
+          </p>
+          <h3 id="open-a-zx-file-with-a-double-click">
+            Open a <code>.zx</code> file with a double click
+          </h3>
+          <p>
+            <code>make windows</code> also writes <code>ziran-runw.exe</code>, the
+            runner without a console of its own. Let Explorer open
+            <code>.zx</code> files with it. A program with a window then opens only its
+            window and writes its errors to <code>ziran-runw-errors.log</code> beside
+            the runner. A program without a window gets a console, as with
+            <code>ziran-run.exe</code>. In a Command Prompt, keep using
+            <code>ziran-run.exe</code>: it waits for the program and shows what it
+            prints. When a double-clicked program fails (a missing file, bad CSS, an
+            uncaught error), a message box shows the first lines of the error and the
+            path of <code>ziran-runw-errors.log</code>, then the runner exits. A caller
+            that gives the runner a pipe or file never gets a box, and
+            <code>ZIRAN_NO_ERROR_BOX=1</code> turns it off. Programs whose launch
+            configuration loads provider DLLs also need <code>ziran-run.exe</code>,
+            because those DLLs link against it by name.
+          </p>
+          <h3 id="later-builds-are-quick">Later builds are quick</h3>
+          <p>
+            The first build compiles about a hundred C sources of Ziran, several at a
+            time. Ziran keeps the results in its own <code>build</code> folder, and
+            those of your app and of its modules in the <code>build</code> folders
+            there. Each holds only the newest version. After a change in
+            <code>main.tsx</code>, a build only compiles your app and links. Another app
+            that needs the same parts of Ziran reuses them, too. A new version of Ziran
+            or GCC, another setting or a changed file makes the build compile what
+            depends on it. To see what a build reused, run
+            <code>set ZIRAN_BUILD_TIMINGS=1</code> before it.
+            <code>ZIRAN_BUILD_JOBS</code> lowers the number of sources compiled at a
+            time.
+          </p>
+          <h2 id="help-with-windows">Help with Windows</h2>
+          <p>
+            Merge requests for Windows are welcome. Hello-world windows, text, fonts,
+            storage of files, the clipboard, HTTP, web sockets and the parts that React
+            Native needs are in Ziran. The parts below still lack Windows code. A
+            program that uses one stops while it builds, with a message that names it.
+          </p>
+          <h3 id="what-is-missing-in-this-order">What is missing, in this order</h3>
+          <p>Take the first free one. One part per merge request is best.</p>
+          <table>
+            <thead>
+              <tr>
+                <th></th>
+                <th>Part</th>
+                <th>What it needs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>
+                  Cryptography for <code>crypto</code>, <code>storage</code> and
+                  <code>graphics</code>
+                </td>
+                <td>
+                  They call OpenSSL's <code>libcrypto</code>, which
+                  <code>make compiler-windows</code> doesn't fetch yet;
+                  <code>argon2id</code>, <code>ed25519</code>, <code>mldsa44</code> and
+                  <code>x25519</code> do, too. First look at which functions they call.
+                  Where Windows' own CNG (<code>bcrypt.dll</code>) gives the same
+                  results, use it. For the rest pin OpenSSL 3.5 or later, which
+                  <code>mldsa44</code> needs, in
+                  <code>tools/windows/libraries.txt</code>, like curl.
+                </td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><code>process</code></td>
+                <td>
+                  Start programs with <code>CreateProcessW</code>, read their output
+                  while they run, stop them.
+                  <code>src/platform/windows/process.c</code> shows how to start one for
+                  the compiler, which waits for the end. The file functions in
+                  <code>files-host.c</code> and <code>file-host.h</code> use POSIX
+                  calls.
+                </td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><code>namespace</code></td>
+                <td>
+                  <code>posix.c</code> works with folder handles.
+                  <code>src/platform/windows/host.c</code> and <code>files.c</code> have
+                  most of the Windows equivalents. Locks and links are the difficult
+                  part.
+                </td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td><code>qr</code></td>
+                <td>
+                  The scanner is shared. Missing are choosing a file, as in the
+                  <code>files</code> module, and reading a picture, as in
+                  <code>src/platform/windows/images.c</code>.
+                </td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td><code>assets</code>, <code>migrate</code>, <code>place</code></td>
+                <td>
+                  Small: the program's own folder, opening files below a folder, and the
+                  time zone and region from Windows.
+                </td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td>
+                  <code>desktop</code>, <code>image-folders</code>, <code>tray</code>
+                </td>
+                <td>
+                  Windows shell calls: icons, the program for a file, drives, idle time,
+                  <code>Shell_NotifyIcon</code>.
+                </td>
+              </tr>
+              <tr>
+                <td>7</td>
+                <td><code>terminal</code></td>
+                <td>ConPTY, and text through Ziran's own drawing instead of Pango.</td>
+              </tr>
+              <tr>
+                <td>8</td>
+                <td><code>camera</code></td>
+                <td>Media Foundation.</td>
+              </tr>
+              <tr>
+                <td>9</td>
+                <td>
+                  <code>pdf</code>, <code>print</code>, <code>paint</code>,
+                  <code>raster</code>
+                </td>
+                <td>They use Cairo and Pango today. Please ask before you start.</td>
+              </tr>
+              <tr>
+                <td>10</td>
+                <td><code>ocr</code>, <code>server</code></td>
+                <td>
+                  <code>ocr</code> needs <code>process</code>; <code>server</code> needs
+                  Winsock.
+                </td>
+              </tr>
+              <tr>
+                <td>11</td>
+                <td>AVIF pictures, 3D views, the game window of <code>host</code></td>
+                <td>
+                  libavif, the 3D renderer on ANGLE, and SDL. Please ask before you
+                  start.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <h3 id="a-test-that-fails-on-windows">A test that fails on Windows</h3>
+          <p>
+            <code>tests\windows\react_native.py</code> stops with "the wheel does not
+            move the scroll" on GitHub's Windows Server (run 51250558057, 23 December
+            2026). Everything before it works: the page opens, a button takes clicks and
+            a field takes text. The same page scrolls with the wheel on Linux. The test
+            posts <code>WM_MOUSEMOVE</code> and <code>WM_MOUSEWHEEL</code> to the
+            window, while the real pointer is elsewhere, so look first at what
+            <code>WM_MOUSELEAVE</code> in
+            <code>src/platform/windows/window.c</code> does to the scroll that follows,
+            and try a real wheel.
+          </p>
+          <h3 id="how-to-add-a-part">How to add a part</h3>
+          <p>
+            A part belongs to a module, and each module in <code>modules/</code> is a
+            repository of its own. <code>websocket</code> is the smallest example,
+            <code>device-secret</code> one with a file only for Windows.
+          </p>
+          <ol>
+            <li>
+              Open <code>service.json</code> or <code>native.json</code> in the module.
+              Add a <code>windows</code> block beside <code>native</code>:
+            </li>
+          </ol>
+          <p>
+            <code
+              >json "windows": {"sources": ["windows.c"], "libraries":
+              ["advapi32"]}</code
+            >
+          </p>
+          <p>
+            If the Linux file also compiles for Windows, name that file. Write a
+            <code>windows.c</code> only for what really differs, and move the code that
+            both need into a shared file.
+          </p>
+          <p>
+            Every file of the module that the build needs, headers too, must also be in
+            <code>hosts.include</code> in <code>zx-package.json</code>.
+          </p>
+          <ol start="2">
+            <li>
+              Use the wide Windows functions (<code>CreateFileW</code>, not
+              <code>CreateFileA</code>), and convert text between UTF-8 and UTF-16 at
+              that border.
+            </li>
+            <li>
+              A few C functions, such as <code>strndup</code>, are missing in MinGW. Put
+              a replacement into <code>src/platform/compat.h</code> instead of into the
+              module.
+            </li>
+            <li>
+              Keep keys and passwords in Windows' own protected storage, as
+              <code>device-secret</code> does. Never write them to a plain file.
+            </li>
+            <li>
+              If Windows can't do something, return an error that says so. Don't pretend
+              that it worked.
+            </li>
+            <li>
+              Add a small program or test that uses the part, and run it on Linux too,
+              where the result has to stay the same.
+            </li>
+          </ol>
+          <h3 id="test-it">Test it</h3>
+          <p>
+            On your Windows computer, after <code>make windows</code> in
+            <code>C:\ziran</code>:
+          </p>
+          <pre><code class="language-bat">python tests\windows\react_native.py
+python tests\windows\run.py --cc C:\w64devkit\bin\gcc.exe --clang C:\llvm-mingw\bin\clang.exe
+</code></pre>
+          <p>
+            The first command opens one page with a text field, lists and a dialog, and
+            uses it with mouse and keyboard messages. The second one runs the compiler
+            and the runner. With <code>toolchain.py</code>, both programs are in the
+            folder it names. Then start a program that uses your part. Changes to
+            drawing or text also need <code>tests\windows\text.py</code>.
+          </p>
+          <h3 id="send-it">Send it</h3>
+          <ul>
+            <li>
+              Open the merge request on
+              <a href="https://git.waozi.xyz/ziran">git.waozi.xyz</a> in the repository
+              you changed, against <code>master</code>. If you changed a module and
+              Ziran itself, open one in each and link them. You don't have to update
+              version pins; we do that when we merge.
+            </li>
+            <li>
+              Write what works now, which Windows version and display scale you tested,
+              and what you could not test. A screenshot helps for everything you can
+              see.
+            </li>
+            <li>
+              Keep other changes out, and add one line to
+              <code>CHANGELOG.md</code> under “Unreleased”.
+            </li>
+            <li>
+              GitHub builds and tests Windows after we merge, not for the open merge
+              request. Your own test is the one that counts before that.
+            </li>
+          </ul>
+          <h2 id="build-the-windows-tools-on-linux">
+            Build the Windows tools on Linux
+          </h2>
+          <p>Cross-compile the Windows SDK on Linux with MinGW-w64, curl and unzip.</p>
           <pre><code class="language-sh">make -j1 windows
 </code></pre>
           <p>
-            Keep <code>ziran-compile.exe</code>, <code>ziran-run.exe</code> and the
-            provider DLL import library <code>libziran-run.a</code> in the SDK’s
-            <code>build/</code> directory. Set <code>ZIRAN_ROOT</code> to select another
-            SDK root.
+            Keep <code>ziran-compile.exe</code>, <code>ziran-run.exe</code>,
+            <code>ziran-runw.exe</code> and the provider DLL import library
+            <code>libziran-run.a</code> in the SDK’s <code>build/</code> directory. Set
+            <code>ZIRAN_ROOT</code> to select another SDK root.
           </p>
           <table>
             <thead>
@@ -188,24 +664,26 @@
             clipboard sources only when it has a UI.
           </p>
           <p>
-            Graphical builds load <code>libEGL.dll</code>,
-            <code>libGLESv2.dll</code> and the scalar data host's
-            <code>sqlite3.dll</code> at runtime, so those files must sit beside the
-            executable. <code>tests/windows/toolchain.py</code> provisions them with the
-            toolchain: ANGLE headers at a pinned commit into the compiler's
-            <code>include/</code>, the runtime DLLs extracted from a pinned Firefox
-            installer (which ships real ANGLE libraries, unlike Chromium builds that
-            link ANGLE statically) into <code>angle/</code>, and import libraries
-            generated with <code>dlltool</code> — ANGLE's from the committed export
-            lists in <code>tests/windows/angle/</code>, SQLite's from the export list in
-            the pinned <code>sqlite-dll-win-x64</code> archive, with
-            <code>sqlite3.h</code> from the matching amalgamation archive. A Linux cross
-            build needs the same headers and import libraries, so
-            <code>tests/windows/toolchain.py --cross</code> provisions them into a
-            cache-local overlay sysroot — never the host's system directories, which CI
-            runners keep read-only — and <code>make windows</code> provisions it through
-            a stamp and adds its include and library paths before linking the graphical
-            runner.
+            A graphical program loads <code>av_libglesv2.dll</code>, one DLL with
+            ANGLE's EGL and GLES3 functions, <code>sqlite3.dll</code> if it stores data
+            and <code>libcurl-x64.dll</code> if it uses the network, as every React
+            Native app can. <code>tools/windows/libraries.txt</code> pins them, with the
+            headers, by address and SHA-256. ANGLE comes from the
+            <code>Avalonia.Angle.Windows.Natives</code> package, SQLite from sqlite.org
+            and curl, with the libraries it contains, from curl.se.
+            <code>tools/windows/libraries.sh</code> puts the DLLs and their licences
+            into <code>build/</code>, and headers and import libraries into
+            <code>build/windows/</code>. <code>make compiler-windows</code> and
+            <code>make windows</code> run it when a file is missing. If a module asks
+            for another package, set <code>ZIRAN_WINDOWS_PKG_CONFIG</code> to a
+            pkg-config that finds it.
+          </p>
+          <p>
+            After linking, the compiler reads which DLLs the program imports. It copies
+            the pinned ones, after checking them again, and those that a provider names
+            through <code>libraryPaths</code>. DLLs of Windows itself stay out. On
+            Windows, any other DLL is taken from <code>PATH</code>; one that isn't there
+            stops the build.
           </p>
           <p>
             Wine verifies this path as ANGLE over Wine's D3D11. Real Windows uses the
@@ -234,13 +712,147 @@
             Wine's D3D11 (Wine-observed). On real Windows the same script runs natively
             and compares against the same Linux baseline.
           </p>
+          <h2 id="text-and-display-scaling">Text and display scaling</h2>
+          <p>
+            DirectWrite turns text into glyphs, and the shared renderer draws them. The
+            Windows settings decide how the edges of letters look:
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Setting</th>
+                <th>Edges</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>ClearType on</td>
+                <td>
+                  The red, green and blue stripes of a pixel each get their own share of
+                  the text color, in the order the display has them.
+                </td>
+              </tr>
+              <tr>
+                <td>ClearType off</td>
+                <td>Gray.</td>
+              </tr>
+              <tr>
+                <td>“Smooth edges of screen fonts” off</td>
+                <td>Hard.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            Gamma and contrast also come from Windows, for the display the window is on.
+            A change in the settings reaches open windows at once.
+          </p>
+          <p>
+            Letters are kerned and joined to ligatures as the font asks, like in a
+            browser. <code>letter-spacing</code> takes ligatures apart. A letter that
+            the font lacks comes from another installed font.
+          </p>
+          <p>
+            A font list means its first font that is installed. These names stand for
+            fonts of Windows, as in a browser:
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Font</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <code>system-ui</code>, <code>ui-sans-serif</code>,
+                  <code>ui-rounded</code>
+                </td>
+                <td>
+                  The font of Windows' own controls: Segoe UI, or another one where the
+                  language needs it.
+                </td>
+              </tr>
+              <tr>
+                <td><code>sans-serif</code></td>
+                <td>Arial</td>
+              </tr>
+              <tr>
+                <td><code>serif</code>, <code>ui-serif</code></td>
+                <td>Times New Roman</td>
+              </tr>
+              <tr>
+                <td><code>monospace</code>, <code>ui-monospace</code></td>
+                <td>Consolas</td>
+              </tr>
+              <tr>
+                <td><code>cursive</code></td>
+                <td>Comic Sans MS</td>
+              </tr>
+              <tr>
+                <td><code>fantasy</code></td>
+                <td>Impact</td>
+              </tr>
+              <tr>
+                <td><code>math</code></td>
+                <td>Cambria Math</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            Text without a font name, or with a list of fonts that are all missing, also
+            gets the font of Windows' own controls.
+          </p>
+          <p>
+            <code>@font-face</code> loads the font files packed with an HTML page:
+            TrueType, OpenType, WOFF and WOFF2. They go before an installed font of the
+            same name.
+          </p>
+          <p>Emoji keep the colors of their font.</p>
+          <p>
+            Text is always gray in a layer with opacity, in a rotated or resized element
+            and in an animation that runs with <code>useNativeDriver</code>. Separate
+            stripes would leave colored edges there.
+          </p>
+          <p>
+            Sizes and positions in an app are layout units. At a display scale of 100 %
+            one unit is one pixel; at 150 % a window of 400 × 300 units has 600 × 450
+            pixels. Letters and SVG images are drawn at this real size and never
+            enlarged afterwards. A window that moves to a display with another scale
+            keeps its size in units.
+          </p>
+          <p>
+            <code>w</code> and <code>h</code> give the window's first size and the size
+            it returns to. People can drag its edges. Only
+            <code>maximizable={true}</code> or <code>maximized={true}</code> gives it
+            the maximize button, the title-bar double-click and Win+Up;
+            <code>maximized</code> also opens it maximized. A maximized window fills the
+            work area of its display, and the app's frames never change the size that
+            someone gave the window. Windows 10 version 1703 or later is needed.
+          </p>
+          <p>
+            <code>tests/windows/text.py</code> checks all of this. It reads the pixels
+            of drawn text, compares a line with what DirectWrite lays out and draws by
+            itself, checks the font of each kind of list, loads font files, and opens
+            windows at 100, 125, 150 and 200 %. On Linux it runs under Wine:
+          </p>
+          <pre><code class="language-sh">make test-windows-text
+</code></pre>
+          <p>
+            Wine's DirectWrite gives all three stripes the same value. A stand-in used
+            only by this test, <code>tests/windows/text_stripes.c</code>, supplies
+            separate ones. On Windows the test runs without it, with your own settings,
+            and can save the pictures:
+          </p>
+          <pre><code class="language-bat">python tests\windows\text.py --pictures pictures
+</code></pre>
           <h2 id="input-and-text-input">Input and text input</h2>
           <p>
             The window provider translates Win32 input into the same events the X11 and
-            web providers deliver: pointer moves, clicks and the wheel in physical
-            pixels, keyboard as X11 keysym plus UTF-8 text pairs, focus-driven resize
-            and close. Typed characters arrive through <code>WM_CHAR</code> with
-            surrogate pairs assembled, so astral characters surface as one key event.
+            web providers deliver: pointer moves, clicks and the wheel in layout units,
+            keyboard as X11 keysym plus UTF-8 text pairs, focus-driven resize and close.
+            Typed characters arrive through <code>WM_CHAR</code> with surrogate pairs
+            assembled, so astral characters surface as one key event.
           </p>
           <p>
             IME composition renders inline in the shared editor.
@@ -299,8 +911,9 @@
           <p>
             <code>linkFlags</code> adds flags to the link of a native executable.
             <code>-static</code> keeps it free of the toolchain's runtime DLLs, such as
-            <code>libwinpthread-1.dll</code>; provider DLLs already link statically. The
-            accepted flags are <code>-static</code>, <code>-static-libgcc</code>,
+            <code>libwinpthread-1.dll</code>. Provider DLLs, and programs whose
+            providers name no libraries, already link statically. The accepted flags are
+            <code>-static</code>, <code>-static-libgcc</code>,
             <code>-static-libstdc++</code>, <code>-s</code>,
             <code>-Wl,--gc-sections</code>, <code>-Wl,--strip-all</code>,
             <code>-Wl,--strip-debug</code>, <code>-Wl,--no-insert-timestamp</code> and
@@ -308,8 +921,9 @@
             string.
           </p>
           <p>
-            <code>"windowed": true</code> marks a provider that opens its own window. A
-            native executable that uses it links for the Windows GUI subsystem
+            A program with a <code>&lt;window&gt;</code> starts without a console by
+            itself. <code>"windowed": true</code> marks a provider that opens its own
+            window. A native executable that uses it links for the Windows GUI subsystem
             (<code>-mwindows</code>), so it starts without a console window. Its output
             still reaches pipes and files, but a console that starts it does not show
             the output. Other targets never read the <code>windows</code> block, so the
@@ -317,9 +931,13 @@
           </p>
           <h2 id="local-verification">Local verification</h2>
           <p>
-            On Linux, install MinGW-w64, Wine, Python 3.11 or later, and 7-Zip. Fetch
-            the pinned Windows-native GCC and Clang used by the test, outside the
-            checkout:
+            On Linux, install MinGW-w64, Wine 10 or later, Python 3.11 or later, curl,
+            unzip and 7-Zip. Wine 9 is enough for <code>run.py</code>, but a bug in its
+            shader compiler leaves windows empty. Ubuntu 26.04 keeps
+            <code>wineserver</code> outside of <code>PATH</code>, in
+            <code>/usr/lib/x86_64-linux-gnu/wine</code>; link it into
+            <code>/usr/local/bin</code>. Fetch the pinned Windows-native GCC and Clang
+            used by the test, outside the checkout:
           </p>
           <pre><code class="language-sh">python3 tests/windows/toolchain.py /tmp/ziran-windows-gcc
 make -j1 test-host
@@ -329,20 +947,19 @@ python3 tests/windows/run.py --cc /tmp/ziran-windows-gcc/w64devkit/bin/gcc.exe \
 </code></pre>
           <p>
             <code>make -j1 test-windows</code> performs the fetch, the build and this
-            run in one step, keeping the toolchain in the cache directory (<code
-              >~/.cache</code
-            >
-            unless <code>XDG_CACHE_HOME</code> is set) and the tools in
-            <code>BUILD_DIR</code>.
+            run in one step, keeping the toolchain in
+            <code>build/tools/windows</code> and the tools in <code>BUILD_DIR</code>.
           </p>
           <p>
             Both downloads are pinned by version and SHA-256. The test creates an
             isolated Wine prefix and removes it on completion. It runs the actual
             Windows compiler, runner, Clang and GCC, including Unicode paths, binary
             streams, source imports and declarations, failures, native builds,
-            concurrent compilation and relocated packages. No visible desktop is used.
-            The Windows workflow requires these prerequisites on the
-            <code>build-native</code> runner and runs this same test.
+            concurrent compilation and relocated packages. It also builds
+            <code>examples/windows-app</code> with its <code>build.bat</code>, in a
+            folder with a space and an accent in its name, and checks which files come
+            out. No visible desktop is used. The Windows workflow on GitHub runs this
+            same test and then <code>tests/windows/gui.py</code>.
           </p>
           <p>
             <code>make test-host</code> runs the file and process contracts against the
@@ -352,10 +969,10 @@ python3 tests/windows/run.py --cc /tmp/ziran-windows-gcc/w64devkit/bin/gcc.exe \
             argument quoting, environment inheritance and child exit status.
           </p>
           <p>
-            Native build output is staged in the compiler cache and published through
-            the file host interface. This permits Unicode destination paths even when
-            the external GCC linker uses ANSI filenames. The external toolchain and
-            compiler cache still need paths supported by that GCC distribution.
+            Native build output is staged in the build folder and published through the
+            file host interface. This permits Unicode destination paths even when the
+            external GCC linker uses ANSI filenames. The external toolchain and the
+            build folder still need paths supported by that GCC distribution.
           </p>
           <p>
             On Windows, point the same test at the installed GCC and Clang executables.

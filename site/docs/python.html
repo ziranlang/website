@@ -114,6 +114,7 @@
       <div class="article-grid">
         <nav class="page-toc guide-toc" aria-label="On this page">
           <strong>On this page</strong><a href="#run-a-program">Run a program</a
+          ><a href="#open-a-window">Open a window</a
           ><a href="#imports-and-execution">Imports and execution</a
           ><a href="#portable-library-imports">Portable library imports</a
           ><a href="#names-and-identity">Names and identity</a
@@ -152,6 +153,37 @@ if __name__ == '__main__':
             it. Directory discovery recognizes <code>main.py</code>,
             <code>app.py</code> and <code>index.py</code>.
           </p>
+          <h2 id="open-a-window">Open a window</h2>
+          <p>
+            A top-level function named <code>zx_view</code> makes the program a window.
+            The module body runs once, before the first picture.
+            <a
+              href="https://git.waozi.xyz/ziran/ziran/src/branch/master/examples/hello-window/main.py"
+              >main.py</a
+            >
+            is the smallest example. This counter keeps React state, so each click draws
+            the window again:
+          </p>
+          <pre><code class="language-python">from types import SimpleNamespace as props
+
+from ziran.react import createElement, createRoot, useState
+
+
+def counter():
+    count, set_count = useState(0)
+    return createElement(&quot;button&quot;, props(onClick=lambda event: set_count(count + 1)), f&quot;Count {count}&quot;)
+
+
+def zx_view():
+    return createElement(&quot;window&quot;, props(title=&quot;Counter&quot;, w=320, h=200),
+                         createElement(&quot;div&quot;, props(padding=20), createRoot(counter)))
+</code></pre>
+          <p>
+            Pass properties as an object such as <code>SimpleNamespace</code>; React
+            ignores the entries of a <code>dict</code>. Event handlers take the event as
+            their argument. As in React, changing a global variable does not redraw the
+            window. <code>zx_view</code> cannot be <code>async</code> or take arguments.
+          </p>
           <h2 id="imports-and-execution">Imports and execution</h2>
           <p>
             Use <code>import helper</code> or <code>from helper import scale</code> for
@@ -175,12 +207,97 @@ if __name__ == '__main__':
             image. There is no runtime source evaluation.
           </p>
           <p>
+            When a program inspects <code>__code__</code>, <code>gi_code</code> or code
+            fields, the compiler asks CPython for code metadata for the linked Python
+            sources. Saved images carry the argument and closure names, constants, byte
+            strings, exception tables and source positions as data.
+            <code>co_lines()</code> and <code>co_positions()</code> return independent
+            iterators. Linked functions execute ZX instructions. The image uses source
+            paths relative to the entry directory. Executing CPython bytecode, replacing
+            function bodies and constructing arbitrary code objects are unsupported.
+          </p>
+          <p>
+            Linked Python functions expose <code>__closure__</code> in
+            <code>co_freevars</code> order. Functions that capture the same binding
+            share a cell. Writing <code>cell_contents</code> updates the captured
+            variable, and a <code>nonlocal</code> assignment updates the cell. Deleting
+            the contents empties the cell. Reading an empty cell raises
+            <code>ValueError</code>. <code>types.CellType()</code> creates a separate
+            empty cell and <code>types.CellType(value)</code> creates one with a value.
+          </p>
+          <p>
+            <code>sys.flags</code> records the isolated Python startup settings as a
+            read-only tuple. The compiler reads these fields from its CPython parser.
+            The parser disables site initialization for itself. The linked application
+            supplies the site builtins, so its <code>no_site</code> field is zero.
+            <code>gil</code> is available by name on Python 3.13 and does not occupy a
+            tuple slot.
+          </p>
+          <p>
+            <code>sys.abiflags</code>, <code>sys.api_version</code> and
+            <code>sys.platlibdir</code> describe the Python installation used for
+            compilation. They do not imply support for loading CPython binary
+            extensions. <code>sys.dont_write_bytecode</code> and
+            <code>sys.pycache_prefix</code> can be reassigned without changing the
+            startup tuple. ZX images do not write Python bytecode caches.
+          </p>
+          <p>
+            <code>sys.addaudithook(hook)</code> registers callbacks in order.
+            <code>sys.audit(event, *args)</code> passes the event name and a shared
+            argument tuple to each hook. A raised exception stops delivery. Registration
+            itself emits <code>sys.addaudithook</code>. An existing hook can reject
+            registration by raising an <code>Exception</code>, which registration
+            suppresses. Other <code>BaseException</code> subclasses propagate.
+          </p>
+          <p>
+            Linked programs also emit <code>sys._getframe</code> on successful frame
+            lookup and <code>builtins.input</code> before reading a line. The frontend
+            implements only these automatic events and registration. File access,
+            imports and other operations do not emit the full CPython event set. Hooks
+            provide no security boundary.
+          </p>
+          <p>
+            <code>sys.setrecursionlimit()</code> sets the limit for synchronous calls in
+            linked Python functions, methods, lambdas, class bodies and generator
+            resumes. Suspended generators do not count against the limit. Setting a
+            limit at or below the current depth raises <code>RecursionError</code> and
+            preserves the old limit. <code>sys.getrecursionlimit()</code> returns the
+            current setting, initially 1,000. Native stack limits still apply. This
+            depth excludes event loop internals and suspended coroutine frames.
+          </p>
+          <p>
+            Synchronous generators expose <code>gi_running</code>,
+            <code>gi_suspended</code>, <code>gi_yieldfrom</code> and
+            <code>gi_frame</code>. The frame keeps its identity across yields and
+            reports the line of suspension. Its <code>f_back</code> points to the caller
+            during execution and clears while suspended. Closing or exhausting the
+            generator clears <code>gi_frame</code>.
+          </p>
+          <p>
+            <code>inspect.iscoroutinefunction()</code> and
+            <code>asyncio.iscoroutinefunction()</code> recognize async functions, bound
+            methods and <code>functools.partial</code> wrappers without calling them.
+            Async generators return false. Use
+            <code>inspect.markcoroutinefunction()</code> to mark a synchronous wrapper
+            that returns a coroutine. The asyncio predicate also recognizes its legacy
+            marker. <code>functools.partialmethod</code> is unsupported.
+          </p>
+          <p>
+            Coroutines created by linked <code>async def</code> functions expose
+            <code>cr_code</code> and <code>cr_origin</code>. Use
+            <code>sys.set_coroutine_origin_tracking_depth()</code> to record the calling
+            Python source locations, innermost first. The depth starts at zero.
+            <code>sys.get_coroutine_origin_tracking_depth()</code> returns the current
+            setting. Changing the depth leaves previously created coroutines unchanged.
+            The record covers linked Python callers. Native event loop internals have no
+            CPython library frames.
+          </p>
+          <p>
             Repeated builds can reuse CPython’s syntax tree for each unchanged file in
-            the project cache. The key covers the source bytes, grammar driver and
+            the build folder. Its note covers the source bytes, grammar driver and
             installed Python executable’s path, size, change time and file identity on
-            POSIX. Source with parser warnings or errors and unsaved edits stay out of
-            the cache. Compilation still requires <code>python3</code> on
-            <code>PATH</code>.
+            POSIX. Source with parser warnings or errors and unsaved edits are not kept.
+            Compilation still requires <code>python3</code> on <code>PATH</code>.
           </p>
           <p>
             On Linux, <code>./ziran run file.py</code> can also reuse a verified image
@@ -414,6 +531,16 @@ print(iter(items) is items, next(items), list(items))  # True 3 [4]
             arrays and memory views.
           </p>
           <p>
+            <code>xml.sax</code> reads text and UTF-8 byte streams with the built-in
+            Expat driver. Use <code>parseString()</code> for a document in memory or
+            <code>make_parser()</code> and <code>feed()</code> for chunks. Handlers
+            receive element, namespace, character and lexical events. Locators report
+            the current line and column. <code>SAXParseException</code> retains the
+            error location after the input closes.
+            <code>xml.sax.saxutils.XMLGenerator</code> writes to text and byte streams.
+            Third-party SAX drivers are unsupported.
+          </p>
+          <p>
             <code>wsgiref.util</code> builds request URIs from WSGI environment
             dictionaries, shifts path segments into <code>SCRIPT_NAME</code> and wraps
             file streams for iteration. <code>wsgiref.headers.Headers</code> keeps
@@ -484,6 +611,14 @@ print(iter(items) is items, next(items), list(items))  # True 3 [4]
             bytecode compilation and compression methods beyond DEFLATE remain
             unsupported. Compare decoded contents and CRCs across compressors, since
             valid DEFLATE streams can encode the same bytes differently.
+          </p>
+          <p>
+            <code>zipimport.zipimporter</code> accepts a ZIP file or a path inside it.
+            Use <code>is_package()</code> to distinguish packages from modules,
+            <code>get_source()</code> to read UTF-8 source and
+            <code>get_data()</code> for raw member bytes. Call
+            <code>invalidate_caches()</code> after replacing the archive. The reader
+            does not execute archive members.
           </p>
           <p>
             <code>tarfile.open()</code> reads and writes USTAR, GNU and PAX archives,
@@ -599,13 +734,15 @@ print(sqrt(complex(-4, -0.0)))          # -2j
             <code>bytearray</code> and <code>memoryview</code> support
             <code>hex(sep, bytes_per_sep)</code>. Positive group sizes count from the
             right, negative sizes from the left. <code>bytearray</code> accepts an
-            integer length or an iterable of bytes. <code>memoryview</code> shares byte
-            storage, including for reversed and strided slices. Use
-            <code>release()</code> or a <code>with</code> statement for each live view
-            before resizing a bytearray. Codecs accept contiguous views. Other element
-            formats and multidimensional casts are unsupported. Class definitions
-            support <code>@staticmethod</code>, <code>@classmethod</code>,
-            <code>@property</code> and matching property setters.
+            integer length or an iterable of bytes. Slice assignment supports
+            overlapping data and negative steps. A live <code>memoryview</code> allows
+            same-size replacement and prevents resizing. Views share byte storage,
+            including for reversed and strided slices. Use <code>release()</code> or a
+            <code>with</code> statement for each live view before resizing a bytearray.
+            Codecs accept contiguous views. Other element formats and multidimensional
+            casts are unsupported. Class definitions support <code>@staticmethod</code>,
+            <code>@classmethod</code>, <code>@property</code> and matching property
+            setters.
           </p>
           <p>
             These libraries implement subsets of the Python APIs.
@@ -617,6 +754,35 @@ print(sqrt(complex(-4, -0.0)))          # -2j
               >comparison programs</a
             >
             show the specific calls measured against CPython.
+          </p>
+          <p>
+            <code>socket.makefile()</code> wraps a connected socket in a binary or text
+            stream. Use <code>makefile('rwb', 0)</code> for unbuffered
+            <code>SocketIO</code>. Closing the socket keeps its descriptor open until
+            the last file closes. Direct calls to inherited
+            <code>io.RawIOBase</code> methods use the subclass's <code>readinto</code>,
+            <code>seek</code> and <code>flush</code> hooks.
+          </p>
+          <p>
+            Use <code>socketserver.UnixStreamServer</code> or
+            <code>UnixDatagramServer</code> with an abstract Unix address. Pass
+            <code>b''</code> to let the provider choose a private address, then connect
+            to <code>server.server_address</code>. Each
+            <code>handle_request()</code> waits for one request or the server's
+            <code>timeout</code>. Stream handlers use <code>rfile</code> and
+            <code>wfile</code>. Datagram handlers send the contents of
+            <code>wfile</code> back as one packet. Threaded and forking servers,
+            <code>serve_forever()</code> and request socket timeouts are unsupported.
+          </p>
+          <p>
+            <code>poplib.POP3</code>, <code>smtplib.SMTP</code> and
+            <code>smtplib.LMTP</code> can exchange commands over connected socket pairs.
+            Supply the connected socket through <code>_create_socket</code> for POP3 or
+            <code>_get_socket</code> for SMTP, and pass <code>local_hostname</code> for
+            SMTP greetings. <code>email.utils.parseaddr</code> and
+            <code>getaddresses</code> parse mailbox addresses. These clients lack
+            Internet connections, filesystem Unix socket connections, TLS and SMTP
+            login.
           </p>
           <p>
             <code>ntpath</code> handles drive letters, UNC shares, reserved names and
@@ -712,6 +878,12 @@ print(error.msg, error.doc == &quot;😀\nx&quot;, error.pos)  # bad value True 
             supported.
           </p>
           <p>
+            Files returned by <code>open()</code> are their own iterators. Iterating
+            reads lines from the current position, so <code>next(stream)</code>,
+            <code>readline()</code> and <code>seek()</code> share a cursor for both
+            binary and text files.
+          </p>
+          <p>
             <code>linecache</code> retrieves source lines from the portable filesystem
             or a module loader. <code>getlines()</code> retains the first read. Use
             <code>checkcache()</code> to discard changed files or
@@ -779,6 +951,39 @@ print(error.msg, error.doc == &quot;😀\nx&quot;, error.pos)  # bad value True 
             shutdown. <code>_queue</code> provides <code>SimpleQueue</code> and
             <code>Empty</code>. Operations that would have to wait for another task
             raise <code>NotImplementedError</code>.
+          </p>
+          <p>
+            <code>pkgutil.iter_modules()</code> lists Python modules and packages in
+            directories and ZIP archives. <code>walk_packages()</code> recurses into
+            linked packages and can report import errors to a callback.
+            <code>extend_path()</code> includes namespace portions and
+            <code>.pkg</code> records. Custom path hooks are unsupported.
+          </p>
+          <p>
+            <code>pkgutil.resolve_name()</code> accepts a dotted path or a
+            <code>module:attribute</code> name. It resolves modules linked into the
+            image. Direct imports, <code>sys.modules</code> and
+            <code>importlib.import_module('sys')</code> share the same
+            <code>sys</code> object. Discovering a source or extension file does not
+            load it into the image.
+          </p>
+          <p>
+            <code>site.makepath()</code> returns an absolute path and its normalized
+            key. On POSIX, <code>os.path.normcase()</code> preserves text and byte
+            paths. <code>site.removeduppaths()</code> updates <code>sys.path</code> in
+            place and keeps the first occurrence of each path. Linked applications do
+            not run user startup scripts or process <code>.pth</code> files.
+          </p>
+          <p>
+            <code>quit()</code> and <code>exit()</code> close <code>sys.stdin</code> and
+            raise <code>SystemExit</code> with the supplied code.
+            <code>copyright()</code> prints <code>sys.copyright</code>,
+            <code>credits()</code> prints the acknowledgments and
+            <code>license()</code> pages through the bundled CPython license. Press
+            Return for another page or enter <code>q</code> to stop.
+            <code>site.setquit()</code> and <code>site.setcopyright()</code> restore
+            these helpers after changes to <code>builtins</code>. Interactive
+            <code>help()</code> is unsupported.
           </p>
           <h2 id="names-and-identity">Names and identity</h2>
           <p>
@@ -849,9 +1054,7 @@ root.mainloop()
             <code>root.tk.call</code> and <code>root.tk.eval</code>.
           </p>
           <p>
-            The
-            <a href="https://ziran.run/coverage/tkinter">Tkinter report</a>
-            compares
+            The <a href="https://ziran.run/coverage/tkinter">Tkinter report</a> compares
             <a
               href="https://git.waozi.xyz/ziran/ziran/src/branch/master/tests/coverage/tkinter/behavior.py"
               >the same Python program</a
@@ -884,9 +1087,7 @@ root.mainloop()
 </code></pre>
           <p>
             The
-            <a href="https://ziran.run/coverage/python#python-benchmark"
-              >results</a
-            >
+            <a href="https://ziran.run/coverage/python#python-benchmark">results</a>
             measure fresh processes from launch to exit.
             <strong>ZX01 first</strong> times <code>./ziran run file.py</code> with an
             empty compiler cache. <strong>ZX01 repeat</strong> runs the same command
@@ -942,11 +1143,10 @@ root.mainloop()
           </p>
           <h2 id="scope-and-limits">Scope and limits</h2>
           <p>
-            The
-            <a href="https://ziran.run/coverage/python">coverage report</a>
-            includes all 92 syntax alternatives in the pinned Python 3.13 abstract
-            grammar, public builtins, standard library module names, Tkinter and ttk
-            exports, and four selected packages. One passing
+            The <a href="https://ziran.run/coverage/python">coverage report</a> includes
+            all 92 syntax alternatives in the pinned Python 3.13 abstract grammar,
+            public builtins, standard library module names, Tkinter and ttk exports, and
+            four selected packages. One passing
             <a
               href="https://git.waozi.xyz/ziran/ziran/src/branch/master/tests/coverage/python/programs"
               >example</a

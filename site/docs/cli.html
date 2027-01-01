@@ -108,9 +108,20 @@
       <div class="article-grid">
         <nav class="page-toc guide-toc" aria-label="On this page">
           <strong>On this page</strong><a href="#run-a-project">Run a project</a
+          ><a href="#build-a-native-compiler-for-selected-languages"
+            >Build a native compiler for selected languages</a
+          ><a href="#compile-with-a-portable-compiler"
+            >Compile with a portable compiler</a
+          ><a href="#compile-assembly-to-a-portable-zx-image"
+            >Compile assembly to a portable ZX image</a
+          ><a href="#assemble-a-linux-x86-64-object">Assemble a Linux x86-64 object</a
+          ><a href="#compile-c-to-a-linux-program">Compile C to a Linux program</a
+          ><a href="#build-a-go-main-package">Build a Go main package</a
           ><a href="#build-and-inspect-an-image">Build and inspect an image</a
+          ><a href="#compile-assembly-to-zx">Compile assembly to ZX</a
           ><a href="#compile-to-native-code">Compile to native code</a
           ><a href="#runners">Runners</a
+          ><a href="#start-an-app-in-a-test">Start an app in a test</a
           ><a href="#install-the-cli-and-prepare-previews"
             >Install the CLI and prepare previews</a
           >
@@ -124,6 +135,10 @@
             for the build requirements and <a href="packaging.html">packaging</a> for
             web and Android builds.
           </p>
+          <p>
+            <code>ziran --version</code> prints the version of the SDK,
+            <code>ziran --help</code> the commands.
+          </p>
           <h2 id="run-a-project">Run a project</h2>
           <p>
             <code>ziran .</code> is shorthand for <code>ziran run .</code>.
@@ -136,11 +151,215 @@
           <p>
             Without a declared entry, <code>run</code> looks for <code>main</code>,
             <code>app</code>, then <code>index</code> in the project root and
-            <code>src/</code> for each name. It recognizes Lua, C, TypeScript, TSX,
-            JavaScript, Python, Java and HTML. If two extensions match, specify the
+            <code>src/</code> for each name. It recognizes Lua, C, assembly, TypeScript,
+            TSX, JavaScript, Python, Java and HTML. If two extensions match, specify the
             source explicitly. When <code>ziran.toml</code> is missing, running a
             directory creates an <code>[entries]</code> table for the discovered file.
             Running a file directly leaves the project unchanged.
+          </p>
+          <h2 id="build-a-native-compiler-for-selected-languages">
+            Build a native compiler for selected languages
+          </h2>
+          <p>From the SDK root, pass a comma-separated list of frontend packages.</p>
+          <pre><code class="language-sh">make compiler-languages LANGUAGES=c99
+make compiler-languages LANGUAGES=go,lua
+</code></pre>
+          <p>
+            The first command writes <code>build/ziran-compile-c99</code>. The second
+            includes Go's TypeScript dependency and writes
+            <code>build/ziran-compile-go-lua-typescript</code>. The filename lists all
+            included languages in sorted order. Run that binary with the usual
+            <code>build</code>, <code>check</code> or <code>encode</code> arguments. A
+            selection without C uses the full SDK compiler at build time to prepare
+            library records under <code>build/library-records</code>. The default
+            <code>build/ziran-compile</code> retains all languages.
+          </p>
+          <h2 id="compile-with-a-portable-compiler">
+            Compile with a portable compiler
+          </h2>
+          <p>
+            <code>ziran portable build</code>, <code>check</code> and
+            <code>encode</code> use local ZX compiler images. Prepare the languages you
+            need from the SDK root. This example builds a TypeScript compiler and the
+            complete compiler for mixed programs.
+          </p>
+          <pre><code class="language-sh">make -s build/ziran-compile build/ziran-run
+mkdir -p build/compilers
+python3 -B src/compiler/tools/bootstrap.py --languages typescript -o build/compilers/typescript.zx
+python3 -B src/compiler/tools/bootstrap.py -o build/compilers/all.zx
+./ziran portable build examples/hello-world/main.ts --target zx -o build/hello.zx
+</code></pre>
+          <p>
+            Use the package name for both <code>--languages</code> and the image
+            filename, for example <code>c99.zx</code> for C and assembly,
+            <code>kotlin.zx</code> for <code>.kt</code> and <code>.kts</code>, or
+            <code>typescript.zx</code> for JavaScript and TypeScript. Set
+            <code>ZIRAN_COMPILER_IMAGES</code> to use another local image directory. The
+            SDK still supplies library records and shared JVM tables. Each compiler
+            checks the SDK version before building.
+          </p>
+          <p>
+            An SDK can supply <code>images.sha256</code> beside the local images.
+            Generate it from trusted local builds with
+            <code>python3 -B tools/compiler-catalog.py --base URL IMAGE...</code>. Use
+            an HTTPS directory or an absolute <code>file:///</code> directory URI. The
+            generator checks each image's SDK version and exact language set. For Java
+            and Kotlin it also checks the shared table and calendar helper. It prepares
+            <code>build/library-records</code> for the listed compilers that omit C.
+            Keep those records and the required SDK modules with the launcher. The
+            generator writes a local catalog and never uploads anything. Keep this
+            catalog with the SDK, separate from the download location. For each listed
+            compiler the launcher verifies local or downloaded bytes against the pinned
+            digest. It uses <code>curl</code> only when a listed image is missing or its
+            bytes in <code>build/compilers</code> have changed. A verified image works
+            offline. An unlisted missing compiler is an error.
+          </p>
+          <p>
+            When an import requires another language, the launcher retries once with
+            <code>all.zx</code> and remembers a successful choice beside the compilers.
+            Editing the entry, switching image directories or changing a catalog digest
+            invalidates the hint. Syntax errors and SDK version errors stop immediately.
+            Use a new output path for each build.
+          </p>
+          <h2 id="compile-assembly-to-a-portable-zx-image">
+            Compile assembly to a portable ZX image
+          </h2>
+          <p>
+            Save this x86-64 program as <code>main.s</code>. It prints
+            <code>ZX</code> and exits with status zero.
+          </p>
+          <pre><code class="language-asm">.text
+.globl main
+main:
+    push %rbp
+    mov %rsp, %rbp
+    mov $6, %edi
+    imul $15, %edi
+    call putchar
+    mov $88, %edi
+    call putchar
+    mov $10, %edi
+    call putchar
+    xor %eax, %eax
+    leave
+    ret
+</code></pre>
+          <p>
+            Build once in a project with <code>ziran.toml</code> or a Git root. The
+            <code>direct</code> distribution selects the standard Android edition. Each
+            command after the build reads the saved image and works after removing
+            <code>main.s</code>.
+          </p>
+          <pre><code class="language-sh">ZIRAN_DISTRIBUTION=direct ./ziran build main.s -o build/app.zx
+./ziran run build/app.zx
+./ziran zx2native build/app.zx -o build/local
+./ziran zx2wasm build/app.zx -o build/browser.wasm
+./ziran zx2apk build/app.zx -o build/mobile.apk
+</code></pre>
+          <p>
+            Use <code>.s</code> for AT&amp;T syntax and <code>.asm</code> or
+            <code>.intel_syntax noprefix</code> for Intel syntax. The
+            <a
+              href="https://git.waozi.xyz/ziran/ziran/src/branch/master/modules/asm/README.md#portable-zx-programs"
+              >portable subset</a
+            >
+            supports scalar integer operations, local control flow, a checked stack and
+            console I/O. Unsupported instructions fail at compile time. See
+            <a href="packaging.html">packaging</a> for target requirements and companion
+            files.
+          </p>
+          <h2 id="assemble-a-linux-x86-64-object">Assemble a Linux x86-64 object</h2>
+          <pre><code class="language-sh">./ziran asm -Iinclude -DLEVEL=2 example.S -o build/example.o
+./ziran asm --coff windows.S -o build/windows.obj
+printf 'mov eax, 42\nret\n' | ./ziran asm --intel - -o build/answer.o
+</code></pre>
+          <p>
+            <code>asm</code> writes a relocatable ELF64 object by default.
+            <code>--coff</code> produces Windows AMD64 COFF, including
+            <code>.pdata</code> and <code>.xdata</code> for
+            <code>.seh_proc</code> functions with annotated prologues. For
+            <code>.S</code> files this selects <code>_WIN32</code>, <code>_WIN64</code>,
+            <code>__MINGW64__</code> and <code>__x86_64__</code> and omits Linux system
+            include directories. Use <code>.S</code> for the Ziran preprocessor with
+            optional <code>-D</code> definitions and <code>-I</code> include paths.
+            <code>.s</code> and standard input (<code>-</code>) take raw assembly.
+            <code>-o -</code> writes binary data to standard output. The default syntax
+            is GNU AT&amp;T. <code>--intel</code> starts in Intel mode without register
+            prefixes. Source directives can switch syntax within the file.
+          </p>
+          <p>
+            See the
+            <a
+              href="https://git.waozi.xyz/ziran/ziran/src/branch/master/modules/asm/README.md"
+              >assembler module</a
+            >
+            for supported directives and
+            <a
+              href="https://git.waozi.xyz/ziran/ziran/src/branch/master/tests/coverage/assembly/README.md"
+              >instruction coverage</a
+            >
+            for how to measure opcode support. The object needs a native linker to
+            create an executable.
+          </p>
+          <h2 id="compile-c-to-a-linux-program">Compile C to a Linux program</h2>
+          <p>
+            <code>ziran cc</code> compiles C99, C11 and C17 files to a dynamic program
+            for x86-64 Linux with glibc 2.34 or later. Ziran reads the files, writes the
+            machine code and links the program itself, without another compiler,
+            assembler or linker. It needs the system's C headers and libraries, as other
+            compilers do:
+          </p>
+          <pre><code class="language-sh">./ziran cc -O2 main.c parts.c -lm -o program
+./ziran cc -c parts.c
+./ziran cc main.c parts.o -lm -pie -o program
+</code></pre>
+          <p>
+            <code>-O0</code> to <code>-O3</code>, <code>-D</code>, <code>-U</code>,
+            <code>-I</code>, <code>-include</code>, <code>-L</code>, <code>-l</code>,
+            <code>-s</code>, <code>-pie</code> and <code>-std</code> work as in GCC.
+            <code>-j</code> says how many files it compiles at once, up to 4 by default;
+            the program is the same for any number. It stops at what it cannot compile,
+            such as inline assembler, calculations with <code>long double</code> or
+            <code>#pragma pack</code>.
+          </p>
+          <p>
+            <code>--gpu</code> writes the bytes of the machine code on a Vulkan 1.3 GPU
+            and reports the times. The program stays the same, and
+            <code>ziran cc</code> stops with a reason if there is no such GPU. This is a
+            small part of the work, so the build does not get faster by it. The first
+            use after an update takes some seconds longer, while the GPU's driver
+            prepares the shaders.
+          </p>
+          <p>
+            Ziran's own compiler can be built with it: <code>make SELF=1</code>, or
+            <code>ZIRAN_SELF ?= 1</code> in <code>~/.config/ziran/build.mk</code>. The
+            first time, <code>CC</code> builds the <code>ziran-compile</code> that does
+            this work. It stays in <code>build/tools/first</code>. Delete it there to
+            get a new one, or name another one with <code>ZIRAN_FIRST</code>.
+          </p>
+          <h2 id="build-a-go-main-package">Build a Go main package</h2>
+          <p>
+            Pass the source files together to <code>check</code> or <code>build</code>.
+            The files share package names and keep their own import aliases. Package
+            <code>init</code> functions run in file and declaration order before
+            <code>main</code>.
+          </p>
+          <pre><code class="language-sh">pkg=src/compiler/frontends/go/tests/package
+./ziran check &quot;$pkg/main.go&quot; &quot;$pkg/helpers.go&quot;
+./ziran build &quot;$pkg/main.go&quot; &quot;$pkg/helpers.go&quot; -o build/package.zx
+./ziran run build/package.zx
+</code></pre>
+          <p>
+            Specify all files explicitly. The compiler does not resolve Go modules. See
+            <a
+              href="https://git.waozi.xyz/ziran/ziran/src/branch/master/tests/coverage/go/README.md"
+              >Go coverage</a
+            >
+            for the tested subset. For a sorting and binary search example, run
+            <code>./ziran run tests/coverage/go-stdlib/programs/slices.go</code>. The
+            <a href="https://ziran.run/coverage/go">Go report</a> combines grammar and
+            standard library coverage. Filter by package or switch between grammar and
+            library entries.
           </p>
           <h2 id="build-and-inspect-an-image">Build and inspect an image</h2>
           <pre><code class="language-sh">./ziran check examples/greetings/main.ts
@@ -155,26 +374,181 @@
           <pre><code>./ziran build examples/greetings/functions.ts -o build/functions.zx
 ./ziran inspect build/functions.zx
 </code></pre>
+          <h2 id="compile-assembly-to-zx">Compile assembly to ZX</h2>
+          <p>
+            Choose the input architecture with the source filename. The x86-64 frontend
+            reads AT&amp;T <code>.s</code>, GNU Intel <code>.asm</code> or NASM
+            <code>.asm</code> with a NASM prologue such as <code>bits 64</code>. For
+            ARMv7 use <code>.arm.s</code>, <code>.arm32.s</code> or
+            <code>.armv7.s</code> and select <code>.arm</code> or <code>.thumb</code> in
+            the source. For AArch64 use <code>.arm64.s</code> or
+            <code>.aarch64.s</code>. The entry label is <code>main</code>. Return its
+            status in <code>eax</code>, <code>r0</code> or <code>w0</code> respectively.
+            See
+            <a
+              href="https://git.waozi.xyz/ziran/ziran/src/branch/master/modules/asm/README.md"
+              >the assembly module</a
+            >
+            for supported instructions, memory and external calls. Unsupported
+            instructions produce a compile error.
+          </p>
+          <pre><code class="language-sh">./ziran build main.aarch64.s --target zx -o build/main.zx
+./ziran run build/main.zx
+./ziran zx2asm build/main.zx --arch arm32 -o build/main-arm.s
+clang --target=armv7-linux-gnueabihf -c build/main-arm.s -o build/main-arm.o
+</code></pre>
+          <p>
+            The saved image is portable. Select the output architecture independently
+            with <code>--arch</code> on <code>zx2asm</code> or
+            <code>build IMAGE.zx --target asm</code>. Omitting it uses the host.
+            Cross-exports use Linux GNU targets. For ARMv7, match the floating-point
+            calling convention of the application, runtime and linked libraries.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Architecture</th>
+                <th>Other accepted names</th>
+                <th>Linux ABI</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>arm32</code></td>
+                <td>
+                  <code>arm</code>, <code>armv7</code>, <code>armv7l</code>,
+                  <code>armhf</code>
+                </td>
+                <td>ARMv7 hard-float</td>
+              </tr>
+              <tr>
+                <td><code>thumb2</code></td>
+                <td><code>thumb-2</code>, <code>thumbv7</code></td>
+                <td>Thumb-2 hard-float</td>
+              </tr>
+              <tr>
+                <td><code>armel</code></td>
+                <td><code>arm32-soft</code>, <code>armv7-soft</code></td>
+                <td>ARMv7 software floating point</td>
+              </tr>
+              <tr>
+                <td><code>thumb2-soft</code></td>
+                <td><code>thumbv7-soft</code></td>
+                <td>Thumb-2 software floating point</td>
+              </tr>
+              <tr>
+                <td><code>aarch64</code></td>
+                <td><code>arm64</code></td>
+                <td>AArch64</td>
+              </tr>
+              <tr>
+                <td><code>x86_64</code></td>
+                <td><code>x86-64</code>, <code>amd64</code></td>
+                <td>x86-64</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            The two software targets pass floating-point arguments in core registers or
+            on the stack. Link against GNU EABI libraries with the
+            <code>__aeabi_*</code> arithmetic helpers. For example, reassemble a Thumb-2
+            export of the same image with
+          </p>
+          <pre><code class="language-sh">./ziran zx2asm build/main.zx --arch thumb2-soft -o build/main-thumb.s
+clang --target=armv7-linux-gnueabi -mfloat-abi=soft -mthumb -c build/main-thumb.s -o build/main-thumb.o
+</code></pre>
           <h2 id="compile-to-native-code">Compile to native code</h2>
           <pre><code class="language-sh">./ziran build build/greetings.zx --target native -o build/greetings
 ./build/greetings
 </code></pre>
           <p>
             Native builds need Clang with opaque pointer support
-            (<code>ZIRAN_CLANG</code>). Inspect the IR with
+            (<code>ZIRAN_CLANG</code>). On Linux with Clang and LLD, export the
+            optimized host assembly from that same image.
+          </p>
+          <pre><code class="language-sh">./ziran zx2asm build/greetings.zx -o build/greetings.s
+clang -c build/greetings.s -o build/greetings.o
+</code></pre>
+          <p>
+            <code>build IMAGE.zx --target asm</code> invokes the same backend. Each
+            <code># ZX unit</code> marks one input to the native ThinLTO link. The
+            object contains the application code and image data. Use
+            <code>zx2native</code> to link the runtime and host providers. The
+            <a
+              href="https://git.waozi.xyz/ziran/ziran/src/branch/master/tests/benchmarks/assemblium"
+              >Assemblium benchmark</a
+            >
+            compares a browser's original NASM decoder with the saved-image build and
+            its reassembled listing.
+          </p>
+          <p>
+            Inspect the IR with
             <code>./ziran emit-native build/greetings.zx -o build/greetings.ll</code>.
           </p>
           <p>
             On POSIX hosts, native builds share compiled C runtime and provider objects
-            in the SDK's managed cache. Each build preprocesses its current sources and
-            headers; only matching preprocessed content, compiler tools and flags reuse
-            an object. Program code still compiles at <code>-O2</code>, and each
-            executable links separately. Set <code>ZIRAN_BUILD_JOBS=2</code> to limit C
-            compilation to two jobs. An explicit <code>make -jN</code> also limits the
-            build helpers. <code>ZIRAN_BUILD_TIMINGS=1</code> reports the number of
-            compiled/reused C units and compilation/link times.
+            in the <a href="compiler-cache.html">build folders</a> of the modules. Each
+            build preprocesses its current sources and headers; only matching
+            preprocessed content, compiler tools and flags reuse an object. Program code
+            still compiles at <code>-O2</code>, and each executable links separately.
+            Set <code>ZIRAN_BUILD_JOBS=2</code> to limit C compilation to two jobs. An
+            explicit <code>make -jN</code> also limits the build helpers.
+            <code>ZIRAN_BUILD_TIMINGS=1</code> reports the number of compiled/reused C
+            units and compilation/link times.
+          </p>
+          <h3 id="use-the-gpu">Use the GPU</h3>
+          <p>
+            <code>--gpu</code> lets supported stages of ZX, native, AOT and package
+            builds run on a Vulkan 1.3 GPU. It is experimental, off by default and for
+            Linux only. A ZX image is the same with and without it. Afterwards the
+            compiler names the stages that ran on the GPU and their times.
+          </p>
+          <ul>
+            <li>
+              <code>ziran package</code> and
+              <code>ziran build app.zx --target aot</code> can compile every function on
+              an x86-64 Linux host with <code>--gpu</code>. The CPU compiles the runtime
+              adapter and links the library. To use the GPU by default for these two
+              commands, create an empty file at <code>~/.config/ziran/gpu-aot</code> (or
+              <code>$XDG_CONFIG_HOME/ziran/gpu-aot</code> when configured). Remove the
+              file to undo the preference. Use <code>--no-gpu</code> for a single CPU
+              build, including builds with <code>ZIRAN_ZX01_PROFILE</code>, which
+              requires LLVM.
+            </li>
+            <li>
+              With <code>--target native</code>, the GPU writes the x86-64 code of the
+              program's functions, and Clang does not compile them. That is much faster
+              for large programs. The finished program is slower than Clang's, because
+              the code is simple. The build says how many functions have machine code.
+              The runtime interprets the others, such as the start of a module, which
+              runs once.
+            </li>
+            <li>
+              C files of 1 MB and more are split into tokens. That saves less time than
+              opening the GPU takes, so a ZX build only takes longer with it.
+            </li>
+          </ul>
+          <pre><code class="language-sh">./ziran build examples/python-libs/main.c --target native --gpu -o python-libs
+</code></pre>
+          <p>
+            Without a usable GPU the build stops and says why.
+            <code>ZIRAN_GPU</code> picks a device by a part of its name, for example
+            <code>ZIRAN_GPU=nvidia</code>. The
+            <a href="https://git.waozi.xyz/ziran/ziran-compiler/src/branch/master/gpu"
+              >notes on the GPU parts</a
+            >
+            describe how they work.
           </p>
           <h2 id="runners">Runners</h2>
+          <p>
+            <a href="https://github.com/ziranlang/zx-runner">ZX Runner</a> includes the
+            host packages for installation without the SDK. Run
+            <code>python3 zx-runner/install.py</code> for the current desktop account,
+            then <code>zx program.zx</code>. On Linux the menu opens a file picker.
+            Compiling source still uses <code>ziran</code>. The
+            <code>runner</code> targets below use the <code>zx-runner</code> submodule
+            for host configuration and packaging.
+          </p>
           <table>
             <thead>
               <tr>
@@ -201,7 +575,7 @@
               </tr>
               <tr>
                 <td><code>make runner-windows</code></td>
-                <td><code>ziran-run.exe</code></td>
+                <td><code>ziran-run.exe</code> + <code>-runw.exe</code></td>
                 <td>Windows x64, cross-built with MinGW</td>
               </tr>
               <tr>
@@ -223,19 +597,61 @@
             (<code>RUNNER_PROFILE=path/to/app.zx</code>). Runners execute program code
             with the capabilities of the selected host.
           </p>
+          <h2 id="start-an-app-in-a-test">Start an app in a test</h2>
+          <p>
+            An app finds the user's records, account and keyring through the
+            environment, also on a private display. Start it with
+            <code>tools/private-app</code>, never directly or with
+            <code>xvfb-run</code> alone:
+          </p>
+          <pre><code class="language-sh">./ziran build app.tsx --target native -o build/app
+tools/private-app -s &quot;-screen 0 1100x800x24&quot; build/app
+tools/private-app --folder /tmp/app-records build/app   # the next start finds the same records
+tools/private-app sh -c 'build/server &amp; exec build/app' # a private server beside it
+</code></pre>
+          <p>
+            The app gets new, empty folders for its home, data, settings, cache, state
+            and runtime files, a display and a session bus of its own, and a network
+            with loopback alone. The kernel keeps it from the sockets that existed
+            before (session bus, keyring, desktop). Of the user's home and of other
+            disks it sees only tools, the folder that holds the ziran checkout, and the
+            project it starts in; in the home it changes nothing. All of it ends with
+            the command. A folder in the user's home is refused with status 97, and so
+            is a kernel without Landlock 10.
+          </p>
+          <p>
+            <code>ziran run</code> works inside with what the SDK and the project have
+            in their <code>build/</code> folders, and adds nothing to them. So run or
+            build the app once outside before. Variables that begin with
+            <code>ZX_</code> are dropped; pass one with
+            <code>tools/private-app env ZX_NAME=value build/app</code>. Python packages
+            in <code>~/.local</code> are found with
+            <code>PYTHONUSERBASE=$HOME/.local</code> before
+            <code>tools/private-app</code>.
+          </p>
           <h2 id="install-the-cli-and-prepare-previews">
             Install the CLI and prepare previews
           </h2>
           <p>
             Run <code>make install-cli</code> to install <code>ziran</code> and
-            <code>zx</code> in <code>~/.local/bin</code>.
+            <code>zx</code> in <code>~/.local/bin</code>. It also prepares
+            <code>build/compilers/c99.zx</code> and the matching native providers in
+            <code>build/ziran-compiler.pack</code>. Run
+            <code>make compiler-host</code> to refresh just these files. On a first
+            <code>ziran portable build main.c --target zx -o main.zx</code>, the driver
+            verifies the archive and puts the providers into the build folders of their
+            modules without invoking Python or a C compiler. On Linux x86-64, the
+            machine code of the compiler lies beside it in
+            <code>build/compilers/c99.zx.code</code>. The runner checks that it matches
+            both the compiler image and the runner executable. Set
+            <code>ZIRAN_KEEP_CODE=0</code> to disable reuse.
           </p>
           <p>
             For LÖVE development, run <code>make install-cli native-host</code> with the
             native libraries installed. This builds
             <code>build/ziran-native.pack</code> alongside the SDK. <code>run</code> and
             <code>package</code> load matching libraries directly from this archive when
-            the user cache is empty, without starting Python or a C compiler. Each game
+            they are not built yet, without starting Python or a C compiler. Each game
             still compiles its own ZX image. A provider with changed inputs builds from
             source. Run <code>make native-host</code> to refresh the SDK archive.
           </p>
@@ -243,8 +659,11 @@
             VS Code Play shares the browser host between previews with matching
             providers and tools. Run <code>make preview-host</code> with the web SDK
             installed to create <code>build/ziran-preview.pack</code>. The first preview
-            can then use the optimized LÖVE WebAssembly host even with an empty user
-            cache. Browser-only changes rebuild JavaScript while reusing WebAssembly
+            can then use the optimized LÖVE WebAssembly host even before anything is
+            built. The compiler publishes a matching pack directly under the requested
+            output name. Node and Emscripten need not be on PATH for that step. A pack
+            belongs to its SDK location, provider configuration and explicit build
+            options. Browser-only changes rebuild JavaScript while reusing WebAssembly
             when the provider configuration, native sources, included headers and
             toolchain still match. Without a matching native host, Play builds one with
             optimizations disabled to shorten compilation. Each preview build compiles

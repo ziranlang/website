@@ -53,7 +53,7 @@ DESCRIPTIONS = {
     'embedding': 'Host a ZX interface inside an X11 window.',
     'ui-components': 'Components, layouts, forms and reactive bindings.',
     'windows': 'Build tools and native executables for Windows.',
-    'compiler-cache': 'Which files the compiler keeps and when it clears them.',
+    'compiler-cache': 'What a build keeps for the next one, where it lies and when it goes.',
     'data-formats': 'Shared Markdown, CSV and JSON processing, library adapters and measured format coverage.',
     'c99': 'The portable C99 language: source modules, supported constructs and documented limits.',
     'java': 'The experimental Java source subset, module imports and execution on ZX.',
