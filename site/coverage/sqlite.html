@@ -167,14 +167,15 @@
           <div>
             <h1>SQLite</h1>
             <p>
-              <strong>694 / 711 passed</strong> · SQL, full-text search, spatial indexes
+              <strong>710 / 711 passed</strong> · SQL, full-text search, spatial indexes
               and the C API · 2027-01-01
             </p>
             <p>
               Each check counts once. The SQL checks run a statement from an app and
               compare its result. A C function passes when an app can link it and a test
               program calls it without errors. A pass covers the example shown with the
-              check. Tested on Linux.
+              check. Tested on Linux. What exists only on Windows runs in Wine. What
+              exists only for debugging runs with a SQLite library that is built for it.
             </p>
             <ul>
               <li>
@@ -208,7 +209,7 @@
             aria-labelledby="sqlite-diagram-title"
           >
             <title id="sqlite-diagram-title">
-              SQLite · 694 passed, 8 failing, 9 untested
+              SQLite · 710 passed, 0 failing, 1 untested
             </title>
             <circle class="ring-track" cx="60" cy="60" r="44" />
             <circle
@@ -216,7 +217,7 @@
               cx="60"
               cy="60"
               r="44"
-              stroke-dasharray="269.85000 276.46015"
+              stroke-dasharray="276.07132 276.46015"
               transform="rotate(-90 60 60)"
             />
             <circle
@@ -224,11 +225,11 @@
               cx="60"
               cy="60"
               r="44"
-              stroke-dasharray="3.11066 276.46015"
-              stroke-dashoffset="-269.85000"
+              stroke-dasharray="0.00000 276.46015"
+              stroke-dashoffset="-276.07132"
               transform="rotate(-90 60 60)"
             />
-            <text class="ring-value" x="60" y="58" text-anchor="middle">97.6%</text>
+            <text class="ring-value" x="60" y="58" text-anchor="middle">99.9%</text>
             <text class="ring-label" x="60" y="73" text-anchor="middle">passed</text>
           </svg>
         </div>
@@ -260,14 +261,10 @@
                 <th scope="rowgroup">SQL</th>
                 <td data-label="Passed">
                   <a href="/coverage/sqlite?state=pass&amp;depth=sql#sqlite-features"
-                    >304</a
+                    >312</a
                   >
                 </td>
-                <td data-label="Failing">
-                  <a href="/coverage/sqlite?state=fail&amp;depth=sql#sqlite-features"
-                    >8</a
-                  >
-                </td>
+                <td data-label="Failing">0</td>
                 <td data-label="Untested">0</td>
               </tr>
               <tr>
@@ -352,15 +349,10 @@
                 <td data-label="Passed">
                   <a
                     href="/coverage/sqlite?state=pass&amp;category=Pragmas&amp;depth=sql#sqlite-features"
-                    >66</a
+                    >74</a
                   >
                 </td>
-                <td data-label="Failing">
-                  <a
-                    href="/coverage/sqlite?state=fail&amp;category=Pragmas&amp;depth=sql#sqlite-features"
-                    >8</a
-                  >
-                </td>
+                <td data-label="Failing">0</td>
                 <td data-label="Untested">0</td>
               </tr>
               <tr>
@@ -459,14 +451,14 @@
                 <th scope="rowgroup">C API</th>
                 <td data-label="Passed">
                   <a href="/coverage/sqlite?state=pass&amp;depth=c-api#sqlite-features"
-                    >340</a
+                    >348</a
                   >
                 </td>
                 <td data-label="Failing">0</td>
                 <td data-label="Untested">
                   <a
                     href="/coverage/sqlite?state=untested&amp;depth=c-api#sqlite-features"
-                    >9</a
+                    >1</a
                   >
                 </td>
               </tr>
@@ -508,14 +500,14 @@
                 <td data-label="Passed">
                   <a
                     href="/coverage/sqlite?state=pass&amp;category=General+utilities&amp;depth=c-api#sqlite-features"
-                    >17</a
+                    >19</a
                   >
                 </td>
                 <td data-label="Failing">0</td>
                 <td data-label="Untested">
                   <a
                     href="/coverage/sqlite?state=untested&amp;category=General+utilities&amp;depth=c-api#sqlite-features"
-                    >3</a
+                    >1</a
                   >
                 </td>
               </tr>
@@ -524,16 +516,11 @@
                 <td data-label="Passed">
                   <a
                     href="/coverage/sqlite?state=pass&amp;category=Memory+and+locking&amp;depth=c-api#sqlite-features"
-                    >17</a
+                    >20</a
                   >
                 </td>
                 <td data-label="Failing">0</td>
-                <td data-label="Untested">
-                  <a
-                    href="/coverage/sqlite?state=untested&amp;category=Memory+and+locking&amp;depth=c-api#sqlite-features"
-                    >3</a
-                  >
-                </td>
+                <td data-label="Untested">0</td>
               </tr>
               <tr>
                 <th scope="row">Parameters</th>
@@ -584,16 +571,11 @@
                 <td data-label="Passed">
                   <a
                     href="/coverage/sqlite?state=pass&amp;category=Storage+and+backups&amp;depth=c-api#sqlite-features"
-                    >32</a
+                    >35</a
                   >
                 </td>
                 <td data-label="Failing">0</td>
-                <td data-label="Untested">
-                  <a
-                    href="/coverage/sqlite?state=untested&amp;category=Storage+and+backups&amp;depth=c-api#sqlite-features"
-                    >3</a
-                  >
-                </td>
+                <td data-label="Untested">0</td>
               </tr>
               <tr>
                 <th scope="row">Strings and keywords</th>
@@ -744,45 +726,7 @@
           <p id="sqlite-empty" hidden>No features match these filters.</p>
           <noscript><p>Enable JavaScript to search the feature matrix.</p></noscript>
         </details>
-        <h2 id="failing">Failing · 8</h2>
-        <div class="table-wrap">
-          <table class="inventory">
-            <thead>
-              <tr>
-                <th scope="col">Group</th>
-                <th scope="col">Checks</th>
-                <th scope="col">Cause</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">SQL · Pragmas</th>
-                <td data-label="Checks"><code>data_store_directory</code></td>
-                <td data-label="Cause">Only in SQLite for Windows.</td>
-              </tr>
-              <tr>
-                <th scope="row">SQL · Pragmas</th>
-                <td data-label="Checks"><code>legacy_file_format</code></td>
-                <td data-label="Cause">
-                  SQLite keeps the name, but the pragma no longer does anything.
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">SQL · Pragmas</th>
-                <td data-label="Checks">
-                  <code>parser_trace</code>, <code>stats</code>,
-                  <code>vdbe_addoptrace</code>, <code>vdbe_debug</code>,
-                  <code>vdbe_listing</code>, <code>vdbe_trace</code>
-                </td>
-                <td data-label="Cause">
-                  Only in SQLite builds for debugging. Release builds ignore this
-                  pragma.
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <h2 id="untested">Untested · 9</h2>
+        <h2 id="untested">Untested · 1</h2>
         <div class="table-wrap">
           <table class="inventory">
             <thead>
@@ -800,40 +744,6 @@
                   Part of a proprietary SQLite extension. The public library does not
                   contain it.
                 </td>
-              </tr>
-              <tr>
-                <th scope="row">C API · General utilities</th>
-                <td data-label="Checks">
-                  <code>sqlite3_global_recover()</code>,
-                  <code>sqlite3_thread_cleanup()</code>
-                </td>
-                <td data-label="Cause">
-                  Deprecated. SQLite keeps the name but the function does nothing.
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">C API · Memory and locking</th>
-                <td data-label="Checks"><code>sqlite3_memory_alarm()</code></td>
-                <td data-label="Cause">
-                  Deprecated. SQLite keeps the name but the function does nothing.
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">C API · Memory and locking</th>
-                <td data-label="Checks">
-                  <code>sqlite3_mutex_held()</code>,
-                  <code>sqlite3_mutex_notheld()</code>
-                </td>
-                <td data-label="Cause">Only in SQLite builds for debugging.</td>
-              </tr>
-              <tr>
-                <th scope="row">C API · Storage and backups</th>
-                <td data-label="Checks">
-                  <code>sqlite3_win32_set_directory()</code>,
-                  <code>sqlite3_win32_set_directory16()</code>,
-                  <code>sqlite3_win32_set_directory8()</code>
-                </td>
-                <td data-label="Cause">Only in SQLite for Windows.</td>
               </tr>
             </tbody>
           </table>
@@ -870,6 +780,7 @@
         </details>
         <h2>Reproduce locally</h2>
         <pre><code>python3 -B modules/sqlite/build-linux.py
+python3 -B modules/sqlite/build-linux.py --debug
 python3 -B tests/coverage/databases/sqlite/run.py
 python3 -B tests/coverage/databases/client.py
 python3 -B tests/coverage/databases/calls.py
@@ -886,7 +797,7 @@ python3 -B website/scripts/site_databases.py</code></pre>
           "title": "SQLite",
           "reference": "SQLite 3.50.4",
           "url": "https://sqlite.org/releaselog/3_50_4.html",
-          "scope": "Functions of the SQLite module, SQL statements and clauses, functions by name and family, pragmas, full-text search, spatial indexes and other virtual tables. Tested on Linux.",
+          "scope": "Functions of the SQLite module, SQL statements and clauses, functions by name and family, pragmas, full-text search, spatial indexes and other virtual tables. Tested on Linux. The pragma for a Windows folder runs in Wine, and six pragmas with a library for debugging.",
           "utc": "2027-01-01",
           "without_extensions": {
             "core-functions-sqlite-offset": "sqlite.query: no such function: sqlite_offset",
@@ -935,33 +846,41 @@ python3 -B website/scripts/site_databases.py</code></pre>
           "inputs": {
             "tests/coverage/databases/sqlite/probe.c": "ea70f90426671a8bc935a68a27d4ca4e528d098dc7f1b3ffd7a830ba12d59cdf",
             "tests/coverage/databases/sqlite/extension.c": "daddd7c11945d619295886d70088a214f804849f6412ddb59dee871875191172",
-            "tests/coverage/databases/sqlite/run.py": "8e0741d509c86d356148920bb90efa113f1bcd8f689304e5116ea3a8eec94d2c",
-            "tests/coverage/databases/sqlite/cases.txt": "7a9db24b0603381b21949ddc23836e9b424c621569256236e05cb5a1c6ffbef9",
+            "tests/coverage/databases/sqlite/run.py": "0fe9cb576438022b595fbffb63c1166f9166a6b9accc23f3f946676e0f7604bd",
+            "tests/coverage/databases/sqlite/cases.txt": "85258b70e5fd53cb77bdaf2c8a5941a799c17682aa83ff13334a3d637682daeb",
             "tests/coverage/databases/sqlite/extensions.txt": "75ba31ada80978ef83266612cfe6ab6a577bde4ba2b773e66914167afa752922",
             "modules/sqlite/sqlite.ts": "11f2db0206765b23fed6144269dfa8e3221c278f9da0a56e3dd154d95ab37b85",
-            "modules/sqlite/database.c": "b72adf9d17d576617349d4533d5ffa3da6b1153655df3ed1f6deed2a84f669f0",
+            "modules/sqlite/database.c": "c73729cfd923a0fb2e54bcbf013feee76c296bb68f79e3b18ae54b9d03ef385e",
             "modules/sqlite/database.h": "56376978f5028d9be7c2ccf30bfc4bf00b838e33a4c00dceaae5f7d5cf5d5d87",
             "modules/sqlite/file.c": "06fe0cbab2586aac9ed8b83799c430bd9c03f92df633f323ced8b3ead0e01fcc",
             "modules/sqlite/posix.c": "15e73f905461148bbbde6d6cf8076e53c74ee708ec455df97741ada52d05378e",
             "modules/sqlite/native.json": "e03054b212f48742c36fd550032b63febf29b616ba740610bc0e6b874e071894",
             "modules/sqlite/statement_ops.h": "8cb57be370ffa2078c8f169864189c125a95b30898709eb6b4707e5bc35c49dc",
             "modules/sqlite/sql_text.h": "85f8ca42356426293b57fe5da6f472d37246fd9ebfa500f1e3cb7e2495d72991",
-            "modules/sqlite/engine_ops.h": "f33313714dbb03739666883f934a4bd00569629a320174d53eb0ce0fa5354a24",
-            "modules/sqlite/engine_optional.h": "f745ed510df70402a96846b907df32a845f7141dfcf6b0219fede28e803fb517",
-            "modules/sqlite/build-linux.py": "cb7a010bf0a007c2d82ee394d5786c2cb300b2dd9bb7311c11af724ae7b01d12",
-            "modules/sqlite/engine_provider.h": "4c7af5291502160b62b63acc50d95c67d1b665e1be8f05f3b56a91824bf7e1b8",
+            "modules/sqlite/engine_ops.h": "0adb41329c78b597e7cf484ec3cf45074d8d889de358ee2793566672a857300f",
+            "modules/sqlite/engine_optional.h": "b3f34c3d65524859558bf1af3b5a732389e3d842f4ab3439f2646e712e9c9053",
+            "modules/sqlite/build-linux.py": "562167f66fea7d1e0cb35ace1202d3ea2195d8fc3a256735b9c964ab498cd41d",
+            "modules/sqlite/engine_provider.h": "9f8f69edb14b330e2a1972fe96a6c55952c0025ed0c26e4d47a123ec589e3dfe",
             "modules/sqlite/function_provider.h": "6999e657e5cf451f14bd4794b7386693e5d03bd726c6620c1bdbc57095779faf",
             "modules/sqlite/open_provider.h": "123fe2d4c13dceaf2044a52cb3b480e637eff7f99baae927bab7246ebb574e3c",
-            "modules/sqlite/process_provider.h": "f02a80ccd9f73e7826c80f5ed04c9af3f506b20bd5867446260280527f1d75b2",
-            "modules/sqlite/session_provider.h": "efb543ef40465bd67a1365495e509ee5919fcdbcbda2249a5c86d95c131ce670",
-            "modules/sqlite/statement_provider.h": "abbbd41cf386a9dbc96f08836306b5cc60f5b2333d9b7dec923dd9fc5aa0cc24",
+            "modules/sqlite/process_provider.h": "6372435b0097daa115722842b00741b2627dae6efaefe44b1f869e16b3191ecc",
+            "modules/sqlite/session_provider.h": "fde85b7abf7ac36ba4c24bc1826be3c9cd7e5732c4479bb47e88c31b746cf2ad",
+            "modules/sqlite/statement_provider.h": "8e5d6c95d92cd224c1674850ca4be4e344131cb65b7e914b70d940e7468e92b0",
             "modules/sqlite/vfs_provider.h": "2689a7484072507d4119fa7bd323536c6b181326c19e858101df61457ac5a5e3",
             "modules/sqlite/vtab_provider.h": "280f2c531ed6a284e92ede7e0e1e69f5c5231249ea307d145e1862175986bc8f",
+            "modules/sqlite/windows.c": "23dccfb97cd9aa25d3f5d521b525c361fcda2aa2851d20b43d6f01f2828c3a46",
+            "modules/sqlite/tests/wine.sh": "7db35f2a03ed5fcf773f16e470c554a6ff322a2dde9f1735406a363eab6fff2f",
+            "tests/coverage/databases/windows.py": "cc8179cbedfe1ebd05cd1b5de943c3f640d505d886df5afe703cb22ede66f1d5",
+            "modules/sql/bridge.h": "9ba6f8892a74d0a1dc429c24e44028a57e496ed7219b0991f3882211a7726a99",
+            "modules/sql/buffer.h": "45fd2034c66233b58544f652f5e9ba74282ed19d1e08234aee5fbaf073b665bd",
+            "modules/sql/call.h": "121bfcbc4b020369aaf1a3275a8eb01dba34db72e86e0ddbc37b2f4d3e9a23f6",
+            "modules/sql/number.h": "3dd7775b584efdcac91a34054c0e520975ae092f7969eb779da7e7be0fc567a2",
+            "modules/sql/objects.h": "f8cfe481d205ea87ff747f9426cf4725cd99228a7afa0ccd776fd95e6b8f7a31",
             "modules/text/regex.h": "5dce18b58d217efe5eb1bd60d2ffb0b4ba4f25c8bb2c1f997a13338c681f1a4e",
             "modules/text/unicode.h": "334deb9836b66c7fbf2b3d68ba16402032409e2358f773e2c6d4543827454a11",
             "modules/text/ziran_text.h": "9b5aa0083294ee8097d0ae4e2af77d890bd64b9d0f757bc49560a1ff700b97bb",
             "src/zx/context.c": "308dd76855e07f77eb5488dcfe23a0221351ec5be8bea6dbd28501f6ae5a94c5",
-            "src/zx/runtime.h": "0ae896b123a1fc3240e826058bd9770111f94afac7acdac301fcf59708b9092f"
+            "src/zx/runtime.h": "5ef02482fa67356e3d01014d44217dfb161b7087aac2b127dde81a4e4c04957b"
           },
           "source_sha256": "abd1514e0351f79393d1be882830afdb40a8099e8257f311f0bfdf8486f11bea",
           "categories": [
@@ -999,8 +918,8 @@ python3 -B website/scripts/site_databases.py</code></pre>
             "features": 711
           },
           "shards": {
-            "features": ["/assets/coverage/sqlite/features-0.json?v=3f6f3393bdaca265"],
-            "results": ["/assets/coverage/sqlite/results-0.json?v=1adf2e1a7d91e344"]
+            "features": ["/assets/coverage/sqlite/features-0.json?v=9a7b04cb7fb80219"],
+            "results": ["/assets/coverage/sqlite/results-0.json?v=82278c511ad56f6b"]
           }
         },
         "measurements": {

@@ -241,11 +241,14 @@ def execution_suite(data, clients, snapshot):
             for name in trace['calls']:
                 case = f'{key}/{source.stem}/{name}'
                 cases[name].append(case)
-                detail = f'The test program {fixture} called {name}() in a .zx app and finished without errors.'
+                detail = (f'The test program {fixture} called {name}() in a .zx app'
+                          f'{inventory.PLACES.get(fixture, "")} and finished without errors.')
                 if trace['native']:
                     detail += (' The same program printed the same text with '
                                + ('the client built for this computer.' if module == 'mysql'
                                   else 'the original C library.'))
+                if name in inventory.NO_EFFECT.get(key, ()):
+                    detail += ' The function does nothing, as in the original library.'
                 if fixture == 'modules/duckdb/tests/result_errors.c':
                     detail = (f'The test program {fixture} checked {name}() in a .zx app for rejected, '
                               'interrupted or destroyed results. '
@@ -271,8 +274,9 @@ def publish_sqlite(site, catalog, suite):
         'SQL, full-text search, spatial indexes and the C API', suite['url'],
         'Each check counts once. The SQL checks run a statement from an app and compare its result. '
         'A C function passes when an app can link it and a test program calls it without errors. '
-        'A pass covers the example shown with the check. Tested on Linux.',
-        'python3 -B modules/sqlite/build-linux.py\npython3 -B tests/coverage/databases/sqlite/run.py\n'
+        'A pass covers the example shown with the check. Tested on Linux. What exists only on Windows runs in Wine. '
+        'What exists only for debugging runs with a SQLite library that is built for it.',
+        'python3 -B modules/sqlite/build-linux.py\npython3 -B modules/sqlite/build-linux.py --debug\npython3 -B tests/coverage/databases/sqlite/run.py\n'
         'python3 -B tests/coverage/databases/client.py\npython3 -B tests/coverage/databases/calls.py\n'
         'python3 -B website/scripts/site_databases.py',
         related=[('C example', 'https://git.waozi.xyz/ziran/sqlite/src/branch/master/tests/statement.c')],
@@ -310,7 +314,8 @@ def refresh(site, catalog):
                      'this shared prerequisite. Individual symbols remain untested.')
         site_assembly.report(site, catalog, key, suite, 'Databases', title, 'Functions of the C client', url, note,
             'python3 tests/coverage/databases/inventory.py\npython3 tests/coverage/databases/client.py\n'
-            'python3 -B modules/sqlite/build-linux.py\npython3 -B modules/duckdb/build-linux.py\n'
+            'python3 -B modules/sqlite/build-linux.py\npython3 -B modules/sqlite/build-linux.py --debug\n'
+            'python3 -B modules/duckdb/build-linux.py\n'
             'python3 -B modules/libpq/build-linux.py --server\npython3 -B modules/mysql/tests/download.py\n'
             'python3 -B tests/coverage/databases/calls.py\n'
             'python3 -B website/scripts/site_databases.py',

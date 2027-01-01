@@ -164,7 +164,7 @@
           <div>
             <h1>MySQL</h1>
             <p>
-              <strong>130 / 137 passed</strong> · Functions of the C client · 2027-01-01
+              <strong>132 / 137 passed</strong> · Functions of the C client · 2027-01-01
             </p>
             <p>
               Each function in the list of libmysqlclient 8.4.4 counts once. It passes
@@ -190,7 +190,7 @@
             aria-labelledby="mysql-diagram-title"
           >
             <title id="mysql-diagram-title">
-              MySQL · 130 passed, 0 failing, 7 untested
+              MySQL · 132 passed, 0 failing, 5 untested
             </title>
             <circle class="ring-track" cx="60" cy="60" r="44" />
             <circle
@@ -198,7 +198,7 @@
               cx="60"
               cy="60"
               r="44"
-              stroke-dasharray="262.33445 276.46015"
+              stroke-dasharray="266.37037 276.46015"
               transform="rotate(-90 60 60)"
             />
             <circle
@@ -207,10 +207,10 @@
               cy="60"
               r="44"
               stroke-dasharray="0.00000 276.46015"
-              stroke-dashoffset="-262.33445"
+              stroke-dashoffset="-266.37037"
               transform="rotate(-90 60 60)"
             />
-            <text class="ring-value" x="60" y="58" text-anchor="middle">94.9%</text>
+            <text class="ring-value" x="60" y="58" text-anchor="middle">96.4%</text>
             <text class="ring-label" x="60" y="73" text-anchor="middle">passed</text>
           </svg>
         </div>
@@ -241,16 +241,11 @@
                 <td data-label="Passed">
                   <a
                     href="/coverage/mysql?state=pass&amp;category=Diagnostics#mysql-features"
-                    >7</a
+                    >8</a
                   >
                 </td>
                 <td data-label="Failing">0</td>
-                <td data-label="Untested">
-                  <a
-                    href="/coverage/mysql?state=untested&amp;category=Diagnostics#mysql-features"
-                    >1</a
-                  >
-                </td>
+                <td data-label="Untested">0</td>
               </tr>
               <tr>
                 <th scope="row">Encoding and escaping</th>
@@ -306,16 +301,11 @@
                 <td data-label="Passed">
                   <a
                     href="/coverage/mysql?state=pass&amp;category=Prepared+statements#mysql-features"
-                    >29</a
+                    >30</a
                   >
                 </td>
                 <td data-label="Failing">0</td>
-                <td data-label="Untested">
-                  <a
-                    href="/coverage/mysql?state=untested&amp;category=Prepared+statements#mysql-features"
-                    >1</a
-                  >
-                </td>
+                <td data-label="Untested">0</td>
               </tr>
               <tr>
                 <th scope="row">Queries</th>
@@ -439,7 +429,7 @@
           <p id="mysql-empty" hidden>No features match these filters.</p>
           <noscript><p>Enable JavaScript to search the feature matrix.</p></noscript>
         </details>
-        <h2 id="untested">Untested · 7</h2>
+        <h2 id="untested">Untested · 5</h2>
         <div class="table-wrap">
           <table class="inventory">
             <thead>
@@ -462,14 +452,6 @@
                 </td>
               </tr>
               <tr>
-                <th scope="row">Diagnostics</th>
-                <td data-label="Checks"><code>mysql_debug()</code></td>
-                <td data-label="Cause">
-                  Writes a trace only in debug builds of the library. In release builds
-                  it does nothing.
-                </td>
-              </tr>
-              <tr>
                 <th scope="row">Plugins and replication</th>
                 <td data-label="Checks">
                   <code>mysql_load_plugin()</code>, <code>mysql_load_plugin_v()</code>
@@ -480,13 +462,6 @@
                   contains.
                 </td>
               </tr>
-              <tr>
-                <th scope="row">Prepared statements</th>
-                <td data-label="Checks"><code>mysql_stmt_param_metadata()</code></td>
-                <td data-label="Cause">
-                  Never written upstream. The library always returns NULL.
-                </td>
-              </tr>
             </tbody>
           </table>
         </div>
@@ -494,6 +469,7 @@
         <pre><code>python3 tests/coverage/databases/inventory.py
 python3 tests/coverage/databases/client.py
 python3 -B modules/sqlite/build-linux.py
+python3 -B modules/sqlite/build-linux.py --debug
 python3 -B modules/duckdb/build-linux.py
 python3 -B modules/libpq/build-linux.py --server
 python3 -B modules/mysql/tests/download.py
@@ -527,8 +503,8 @@ python3 -B website/scripts/site_databases.py</code></pre>
             "features": 137
           },
           "shards": {
-            "features": ["/assets/coverage/mysql/features-0.json?v=3c3a504d6455855c"],
-            "results": ["/assets/coverage/mysql/results-0.json?v=251348467ddb562e"]
+            "features": ["/assets/coverage/mysql/features-0.json?v=67e338c00bb24655"],
+            "results": ["/assets/coverage/mysql/results-0.json?v=7e2106d3728fbd0f"]
           }
         },
         "measurements": {

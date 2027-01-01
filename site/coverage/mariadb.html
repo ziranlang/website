@@ -164,7 +164,7 @@
           <div>
             <h1>MariaDB</h1>
             <p>
-              <strong>104 / 106 passed</strong> · Functions of the C client · 2027-01-01
+              <strong>106 / 106 passed</strong> · Functions of the C client · 2027-01-01
             </p>
             <p>
               Each function in the list of MariaDB C API, Dec 2026 counts once. It
@@ -190,7 +190,7 @@
             aria-labelledby="mariadb-diagram-title"
           >
             <title id="mariadb-diagram-title">
-              MariaDB · 104 passed, 1 failing, 1 untested
+              MariaDB · 106 passed, 0 failing, 0 untested
             </title>
             <circle class="ring-track" cx="60" cy="60" r="44" />
             <circle
@@ -198,7 +198,7 @@
               cx="60"
               cy="60"
               r="44"
-              stroke-dasharray="271.24392 276.46015"
+              stroke-dasharray="276.46015 276.46015"
               transform="rotate(-90 60 60)"
             />
             <circle
@@ -206,11 +206,11 @@
               cx="60"
               cy="60"
               r="44"
-              stroke-dasharray="2.60811 276.46015"
-              stroke-dashoffset="-271.24392"
+              stroke-dasharray="0.00000 276.46015"
+              stroke-dashoffset="-276.46015"
               transform="rotate(-90 60 60)"
             />
-            <text class="ring-value" x="60" y="58" text-anchor="middle">98.1%</text>
+            <text class="ring-value" x="60" y="58" text-anchor="middle">100%</text>
             <text class="ring-label" x="60" y="73" text-anchor="middle">passed</text>
           </svg>
         </div>
@@ -230,15 +230,10 @@
                 <td data-label="Passed">
                   <a
                     href="/coverage/mariadb?state=pass&amp;category=Binary+log#mariadb-features"
-                    >9</a
+                    >10</a
                   >
                 </td>
-                <td data-label="Failing">
-                  <a
-                    href="/coverage/mariadb?state=fail&amp;category=Binary+log#mariadb-features"
-                    >1</a
-                  >
-                </td>
+                <td data-label="Failing">0</td>
                 <td data-label="Untested">0</td>
               </tr>
               <tr>
@@ -246,16 +241,11 @@
                 <td data-label="Passed">
                   <a
                     href="/coverage/mariadb?state=pass&amp;category=Client+API#mariadb-features"
-                    >16</a
+                    >17</a
                   >
                 </td>
                 <td data-label="Failing">0</td>
-                <td data-label="Untested">
-                  <a
-                    href="/coverage/mariadb?state=untested&amp;category=Client+API#mariadb-features"
-                    >1</a
-                  >
-                </td>
+                <td data-label="Untested">0</td>
               </tr>
               <tr>
                 <th scope="row">Nonblocking API</th>
@@ -314,12 +304,7 @@
                 <option value="untested">Untested</option>
               </select></label
             >
-            <label
-              >Case coverage<select id="mariadb-depth">
-                <option value="all">All cases</option>
-                <option value="single">With one registered case (1)</option>
-              </select></label
-            >
+
             <label
               >Case result<select id="mariadb-outcome">
                 <option value="all">All results</option>
@@ -350,53 +335,11 @@
           <p id="mariadb-empty" hidden>No features match these filters.</p>
           <noscript><p>Enable JavaScript to search the feature matrix.</p></noscript>
         </details>
-        <h2 id="failing">Failing · 1</h2>
-        <div class="table-wrap">
-          <table class="inventory">
-            <thead>
-              <tr>
-                <th scope="col">Group</th>
-                <th scope="col">Checks</th>
-                <th scope="col">Cause</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Binary log</th>
-                <td data-label="Checks"><code>mariadb_rpl_extract_rows()</code></td>
-                <td data-label="Cause">
-                  The &lt;mysql.h&gt; of Ziran’s module does not have this function.
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <h2 id="untested">Untested · 1</h2>
-        <div class="table-wrap">
-          <table class="inventory">
-            <thead>
-              <tr>
-                <th scope="col">Group</th>
-                <th scope="col">Checks</th>
-                <th scope="col">Cause</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Client API</th>
-                <td data-label="Checks"><code>mariadb_convert_string()</code></td>
-                <td data-label="Cause">
-                  Deprecated. MariaDB&#x27;s standard library always returns an error,
-                  and so does Ziran&#x27;s own client.
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
         <h2>Reproduce locally</h2>
         <pre><code>python3 tests/coverage/databases/inventory.py
 python3 tests/coverage/databases/client.py
 python3 -B modules/sqlite/build-linux.py
+python3 -B modules/sqlite/build-linux.py --debug
 python3 -B modules/duckdb/build-linux.py
 python3 -B modules/libpq/build-linux.py --server
 python3 -B modules/mysql/tests/download.py
@@ -423,19 +366,14 @@ python3 -B website/scripts/site_databases.py</code></pre>
             "features": 106
           },
           "shards": {
-            "features": ["/assets/coverage/mariadb/features-0.json?v=77ee972777d8d6fb"],
-            "results": ["/assets/coverage/mariadb/results-0.json?v=87e239677afd1aab"]
+            "features": ["/assets/coverage/mariadb/features-0.json?v=7077af4d3b9f6142"],
+            "results": ["/assets/coverage/mariadb/results-0.json?v=2e29dc303c2de045"]
           }
         },
         "measurements": {
           "mariadb": {}
         },
-        "groups": {
-          "single": {
-            "title": "with one registered case",
-            "indices": [13]
-          }
-        }
+        "groups": {}
       }
     </script>
   </body>

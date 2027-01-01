@@ -70,6 +70,9 @@ class CoverageCatalog(unittest.TestCase):
         text = ' '.join(re.sub(r'<[^>]+>', ' ', page.split('id="snapshot-data"')[0]).split())
         for status, title in (('fail', 'Failing'), ('untested', 'Untested')):
             rows = [row for row in suite['features'] if row['status'] == status]
+            if not rows:
+                self.assertNotIn(f'{title} · ', text)
+                continue
             self.assertIn(f'{title} · {len(rows)} ', text)
             listed = text.split(f'{title} · {len(rows)} ')[1]
             for row in rows:
@@ -95,9 +98,14 @@ class CoverageCatalog(unittest.TestCase):
         row = next(row for row in suite['features'] if row['id'] == 'sqlite3_bind_null')
         self.assertEqual((row['status'], row['cases']), ('untested', []))
         self.assertIn('It links, but no test program calls it.', ''.join(db.open_checks(suite)))
-        failed = next(row['id'] for row in sql['features'] if row['status'] == 'fail')
+        failed = sql['features'][0]
+        failed.update(status='fail', reason='The test broke this check.')
+        suite = db.sqlite_suite(sql, complete)
+        row = next(row for row in suite['features'] if row['id'] == failed['id'])
+        self.assertEqual(row['status'], 'fail')
+        self.assertIn('The test broke this check.', ''.join(db.open_checks(suite)))
         with self.assertRaisesRegex(ValueError, 'without extensions'):
-            db.sqlite_suite(dict(sql, without_extensions={failed: 'error'}), complete)
+            db.sqlite_suite(dict(sql, without_extensions={failed['id']: 'error'}), complete)
 
     def test_links_to_former_database_reports(self):
         script = """
