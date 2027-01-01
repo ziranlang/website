@@ -82,8 +82,8 @@ def content(report, scorecard, explorer):
                        'putpmsg security stty tuxcall ulimit vserver'.split())
         slots = sum(row['status'] == 'untested' and row['name'] in reserved for row in report['results'])
         dispatch = (f'<p><strong>Syscall dispatch passed for all {report["total"]:,} entries (100%).</strong> '
-                    'The guest checks which syscall number reaches the kernel from each executor. '
-                    'It compares named and numeric calls separately for probe returns. '
+                    'A test app checks which syscall number reaches the kernel, in the interpreter and as a native program. '
+                    'It compares named and numeric calls separately for test results. '
                     'The behavior score requires an independent operation for each entry. '
                     'Retired syscall numbers stay in the inventory.</p>')
         if slots:

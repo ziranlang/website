@@ -4,15 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="C API build checks" />
+    <meta name="description" content="C functions that compile and link" />
     <link rel="canonical" href="https://ziran.run/coverage/postgresql" />
     <link rel="icon" href="../assets/logo-capybara.png" type="image/png" />
     <title>PostgreSQL coverage · Ziran</title>
     <script src="../assets/header.js?v=454920813960"></script>
     <link rel="stylesheet" href="../assets/header.css?v=4228c33edbd0" />
-    <link rel="stylesheet" href="../assets/coverage.css?v=bed2cb050e1c" />
+    <link rel="stylesheet" href="../assets/coverage.css?v=5f5d25204f1a" />
     <link rel="stylesheet" href="../assets/behavior.css?v=413417faa512" />
-    <script defer src="../assets/coverage.js?v=76910c3e56d4"></script>
+    <script defer src="../assets/coverage.js?v=e2b2b597bdca"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -141,6 +141,8 @@
         <a href="/coverage/x-charts">MUI X Charts</a>
         <a href="/coverage/html">HTML</a>
         <a href="/coverage/css">CSS</a>
+        <a href="/coverage/glsl">GLSL</a>
+        <a href="/coverage/wgsl">WGSL</a>
         <a href="/coverage/c">C99</a>
         <a href="/coverage/javascript">JavaScript</a>
         <a href="/coverage/typescript">TypeScript</a>
@@ -161,11 +163,14 @@
         <div class="suite-overview">
           <div>
             <h1>PostgreSQL</h1>
-            <p><strong>204 / 205 passed</strong> · C API build checks · 2026-12-30</p>
             <p>
-              This report checks whether a ZX application can include &lt;libpq-fe.h&gt;
-              and link each function in the list of libpq 17.4. It does not execute
-              calls or verify their signatures.
+              <strong>204 / 205 passed</strong> · C functions that compile and link ·
+              2027-01-01
+            </p>
+            <p>
+              These checks show whether an app can include &lt;libpq-fe.h&gt; and link
+              each function in the list of libpq 17.4. They do not run the functions or
+              check their parameters. Tested on Linux.
             </p>
             <nav class="report-links">
               <a href="/coverage?category=Databases">Databases</a>
@@ -174,7 +179,7 @@
                 >libpq 17.4 reference</a
               ><a
                 href="/coverage/database-calls?category=PostgreSQL#database-calls-features"
-                >204 of 205 called on ZX</a
+                >204 of 205 called by test programs</a
               >
             </nav>
           </div>
@@ -366,6 +371,7 @@
           data-suite="postgresql"
         >
           <summary>Explore all 205 PostgreSQL entries</summary>
+
           <div class="toolbar">
             <label
               >Find a feature<input
@@ -473,7 +479,7 @@ python3 -B website/scripts/site_databases.py</code></pre>
     <script type="application/json" id="snapshot-data">
       {
         "postgresql": {
-          "utc": "2026-12-30",
+          "utc": "2027-01-01",
           "source_sha256": "859f8735a7105202f9aec9c5c394d00ad144f9236245fcf5ff294171626f61ca",
           "categories": [
             "COPY",
@@ -496,10 +502,32 @@ python3 -B website/scripts/site_databases.py</code></pre>
             "features": [
               "/assets/coverage/postgresql/features-0.json?v=9f654957dd0501be"
             ],
-            "results": ["/assets/coverage/postgresql/results-0.json?v=8b682958f7e809db"]
+            "results": ["/assets/coverage/postgresql/results-0.json?v=81d73c8e0f4ad9bb"]
           }
         },
-        "groups": {}
+        "measurements": {
+          "postgresql": {}
+        },
+        "groups": {
+          "single": {
+            "title": "with one registered case",
+            "indices": [
+              0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+              21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38,
+              39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56,
+              57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74,
+              75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92,
+              93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108,
+              109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123,
+              124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138,
+              139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153,
+              154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168,
+              169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183,
+              184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198,
+              199, 201, 202, 203, 204
+            ]
+          }
+        }
       }
     </script>
   </body>

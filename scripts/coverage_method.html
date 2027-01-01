@@ -7,10 +7,10 @@
   </p>
   <h2>Compatibility and C99 modules</h2>
   <p>
-    A passing example shows what the recorded runtime did for that input. A legacy
-    runtime can supply the behavior. Even a pass on the portable interpreter leaves
-    frontend lowering and C99 module ownership unverified. To establish those, inspect
-    the generated ZX image and verify which adapter and module executed. The
+    A passing example shows what Ziran did for that input when it was measured. Older
+    code in the runtime can supply the behavior, so a pass does not show that a portable
+    C99 module provides it. To find out, inspect the <code>.zx</code> file and check which
+    modules ran. The
     <a href="/modules">module inventory</a> lists implementations separately.
   </p>
   <p>
@@ -41,7 +41,7 @@
   </p>
   <p>
     The <a href="/coverage/javascript">JavaScript report</a> counts all Test262
-    files plus ECMA-262, ESNext and DOM APIs. Files outside the adapter stay untested. Open a case to compare the SameValue assertion counts from ZX, native and
+    files plus ECMA-262, ESNext and DOM APIs. Files that the test program cannot run stay untested. Open a case to compare the SameValue assertion counts from ZX, native and
     portable web. The inventory counts a file as passing only when all three agree with
     the reference. Files without a usable reference remain unresolved even if all three
     backends completed the assertions. Unsampled files remain untested. The
@@ -112,7 +112,7 @@
   </p>
   <p>
     The <a href="/coverage/linux">Linux report</a> counts each syscall once per x86 ABI.
-    The guest verifies dispatch separately from behavior. Only operations that pass
+    A test app checks separately which call number reaches the kernel. Only operations that pass
     their assertions on both ZX and native execution contribute to the behavior score.
     The inventory retains reserved numbers.
   </p>

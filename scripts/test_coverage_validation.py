@@ -386,10 +386,12 @@ class CoverageEvidenceTest(unittest.TestCase):
                     self.assertEqual(inventory.keys(), site.site_databases.inventory.SOURCES.keys())
                     calls = set()
                     for key, client in inventory.items():
-                        suite = site.read_snapshot(key)[key]
+                        report = 'sqlite' if key == site.site_databases.SQLITE else key
+                        suite = site.read_snapshot(report)[report]
                         site.site_assembly.validate(suite)
                         ids = [fn for fn, _ in client['functions']]
-                        self.assertCountEqual([f['id'] for f in suite['features']], ids)
+                        self.assertCountEqual([f['id'] for f in suite['features']
+                                               if f.get('part', 'C API') == 'C API'], ids)
                         self.assertEqual(suite['source_sha256'], client['sha256'])
                         calls.update(f'{key}/{fn}' for fn in ids)
                     suite = site.read_snapshot('database-calls')['database-calls']

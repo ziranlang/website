@@ -4,15 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="C functions exercised on ZX" />
+    <meta name="description" content="C functions called by test programs" />
     <link rel="canonical" href="https://ziran.run/coverage/database-calls" />
     <link rel="icon" href="../assets/logo-capybara.png" type="image/png" />
     <title>Database client calls coverage · Ziran</title>
     <script src="../assets/header.js?v=454920813960"></script>
     <link rel="stylesheet" href="../assets/header.css?v=4228c33edbd0" />
-    <link rel="stylesheet" href="../assets/coverage.css?v=bed2cb050e1c" />
+    <link rel="stylesheet" href="../assets/coverage.css?v=5f5d25204f1a" />
     <link rel="stylesheet" href="../assets/behavior.css?v=413417faa512" />
-    <script defer src="../assets/coverage.js?v=76910c3e56d4"></script>
+    <script defer src="../assets/coverage.js?v=e2b2b597bdca"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -141,6 +141,8 @@
         <a href="/coverage/x-charts">MUI X Charts</a>
         <a href="/coverage/html">HTML</a>
         <a href="/coverage/css">CSS</a>
+        <a href="/coverage/glsl">GLSL</a>
+        <a href="/coverage/wgsl">WGSL</a>
         <a href="/coverage/c">C99</a>
         <a href="/coverage/javascript">JavaScript</a>
         <a href="/coverage/typescript">TypeScript</a>
@@ -162,31 +164,30 @@
           <div>
             <h1>Database client calls</h1>
             <p>
-              <strong>1,185 / 1,205 passed</strong> · C functions exercised on ZX ·
-              2026-12-30
+              <strong>1,185 / 1,205 passed</strong> · C functions called by test
+              programs · 2027-01-01
             </p>
             <p>
-              SQLite calls use the extended Linux build with column metadata. DuckDB
-              result readers on ZX cover error handling and cleanup. Successful SQL
-              queries use the native provider. PostgreSQL programs use a private server
-              with TLS and Kerberos. MySQL and MariaDB programs use Ziran’s own client
-              and private servers with TLS. A pass means a test client directly called
-              this function and exited successfully. Functions without a recorded call
-              are untested here, including unavailable functions. The table below names
-              the functions that cannot apply to this library or to ZX, with the reason.
-              See each database’s build report for missing symbols. These tests do not
-              establish full API or server compatibility.
+              SQLite programs use the library that Ziran’s SQLite module builds. One
+              DuckDB program checks errors and cleanup. The others run queries.
+              PostgreSQL programs use a private server with TLS and Kerberos. MySQL and
+              MariaDB programs use Ziran’s own client and private servers with TLS. A
+              pass means a test client directly called this function and exited
+              successfully. Functions without a recorded call are untested here,
+              including unavailable functions. The table below names the functions that
+              cannot apply to this library or to Ziran, with the reason. See the report
+              of each database for functions that do not link. Tested on Linux. These
+              tests do not show full API or server compatibility.
             </p>
             <nav class="report-links">
               <a href="/coverage?category=Databases">Databases</a>
               <a
                 href="https://git.waozi.xyz/ziran/ziran/src/branch/master/tests/coverage/databases"
                 >C client tests reference</a
-              ><a href="/coverage/sqlite-c">SQLite C API builds</a
-              ><a href="/coverage/postgresql">PostgreSQL builds</a
-              ><a href="/coverage/mysql">MySQL builds</a
-              ><a href="/coverage/mariadb">MariaDB builds</a
-              ><a href="/coverage/duckdb">DuckDB builds</a>
+              ><a href="/coverage/sqlite">SQLite</a
+              ><a href="/coverage/postgresql">PostgreSQL</a
+              ><a href="/coverage/mysql">MySQL</a><a href="/coverage/mariadb">MariaDB</a
+              ><a href="/coverage/duckdb">DuckDB</a>
             </nav>
           </div>
           <svg
@@ -315,6 +316,7 @@
           data-suite="database-calls"
         >
           <summary>Explore all 1,205 Database client calls entries</summary>
+
           <div class="toolbar">
             <label
               >Find a feature<input
@@ -394,9 +396,7 @@
                   <code>sqlite3_win32_set_directory8</code>,
                   <code>sqlite3_win32_set_directory16</code>
                 </td>
-                <td data-label="Reason">
-                  Windows only. The pinned Linux library does not contain it.
-                </td>
+                <td data-label="Reason">Only in SQLite for Windows.</td>
               </tr>
               <tr>
                 <th scope="row">SQLite C API</th>
@@ -411,10 +411,7 @@
                 <td data-label="Functions">
                   <code>sqlite3_mutex_held</code>, <code>sqlite3_mutex_notheld</code>
                 </td>
-                <td data-label="Reason">
-                  Only in SQLite builds with SQLITE_DEBUG. The pinned release library
-                  does not contain it.
-                </td>
+                <td data-label="Reason">Only in SQLite builds for debugging.</td>
               </tr>
               <tr>
                 <th scope="row">SQLite C API</th>
@@ -437,8 +434,8 @@
                 <th scope="row">MySQL</th>
                 <td data-label="Functions"><code>mysql_debug</code></td>
                 <td data-label="Reason">
-                  Writes a trace only in debug builds of the library. The pinned release
-                  library does nothing.
+                  Writes a trace only in debug builds of the library. In release builds
+                  it does nothing.
                 </td>
               </tr>
               <tr>
@@ -490,21 +487,90 @@ python3 -B website/scripts/site_databases.py</code></pre>
     <script type="application/json" id="snapshot-data">
       {
         "database-calls": {
-          "utc": "2026-12-30",
+          "utc": "2027-01-01",
           "categories": ["DuckDB", "MariaDB", "MySQL", "PostgreSQL", "SQLite C API"],
           "summary": {
             "features": 1205
           },
           "shards": {
             "features": [
-              "/assets/coverage/database-calls/features-0.json?v=5228fcf3a27a4166"
+              "/assets/coverage/database-calls/features-0.json?v=3ec34dcdd5cfae27"
             ],
             "results": [
-              "/assets/coverage/database-calls/results-0.json?v=6a70f49bd4bd91d9"
+              "/assets/coverage/database-calls/results-0.json?v=65c0909b2e448bce"
             ]
           }
         },
-        "groups": {}
+        "measurements": {
+          "database-calls": {}
+        },
+        "groups": {
+          "single": {
+            "title": "with one registered case",
+            "indices": [
+              1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 19, 21, 22, 23,
+              24, 25, 26, 29, 30, 32, 33, 34, 35, 36, 37, 39, 40, 41, 42, 43, 44, 46,
+              47, 48, 49, 50, 52, 53, 54, 55, 56, 57, 58, 60, 61, 63, 64, 65, 66, 67,
+              68, 69, 70, 71, 72, 73, 75, 76, 77, 78, 79, 80, 81, 82, 85, 86, 87, 88,
+              89, 90, 91, 92, 93, 94, 95, 96, 98, 99, 100, 102, 103, 105, 112, 113, 114,
+              115, 116, 117, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130,
+              131, 133, 135, 136, 138, 139, 140, 141, 143, 145, 146, 147, 149, 151, 152,
+              155, 156, 157, 160, 161, 162, 163, 164, 165, 166, 167, 168, 170, 171, 173,
+              174, 175, 176, 177, 178, 179, 180, 181, 184, 185, 186, 188, 189, 190, 191,
+              192, 193, 194, 195, 196, 197, 198, 200, 201, 202, 203, 204, 206, 207, 208,
+              209, 210, 211, 212, 213, 214, 216, 217, 219, 220, 221, 222, 223, 224, 225,
+              226, 227, 228, 230, 233, 235, 236, 237, 238, 240, 241, 243, 244, 246, 247,
+              248, 249, 250, 251, 252, 253, 254, 257, 260, 261, 262, 264, 265, 266, 267,
+              272, 275, 276, 277, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290,
+              291, 292, 293, 294, 296, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309,
+              310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324,
+              325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339,
+              340, 341, 342, 343, 344, 345, 346, 347, 348, 351, 352, 353, 354, 355, 356,
+              357, 358, 359, 360, 361, 363, 364, 365, 369, 370, 371, 373, 374, 375, 376,
+              377, 380, 382, 383, 384, 385, 387, 388, 389, 390, 391, 392, 394, 395, 396,
+              397, 398, 399, 402, 403, 406, 407, 409, 412, 413, 419, 420, 423, 424, 427,
+              428, 429, 431, 432, 433, 434, 435, 437, 438, 439, 442, 443, 445, 448, 449,
+              450, 451, 453, 454, 455, 456, 457, 458, 459, 462, 463, 464, 465, 466, 468,
+              469, 472, 473, 474, 482, 483, 484, 485, 486, 487, 488, 490, 491, 492, 493,
+              495, 496, 498, 499, 501, 502, 503, 504, 505, 509, 510, 511, 512, 514, 516,
+              517, 518, 519, 520, 521, 522, 523, 524, 525, 526, 527, 528, 529, 530, 531,
+              532, 533, 534, 535, 536, 537, 538, 539, 540, 541, 542, 543, 544, 546, 547,
+              548, 550, 551, 552, 553, 554, 559, 560, 561, 562, 563, 564, 566, 567, 569,
+              570, 572, 576, 579, 585, 588, 590, 591, 592, 598, 599, 600, 601, 605, 606,
+              607, 608, 609, 614, 620, 621, 623, 625, 629, 630, 631, 633, 634, 635, 636,
+              637, 638, 639, 640, 641, 643, 644, 645, 647, 648, 650, 652, 653, 654, 657,
+              658, 659, 661, 664, 665, 666, 667, 668, 670, 671, 672, 673, 675, 677, 678,
+              679, 680, 682, 684, 685, 687, 688, 689, 691, 692, 693, 695, 696, 697, 698,
+              699, 700, 701, 702, 703, 705, 706, 707, 708, 709, 710, 711, 712, 713, 714,
+              715, 716, 717, 718, 719, 720, 721, 722, 723, 724, 725, 726, 727, 729, 730,
+              731, 732, 733, 734, 735, 736, 737, 738, 739, 740, 741, 742, 743, 744, 745,
+              746, 747, 749, 750, 751, 752, 753, 754, 755, 756, 757, 758, 759, 760, 761,
+              762, 763, 764, 765, 766, 767, 768, 769, 770, 771, 772, 773, 774, 775, 776,
+              777, 778, 779, 780, 781, 782, 783, 784, 785, 786, 787, 788, 789, 790, 791,
+              792, 793, 794, 795, 796, 798, 808, 809, 810, 811, 812, 813, 814, 815, 816,
+              817, 818, 819, 820, 821, 822, 823, 824, 825, 826, 827, 828, 829, 830, 831,
+              832, 833, 834, 835, 836, 837, 838, 839, 840, 841, 842, 843, 844, 845, 847,
+              849, 850, 851, 852, 853, 854, 855, 856, 857, 858, 859, 860, 861, 862, 863,
+              864, 865, 866, 868, 869, 870, 871, 872, 873, 874, 875, 876, 877, 878, 879,
+              880, 881, 882, 883, 884, 886, 896, 900, 904, 908, 909, 910, 911, 912, 914,
+              916, 917, 919, 921, 922, 923, 924, 925, 928, 929, 933, 938, 939, 940, 941,
+              942, 943, 944, 945, 946, 947, 948, 949, 950, 951, 952, 953, 954, 955, 956,
+              957, 958, 962, 966, 970, 971, 973, 975, 976, 983, 984, 987, 988, 989, 990,
+              993, 995, 996, 997, 998, 999, 1000, 1001, 1002, 1004, 1006, 1007, 1008,
+              1009, 1010, 1011, 1012, 1013, 1014, 1015, 1016, 1017, 1018, 1019, 1020,
+              1021, 1022, 1023, 1024, 1025, 1026, 1028, 1029, 1030, 1031, 1032, 1034,
+              1035, 1036, 1037, 1038, 1039, 1040, 1041, 1042, 1043, 1044, 1046, 1047,
+              1048, 1049, 1050, 1051, 1052, 1054, 1055, 1056, 1057, 1058, 1059, 1060,
+              1061, 1062, 1063, 1064, 1065, 1066, 1067, 1068, 1069, 1070, 1073, 1076,
+              1078, 1079, 1080, 1081, 1084, 1085, 1086, 1087, 1088, 1089, 1090, 1091,
+              1093, 1095, 1096, 1097, 1098, 1099, 1100, 1101, 1102, 1104, 1105, 1106,
+              1107, 1108, 1109, 1110, 1111, 1113, 1114, 1115, 1116, 1117, 1118, 1119,
+              1136, 1138, 1139, 1140, 1141, 1146, 1148, 1149, 1150, 1151, 1152, 1153,
+              1154, 1155, 1156, 1157, 1158, 1159, 1160, 1161, 1162, 1163, 1164, 1165,
+              1166, 1167, 1168, 1169, 1172, 1173, 1199
+            ]
+          }
+        }
       }
     </script>
   </body>

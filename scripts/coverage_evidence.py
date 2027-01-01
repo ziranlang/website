@@ -108,6 +108,10 @@ def gpu_groups(features):
     return {key: group for key, group in groups.items() if group['indices']}
 
 
+def slug(part):
+    return part.lower().replace(' ', '-')
+
+
 def groups(name, suite, measured):
     groups = {}
     features = suite['features']
@@ -139,6 +143,9 @@ def groups(name, suite, measured):
         select('zero', 'with zero reference assertions', lambda f: f['id'] in no_assertion)
         select('unsampled', 'unsampled files', lambda f: f['id'].startswith('test/') and f['category'] != 'Outside adapter'
                and f['status'] == 'untested' and f['id'] not in unresolved)
+    elif any('part' in f for f in features):
+        for part in dict.fromkeys(f['part'] for f in features):
+            select(slug(part), part, lambda f: f['part'] == part)
     else:
         select('single', 'with one registered case', lambda f: len(f['cases']) == 1)
     if 'comparison' in measured:
@@ -253,7 +260,8 @@ def provenance(suite, measured):
             raise ValueError(f'Inconsistent frozen evidence for {suite["name"]}')
     tools = ' · '.join(f'{key.title()} <code>{artifacts[key][:12]}</code>' if key in artifacts
                        else f'{key.title()} hash unavailable' for key in ('compiler', 'runner'))
-    description = 'These checks measure behavior. Portable adapter support is unverified.'
+    description = ('These checks measure behavior. They do not show whether it comes from Ziran’s portable modules '
+                   'or from older code in the runtime.')
     if suite['name'] == 'pdf':
         # A feature can have both dictionary and page probes. Count each passing
         # feature once, including in older reports that predate the split totals.
@@ -270,7 +278,7 @@ def provenance(suite, measured):
         eligible, excluded = corpus_counts(suite)
         total = eligible + excluded
         scope = (f'<p><strong>Test262 · {total:,} JavaScript files</strong><br>'
-                 f'{excluded:,} of {total:,} outside the adapter · {eligible:,} eligible for comparison · '
+                 f'{excluded:,} of {total:,} that the test program cannot run · {eligible:,} eligible for comparison · '
                  f'{suite["sampling"]["selected"]:,} selected. All files and API entries count.</p>')
     if suite['name'] == 'typescript':
         scope = '<p>The <a href="/coverage/behavior">diagnostic chart</a> uses a separate saved run.</p>'

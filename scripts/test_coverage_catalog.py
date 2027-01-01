@@ -49,20 +49,90 @@ def inline_counts(card):
 
 
 class CoverageCatalog(unittest.TestCase):
-    def test_sqlite_profiles_keep_the_same_base_probes(self):
-        base = site.read_snapshot('sqlite')['sqlite']
-        extended = site.read_snapshot('sqlite-extensions')['sqlite-extensions']
-        common = [row['id'] for row in base['features']]
-        self.assertEqual(common, [row['id'] for row in extended['features'][:len(common)]])
-        extra = extended['features'][len(common):]
-        self.assertTrue({'highlight', 'rtreecheck', 'geopoly_area'} <= {f['name'] for f in extra})
-        self.assertTrue(all(f['cases'] and f['status'] != 'untested' for f in extra))
+    def test_sqlite_counts_every_check_once_in_one_report(self):
+        db = site.site_databases
+        suite = site.read_snapshot('sqlite')['sqlite']
+        sql = json.loads((db.DATA / 'sqlite/results.json').read_bytes())
+        functions = json.loads((db.DATA / 'client.json').read_bytes())[db.SQLITE]['functions']
+        parts = {part: [row for row in suite['features'] if row['part'] == part] for part in db.SQLITE_PARTS}
+        self.assertEqual([row for part, rows in parts.items() if part != 'C API' for row in rows],
+                         [row for part in parts for row in sql['features'] if row['part'] == part])
+        self.assertEqual({row['id']: row['status'] for row in parts['C API']},
+                         {name: row['status'] for name, row in functions.items()})
+        self.assertEqual(len(suite['features']), len(sql['features']) + len(functions))
+        self.assertEqual(len({row['id'] for row in suite['features']}), len(suite['features']))
+        self.assertTrue({'highlight', 'rtreecheck', 'geopoly_area'} <= {row['name'] for row in parts['Extensions']})
+        # A C function needs a build and at least one recorded call.
+        for row in parts['C API']:
+            if row['status'] == 'pass':
+                self.assertGreater(len(row['cases']), 1, row['id'])
+        page = unescape((site.SITE / 'coverage/sqlite.html').read_text())
+        text = ' '.join(re.sub(r'<[^>]+>', ' ', page.split('id="snapshot-data"')[0]).split())
+        for status, title in (('fail', 'Failing'), ('untested', 'Untested')):
+            rows = [row for row in suite['features'] if row['status'] == status]
+            self.assertIn(f'{title} · {len(rows)} ', text)
+            listed = text.split(f'{title} · {len(rows)} ')[1]
+            for row in rows:
+                self.assertIn(row['name'], listed)
+                self.assertIn(row['reason'], listed)
+        for name in ('sqlite-c', 'sqlite-extensions'):
+            self.assertNotIn(name, site.saved_cards())
+            self.assertFalse((site.SITE / 'coverage' / (name + '.html')).exists())
+            self.assertIn(f'id="{name}-features"', page)
+
+    def test_sqlite_rejects_missing_evidence(self):
+        db = site.site_databases
+        data = json.loads((db.DATA / 'inventory.json').read_bytes())
+        clients = json.loads((db.DATA / 'client.json').read_bytes())
+        calls = json.loads((db.DATA / 'calls.json').read_bytes())
+        build = db.client_suite(db.SQLITE, data[db.SQLITE], clients[db.SQLITE], 'https://sqlite.org/')
+        for tests in calls['clients'][db.SQLITE].values():
+            tests['calls'] = [name for name in tests['calls'] if name != 'sqlite3_bind_null']
+        sql = db.sqlite()
+        suite = db.sqlite_suite(sql, build, db.execution_suite(data, clients, calls))
+        site.site_assembly.validate(suite)
+        row = next(row for row in suite['features'] if row['id'] == 'sqlite3_bind_null')
+        self.assertEqual((row['status'], row['cases']), ('untested', []))
+        self.assertIn('It links, but no test program calls it.', db.open_checks(suite))
+        failed = next(row['id'] for row in sql['features'] if row['status'] == 'fail')
+        with self.assertRaisesRegex(ValueError, 'without extensions'):
+            db.sqlite_suite(dict(sql, without_extensions={failed: 'error'}), build, suite)
+
+    def test_links_to_former_sqlite_reports(self):
+        script = """
+            import { readFileSync } from "node:fs";
+            const source = readFileSync(process.argv[1]).toString("base64");
+            const worker = (await import(`data:text/javascript;base64,${source}`)).default;
+            for (const path of process.argv.slice(2)) {
+              const response = await worker.fetch(new Request("https://ziran.run" + path),
+                { ASSETS: { fetch: () => new Response("page") } });
+              console.log(response.status, response.headers.get("location"));
+            }"""
+        paths = {'/coverage/sqlite-c': '301 https://ziran.run/coverage/sqlite?depth=c-api',
+                 '/coverage/sqlite-c.html?category=Parameters&state=pass':
+                     '301 https://ziran.run/coverage/sqlite?category=Parameters&state=pass&depth=c-api',
+                 '/coverage/sqlite-extensions/?state=fail': '301 https://ziran.run/coverage/sqlite?state=fail',
+                 '/coverage/sqlite': '200 null'}
+        output = site.subprocess.check_output(
+            ['node', '--input-type=module', '-e', script, site.SITE / '_worker.js', *paths], text=True)
+        self.assertEqual(output.splitlines(), list(paths.values()))
+
+    def test_visitors_see_no_internal_names_for_the_tests(self):
+        pages = [site.SITE / 'coverage.html', *(site.SITE / 'coverage').glob('*.html')]
+        for page in pages:
+            text = page.read_text().split('id="snapshot-data"')[0]
+            # Keep descriptions and search words, drop sources, commands and links.
+            text = re.sub(r'<(code|pre)\b.*?</\1\s*>|(?:href|value)="[^"]*"|<li>\s*<a.*?</a\s*>', ' ', text, flags=re.S)
+            text = ' '.join(text.split())
+            with self.subTest(page=page.name):
+                self.assertNotRegex(text, r'(?i)zx (?:native )?adapter|portable adapter|outside (?:the )?adapter'
+                                          r'|build checks|(?:portable|the) guest\b|exercised on ZX|called on ZX')
 
     def test_database_reports_preserve_export_inventories(self):
         db = site.site_databases
         inventory = json.loads((db.DATA / 'inventory.json').read_bytes())
         clients = json.loads((db.DATA / 'client.json').read_bytes())
-        examples = {'sqlite-c': ('sqlite3_bind_parameter_count', 'Parameters'),
+        examples = {'sqlite': ('sqlite3_bind_parameter_count', 'Parameters'),
                     'postgresql': ('PQgetvalue', 'Results and fields'),
                     'mysql': ('mysql_stmt_execute', 'Prepared statements'),
                     'mariadb': ('mariadb_rpl_fetch', 'Binary log'),
@@ -72,16 +142,22 @@ class CoverageCatalog(unittest.TestCase):
                 suite = site.read_snapshot(key)[key]
                 site.site_assembly.validate(suite)
                 rows = {row['id']: row for row in suite['features']}
-                self.assertCountEqual(rows, [name for name, _ in inventory[key]['functions']])
+                source = key
+                if key == 'sqlite':
+                    source = db.SQLITE
+                    rows = {name: row for name, row in rows.items() if row['part'] == 'C API'}
+                self.assertCountEqual(rows, [name for name, _ in inventory[source]['functions']])
                 self.assertEqual(rows[symbol]['category'], group)
                 self.assertEqual({name: row['status'] for name, row in rows.items()},
-                                 {name: case['status'] for name, case in clients[key]['functions'].items()})
+                                 {name: case['status'] for name, case in clients[source]['functions'].items()})
 
     def test_database_build_reports_link_to_matching_client_evidence(self):
         root = site.SITE / 'coverage'
         calls = site.read_snapshot('database-calls')['database-calls']['features']
         overview = (root / 'database-calls.html').read_text()
-        for key, (title, *_) in site.site_databases.inventory.SOURCES.items():
+        self.assertIn('href="/coverage/sqlite"', overview)
+        for key in site.site_databases.CLIENTS:
+            title = site.site_databases.inventory.SOURCES[key][0]
             with self.subTest(database=key):
                 self.assertIn(f'href="/coverage/{key}"', overview)
                 page = (root / (key + '.html')).read_text()
@@ -95,7 +171,7 @@ class CoverageCatalog(unittest.TestCase):
                 self.assertEqual({r['id'] for r in rows},
                                  {key + '/' + f['id'] for f in site.read_snapshot(key)[key]['features']})
                 observed = sum(r['status'] == 'pass' for r in rows)
-                self.assertEqual(' '.join(label.split()), f'{observed} of {len(rows)} called on ZX')
+                self.assertEqual(' '.join(label.split()), f'{observed} of {len(rows)} called by test programs')
 
     def test_database_examples(self):
         cards = site.saved_cards()

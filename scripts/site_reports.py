@@ -54,7 +54,7 @@ SUITES = {
     "json": ("JSON", "RFC 8259 grammar", "Every named RFC 8259 ABNF rule remains in the inventory. Cases compare accepted and rejected texts and generated values with Node JSON.parse and JSON.stringify. TypeScript, JavaScript, Lua, Python, Java and C call the same portable C99 parser API on the ZX interpreter, portable JavaScript runtime and compiled native runner. A program runs on the C/Wasm web runtime instead of the JavaScript one when a web build picks it, as for Lua and Python. These grammar cases do not establish every prose requirement or each language's standard-library JSON API."),
     "xml": ("XML", "XML 1.0 grammar", "The inventory covers all 85 XML 1.0 Fifth Edition grammar productions, including six historical character rules. TypeScript, JavaScript, Lua, Python, Java and C use the native DOM host. Document cases compare rejection, root name, namespace, text and selected attributes with Chromium DOMParser. Expat supplies the reference for DTD syntax and entity replacement. In-memory external subsets and parsed entities compare acceptance and rejection only. The suite does not load external URLs or measure DTD validity, schemas or other runtimes."),
     "c": ("C99", "C99 language","C99 TC3 section inventory: every leaf section of clauses 5 (environment), 6 (language) and 7 (library), plus Annex B functions, macros, types and constants. Programs run first with the system C99 compiler. Ziran then checks diagnostics or runs the same program on the ZX interpreter, native executable and portable JavaScript interpreter. Unsupported libraries remain in the inventory. Section coverage does not establish full C99 conformance."),
-    "javascript": ("JavaScript", "Test262 and global APIs", "Every pinned Test262 file counts. Executable cases compare the reference assertion count with ZX, native and portable web. Scripts use function bodies and modules retain their relative imports. Async cases must signal completion. Syntax checks compare parser errors. Module resolution checks require a matching dependency or export error before evaluation. Neither counts as a runtime check. Files outside the adapter and unresolved comparisons remain untested. Separate JavaScript programs check ESNext and DOM behavior against Node or Chromium. Console cases compare ZX output streams with Node. This sample does not establish full ECMAScript conformance."),
+    "javascript": ("JavaScript", "Test262 and global APIs", "Every pinned Test262 file counts. Executable cases compare the reference assertion count with ZX, native and portable web. Scripts use function bodies and modules retain their relative imports. Async cases must signal completion. Syntax checks compare parser errors. Module resolution checks require a matching dependency or export error before evaluation. Neither counts as a runtime check. Files that the test program cannot run and unresolved comparisons remain untested. Separate JavaScript programs check ESNext and DOM behavior against Node or Chromium. Console cases compare ZX output streams with Node. This sample does not establish full ECMAScript conformance."),
     "typescript": ("TypeScript", "TypeScript language","The inventory counts syntax, ESNext and DOM declarations, and every pinned conformance file. Type-only successes leave runtime APIs untested. Diagnostic samples are separate. The pinned TypeScript checker validates syntax and library usage. Type checks compare valid and invalid programs. Executable cases also compare ZX, native and portable output with the reference."),
     "python": ("Python", "Python 3.13 compatibility", "This inventory combines 92 abstract grammar alternatives, public builtins and their members, standard library modules and members, Tkinter and ttk exports, and four selected packages. Each entry has equal weight. An untested entry earns no passing credit. A passing row means its listed examples matched CPython output. It makes no claim about untested methods or inputs. Tk examples use a private Linux display and run on the ZX interpreter and native executable. Other examples also run on the engine a web build picks for them: the portable JavaScript interpreter, or the C/Wasm runtime on a page in headless Chromium. An example that reads standard input always uses the portable interpreter. The compiler uses CPython to parse the source. Saved images run independently."),
     "pascalscript": ("Pascal Script", "Pascal Script tokens", "Each named token in the pinned RemObjects TPSPasToken declaration counts once, excluding the end-of-file sentinel. Hand-written programs exercise selected behaviors through both .ps and .script. Each assigned program must build and print the expected output from both source and the saved ZX image. One program may exercise several tokens. Unassigned tokens remain untested. This measures examples of language behavior, not full grammar or library compatibility."),
@@ -257,7 +257,6 @@ def reference_tag_anchor(name, href, version):
 
 
 C_CLIENT_EXAMPLES = {
-    'sqlite-c': 'https://git.waozi.xyz/ziran/sqlite/src/branch/master/tests/statement.c',
     'database-calls': 'https://git.waozi.xyz/ziran/ziran/src/branch/master/tests/coverage/databases/example.c',
 }
 
@@ -265,7 +264,7 @@ CORE_EXAMPLES = {
     **dict.fromkeys(('glsl', 'wgsl'), 'https://git.waozi.xyz/ziran/ziran/src/branch/master/examples/module-libraries/entries/graphics_shader'),
     **dict.fromkeys(site_assembly.MODES, '/core/asm'),
     **{name: f'https://git.waozi.xyz/ziran/ziran/src/branch/master/examples/module-libraries/entries/{module}_{module}'
-       for name, module in [('sqlite', 'sqlite'), ('sqlite-extensions', 'sqlite'), ('postgresql', 'libpq'), ('mysql', 'mysql'),
+       for name, module in [('sqlite', 'sqlite'), ('postgresql', 'libpq'), ('mysql', 'mysql'),
                             ('mariadb', 'mysql'), ('duckdb', 'duckdb')]},
     'txt': '/core/text',
     'tcpip': '/core/tcpip', 'ip': '/core/ip',
@@ -374,7 +373,9 @@ def saved_cards():
     catalog = {name: card for card, name in cards}
     if len(cards) != len(catalog):
         raise ValueError('Duplicate coverage card')
-    return catalog
+    # A report that became part of another one has no group any more.
+    grouped = {name for _, names in GROUPS.values() for name in names}
+    return {name: card for name, card in catalog.items() if name in grouped}
 
 
 def saved_catalog(names=GROUPS['languages'][1]):
@@ -575,7 +576,6 @@ def render(refresh_all=True, *, seed_history=False, inventories_only=False):
 def date_kept_pages(kept):
     """Date every page whose numbers are older than the current sources."""
     reports = {'tests/coverage/databases/sqlite/results.json': ['sqlite'],
-               'tests/coverage/databases/sqlite/extensions.json': ['sqlite-extensions'],
                'website/site/assets/numerics.json': site_numerics.INFO,
                'tests/coverage/dates/results.json': site_dates.TOTALS,
                'tests/benchmarks/coverage/windows.json': ['windows']}
@@ -1452,6 +1452,7 @@ def catalog_page(catalog):
         'text': ('document-apis',),
         'numbers': ('science',),
         'storage': ('core',),
+        'databases': ('sqlite-extensions-card', 'sqlite-c-card'),
     }
     groups = []
     for key, (label, names) in categories.items():
@@ -1468,8 +1469,8 @@ def catalog_page(catalog):
             f'  <div>\n    <p class="eyebrow">Ziran SDK</p>\n'
             f'    <h1>Compatibility coverage</h1>\n'
             f'    <p class="catalog-lead">Each language shows its measurement dates. See Details for the tested syntax and APIs. '
-            f'Legacy runtimes can pass these checks. Portable frontend and module support '
-            f'remains unverified. <a href="/coverage/method">How to read results</a></p>\n  </div>\n'
+            f'A pass shows that a feature works. It does not show whether portable modules or older code in the '
+            f'runtime provide it. <a href="/coverage/method">How to read results</a></p>\n  </div>\n'
             f'  <div class="catalog-panel">\n    <div class="catalog-stats">\n'
             f'      <div><strong>{entries}</strong><span>entries</span></div>\n'
             f'      <div><strong>{len(categories)}</strong><span>categories</span></div>\n'
@@ -1502,11 +1503,16 @@ def catalog_page(catalog):
 
 
 
-def explorer(name, suite, measured, *, label=None, units=None):
+# Visitors see these words instead of the group names in the saved inventories.
+CATEGORY_LABELS = {'Outside adapter': 'Not run by the test program'}
+
+
+def explorer(name, suite, measured, *, label=None, units=None, aliases=()):
     groups = evidence_ui.groups(name, suite, measured)
     depth_options = ''.join(f'<option value="{key}">{escape(group["title"][:1].upper() + group["title"][1:])} ({len(group["indices"]):,})</option>'
                             for key, group in groups.items())
-    depth = (f'<label>Case coverage<select id="{name}-depth"><option value="all">All cases</option>'
+    depth_label, every = ('Part', 'All parts') if any('part' in f for f in suite['features']) else ('Case coverage', 'All cases')
+    depth = (f'<label>{depth_label}<select id="{name}-depth"><option value="all">{every}</option>'
              f'{depth_options}</select></label>') if depth_options else ''
     outcomes = ''
     for key, counts in validation.backends(suite).items():
@@ -1542,9 +1548,12 @@ def explorer(name, suite, measured, *, label=None, units=None):
                     'Both count JavaScript library entries, including untested ones. Receiver-only checks verify '
                     'that calls reject an invalid receiver. They do not demonstrate rendering, compute or CPU execution. '
                     'Use Case result to filter by backend.</p>')
-    options = "".join(f"<option>{escape(c)}</option>" for c in suite["categories"])
+    options = "".join(f'<option value="{escape(c)}">{escape(CATEGORY_LABELS[c])}</option>' if c in CATEGORY_LABELS
+                      else f"<option>{escape(c)}</option>" for c in suite["categories"])
+    # Links to the explorer of a former report open this one.
+    anchors = "".join(f'<span id="{alias}" class="catalog-anchor" aria-hidden="true"></span>' for alias in aliases)
     return f'''<details id="{name}-features" class="feature-explorer" data-suite="{name}">
-      <summary>Explore all {suite['summary']['features']:,} {label} {units}</summary>
+      <summary>Explore all {suite['summary']['features']:,} {label} {units}</summary>{anchors}
       {gpu_note}
       <div class="toolbar">
         <label>Find a feature<input id="{name}-query" type="search" placeholder="Feature, definition or case ID" /></label>
@@ -1821,7 +1830,7 @@ def section(name, suite, measured, *, grammar=None, packages=None):
         for key, state in [('total', 'all'), ('passing', 'pass'), ('failing', 'fail'), ('untested', 'untested')]:
             value = evidence_ui.count(name, counts[key], state=state, category=category)
             cells += f'<td data-label="{key.title()}">{value}</td>'
-        heading = escape(category)
+        heading = escape(CATEGORY_LABELS.get(category, category))
         if category in docs:
             heading = f'<a data-module="{heading}" href="{escape(docs[category])}">{heading}</a>'
         rows.append(f'<tr><th scope="row">{heading}</th>{cells}</tr>')
@@ -1908,7 +1917,7 @@ def section(name, suite, measured, *, grammar=None, packages=None):
         excluded = [{**item, "url": item["url"].replace("/blob/", "/tree/")} for item in excluded]
     exclusion_rows = "".join(f'<li><a href="{escape(x["url"])}">{escape(x["name"])}</a>: {escape(x["reason"])}</li>' for x in excluded)
     excluded_count = sum(x.get("count", 1) for x in excluded)
-    exclusion_label = 'Outside the adapter, counted as untested' if name == 'javascript' else 'Reference exclusions'
+    exclusion_label = 'Files that the test program cannot run, counted as untested' if name == 'javascript' else 'Reference exclusions'
     exclusions = f'<details><summary>{exclusion_label} · {excluded_count:,}</summary><ul>{exclusion_rows}</ul></details>' if excluded else ""
     inputs = f'<details id="{name}-inputs"><summary>{label} inputs and source hashes</summary><ul class="evidence">{"".join(evidence)}</ul></details>' if evidence else ""
     sampling = ""
@@ -1918,9 +1927,9 @@ def section(name, suite, measured, *, grammar=None, packages=None):
                           if result["feature"].startswith("test/") and result["status"] != "unresolved")
         sampling = (f'<p>Seed {sample["seed"]} · {sample["selected"]:,} selected / '
                     f'{sample["eligible"]:,} eligible files · {sample["eligible"] - sample["selected"]:,} unsampled · '
-                    f'{sample["excluded_files"]:,} outside the adapter / {sample["eligible"] + sample["excluded_files"]:,} total Test262 JavaScript files. '
+                    f'{sample["excluded_files"]:,} that the test program cannot run / {sample["eligible"] + sample["excluded_files"]:,} total Test262 JavaScript files. '
                     f'{s.get("unresolved", 0)} selected cases have no usable reference and remain untested in the comparison inventory. '
-                    'Files outside the adapter remain untested. '
+                    'Files that the test program cannot run remain untested. '
                     f'V8 established the expected result for {engines[None] + engines["core-js"]:,} files, '
                     f'{engines["core-js"]:,} of them with core-js polyfills for declared proposals. '
                     f'JavaScriptCore established {engines["jsc"]:,} and engine262 {engines["engine262"]:,}.</p>')

@@ -14,7 +14,7 @@ INFO = {
                             'Strict nontransitional UTS #46 checks apply DNS length constraints in both directions. Native tests also check URL boundaries. The Python example exercises the ZX bindings.'),
     'wire': ('Internet messages', 'IETF', 'https://www.rfc-editor.org/rfc/rfc1035', 'Message codecs · six languages',
              'These examples compare bytes and decoded values. Session negotiation, live mail delivery, authenticated SSH and SFTP transfers, MQTT broker sessions, ICE and WebRTC are outside this measurement.'),
-    'network-peers': ('TCP/IP interoperability', 'IETF', 'https://www.rfc-editor.org/rfc/rfc9293', 'Linux peers and packet fixtures',
+    'network-peers': ('TCP/IP interoperability', 'IETF', 'https://www.rfc-editor.org/rfc/rfc9293', 'Linux peers and sample packets',
                       'Linux kernel sockets exchange traffic with lwIP in a private network namespace. Ethernet discovery uses local frames. Tests cover selected exchanges on Linux only.'),
     'web-protocols': ('HTTP, TLS and WebSocket', 'IETF', 'https://www.rfc-editor.org/rfc/rfc9110', 'Local servers · native Linux',
                       'The Linux transport uses libcurl with Hypercorn, aioquic and WebSocket peers. These scenarios cover selected transactions. They do not certify complete HTTP or TLS implementations.'),

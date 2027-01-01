@@ -13,9 +13,9 @@
     <title>Compatibility coverage · Ziran</title>
     <script src="assets/header.js?v=454920813960"></script>
     <link rel="stylesheet" href="assets/header.css?v=4228c33edbd0" />
-    <link rel="stylesheet" href="assets/coverage.css?v=bed2cb050e1c" />
+    <link rel="stylesheet" href="assets/coverage.css?v=5f5d25204f1a" />
     <link rel="stylesheet" href="assets/behavior.css?v=413417faa512" />
-    <script defer src="assets/coverage.js?v=76910c3e56d4"></script>
+    <script defer src="assets/coverage.js?v=e2b2b597bdca"></script>
     <style>
       .catalog-hero,
       .catalog-bar,
@@ -400,14 +400,14 @@
           <h1>Compatibility coverage</h1>
           <p class="catalog-lead">
             Each language shows its measurement dates. See Details for the tested syntax
-            and APIs. Legacy runtimes can pass these checks. Portable frontend and
-            module support remains unverified.
+            and APIs. A pass shows that a feature works. It does not show whether
+            portable modules or older code in the runtime provide it.
             <a href="/coverage/method">How to read results</a>
           </p>
         </div>
         <div class="catalog-panel">
           <div class="catalog-stats">
-            <div><strong>125</strong><span>entries</span></div>
+            <div><strong>123</strong><span>entries</span></div>
             <div><strong>14</strong><span>categories</span></div>
             <div><strong>78</strong><span>references</span></div>
           </div>
@@ -510,7 +510,7 @@
             </select>
           </label>
           <output id="catalog-count" class="catalog-count" aria-live="polite"
-            >125 entries</output
+            >123 entries</output
           >
         </div>
         <div class="category-chips" role="group" aria-label="Capability category">
@@ -6682,7 +6682,7 @@
               class="standard-card catalog-card"
               data-category="Networking"
               data-tags="IETF"
-              data-search="tcp/ip interoperability ietf linux peers and packet fixtures networking ipv6 neighbor solicitation hop limit and solicited advertisement lwip dhcp discover/offer/request/ack and arp reply for leased address ipv4/ipv6 udp checksums, tcp streams and syn retransmission linux af_inet fragmented udp, reset, tcp echo and fin linux af_inet6 fragmented udp, reset, tcp echo and fin both families reordered inbound data and retransmitted lost echo ipv6 udp and ipv4 tcp loopback example"
+              data-search="tcp/ip interoperability ietf linux peers and sample packets networking ipv6 neighbor solicitation hop limit and solicited advertisement lwip dhcp discover/offer/request/ack and arp reply for leased address ipv4/ipv6 udp checksums, tcp streams and syn retransmission linux af_inet fragmented udp, reset, tcp echo and fin linux af_inet6 fragmented udp, reset, tcp echo and fin both families reordered inbound data and retransmitted lost echo ipv6 udp and ipv4 tcp loopback example"
             >
               <div class="card-heading">
                 <h3 id="network-peers-card-title">TCP/IP interoperability</h3>
@@ -6748,7 +6748,7 @@
                 </li>
               </ul>
               <div class="card-actions">
-                <small>Linux peers and packet fixtures</small
+                <small>Linux peers and sample packets</small
                 ><a
                   class="card-link"
                   href="/coverage/network-peers"
@@ -6840,8 +6840,14 @@
           </div>
         </section>
         <section class="catalog-group" id="databases">
+          <span
+            id="sqlite-extensions-card"
+            class="catalog-anchor"
+            aria-hidden="true"
+          ></span
+          ><span id="sqlite-c-card" class="catalog-anchor" aria-hidden="true"></span>
           <h2 class="coverage-category">
-            Databases<span aria-label="8 entries">8</span>
+            Databases<span aria-label="6 entries">6</span>
           </h2>
           <div class="catalog-grid">
             <article
@@ -6849,7 +6855,7 @@
               class="standard-card catalog-card"
               data-category="Databases"
               data-tags="SQLite 3.50.4"
-              data-search="sqlite sqlite databases linux zx adapter and sql sqlite 3.50.4"
+              data-search="sqlite sqlite databases sql, full-text search, spatial indexes and the c api sqlite 3.50.4"
             >
               <div class="card-heading">
                 <h3 id="sqlite-card-title">SQLite</h3>
@@ -6872,7 +6878,7 @@
                 aria-labelledby="sqlite-diagram-title"
               >
                 <title id="sqlite-diagram-title">
-                  SQLite · 312 passed, 22 failing, 0 untested
+                  SQLite · 694 passed, 8 failing, 9 untested
                 </title>
                 <circle class="ring-track" cx="60" cy="60" r="44" />
                 <circle
@@ -6880,7 +6886,7 @@
                   cx="60"
                   cy="60"
                   r="44"
-                  stroke-dasharray="258.25020 276.46015"
+                  stroke-dasharray="269.85000 276.46015"
                   transform="rotate(-90 60 60)"
                 />
                 <circle
@@ -6888,11 +6894,11 @@
                   cx="60"
                   cy="60"
                   r="44"
-                  stroke-dasharray="18.20995 276.46015"
-                  stroke-dashoffset="-258.25020"
+                  stroke-dasharray="3.11066 276.46015"
+                  stroke-dashoffset="-269.85000"
                   transform="rotate(-90 60 60)"
                 />
-                <text class="ring-value" x="60" y="58" text-anchor="middle">93.4%</text>
+                <text class="ring-value" x="60" y="58" text-anchor="middle">97.6%</text>
                 <text class="ring-label" x="60" y="73" text-anchor="middle">
                   passed
                 </text>
@@ -6901,25 +6907,25 @@
                 <li>
                   <i class="swatch pass" aria-hidden="true"></i>Passed<strong
                     ><a href="/coverage/sqlite?state=pass#sqlite-features"
-                      >312</a
+                      >694</a
                     ></strong
                   >
                 </li>
                 <li>
                   <i class="swatch fail" aria-hidden="true"></i>Failing<strong
-                    ><a href="/coverage/sqlite?state=fail#sqlite-features"
-                      >22</a
-                    ></strong
+                    ><a href="/coverage/sqlite?state=fail#sqlite-features">8</a></strong
                   >
                 </li>
                 <li>
                   <i class="swatch untested" aria-hidden="true"></i>Untested<strong
-                    >0</strong
+                    ><a href="/coverage/sqlite?state=untested#sqlite-features"
+                      >9</a
+                    ></strong
                   >
                 </li>
               </ul>
               <div class="card-actions">
-                <small>Linux ZX adapter and SQL</small
+                <small>SQL, full-text search, spatial indexes and the C API</small
                 ><a
                   class="card-details"
                   href="/coverage/sqlite"
@@ -6935,193 +6941,11 @@
               </div>
             </article>
             <article
-              id="sqlite-extensions-card"
-              class="standard-card catalog-card"
-              data-category="Databases"
-              data-tags="SQLite 3.50.4"
-              data-search="sqlite-extensions sqlite with extensions databases linux zx adapter with full-text search and spatial indexes sqlite 3.50.4"
-            >
-              <div class="card-heading">
-                <h3 id="sqlite-extensions-card-title">SQLite with extensions</h3>
-                <a
-                  class="card-tag"
-                  href="https://sqlite.org/releaselog/3_50_4.html"
-                  title="reference: SQLite 3.50.4 · SQLite with extensions"
-                  aria-label="reference: SQLite 3.50.4 · SQLite with extensions"
-                  ><span class="tag-prefix">reference:</span> SQLite 3.50.4<span
-                    class="tag-arrow"
-                    aria-hidden="true"
-                    >↗</span
-                  ></a
-                >
-              </div>
-              <svg
-                class="coverage-ring"
-                viewBox="0 0 120 120"
-                role="img"
-                aria-labelledby="sqlite-extensions-diagram-title"
-              >
-                <title id="sqlite-extensions-diagram-title">
-                  SQLite with extensions · 354 passed, 8 failing, 0 untested
-                </title>
-                <circle class="ring-track" cx="60" cy="60" r="44" />
-                <circle
-                  class="ring-pass"
-                  cx="60"
-                  cy="60"
-                  r="44"
-                  stroke-dasharray="270.35054 276.46015"
-                  transform="rotate(-90 60 60)"
-                />
-                <circle
-                  class="ring-fail"
-                  cx="60"
-                  cy="60"
-                  r="44"
-                  stroke-dasharray="6.10962 276.46015"
-                  stroke-dashoffset="-270.35054"
-                  transform="rotate(-90 60 60)"
-                />
-                <text class="ring-value" x="60" y="58" text-anchor="middle">97.8%</text>
-                <text class="ring-label" x="60" y="73" text-anchor="middle">
-                  passed
-                </text>
-              </svg>
-              <ul class="chart-key" aria-label="SQLite with extensions">
-                <li>
-                  <i class="swatch pass" aria-hidden="true"></i>Passed<strong
-                    ><a
-                      href="/coverage/sqlite-extensions?state=pass#sqlite-extensions-features"
-                      >354</a
-                    ></strong
-                  >
-                </li>
-                <li>
-                  <i class="swatch fail" aria-hidden="true"></i>Failing<strong
-                    ><a
-                      href="/coverage/sqlite-extensions?state=fail#sqlite-extensions-features"
-                      >8</a
-                    ></strong
-                  >
-                </li>
-                <li>
-                  <i class="swatch untested" aria-hidden="true"></i>Untested<strong
-                    >0</strong
-                  >
-                </li>
-              </ul>
-              <div class="card-actions">
-                <small>Linux ZX adapter with full-text search and spatial indexes</small
-                ><a
-                  class="card-details"
-                  href="/coverage/sqlite-extensions"
-                  aria-label="SQLite with extensions details"
-                  >Details</a
-                ><a
-                  class="card-link"
-                  href="https://git.waozi.xyz/ziran/ziran/src/branch/master/examples/module-libraries/entries/sqlite_sqlite"
-                  title="Runnable examples in six languages"
-                  aria-label="SQLite with extensions examples in six languages"
-                  >Examples</a
-                >
-              </div>
-            </article>
-            <article
-              id="sqlite-c-card"
-              class="standard-card catalog-card"
-              data-category="Databases"
-              data-tags="SQLite 3.50.4"
-              data-search="sqlite-c sqlite c api databases c api build checks sqlite 3.50.4"
-            >
-              <div class="card-heading">
-                <h3 id="sqlite-c-card-title">SQLite C API</h3>
-                <a
-                  class="card-tag"
-                  href="https://sqlite.org/c3ref/funclist.html"
-                  title="reference: SQLite 3.50.4 · SQLite C API"
-                  aria-label="reference: SQLite 3.50.4 · SQLite C API"
-                  ><span class="tag-prefix">reference:</span> SQLite 3.50.4<span
-                    class="tag-arrow"
-                    aria-hidden="true"
-                    >↗</span
-                  ></a
-                >
-              </div>
-              <svg
-                class="coverage-ring"
-                viewBox="0 0 120 120"
-                role="img"
-                aria-labelledby="sqlite-c-diagram-title"
-              >
-                <title id="sqlite-c-diagram-title">
-                  SQLite C API · 340 passed, 0 failing, 9 untested
-                </title>
-                <circle class="ring-track" cx="60" cy="60" r="44" />
-                <circle
-                  class="ring-pass"
-                  cx="60"
-                  cy="60"
-                  r="44"
-                  stroke-dasharray="269.33081 276.46015"
-                  transform="rotate(-90 60 60)"
-                />
-                <circle
-                  class="ring-fail"
-                  cx="60"
-                  cy="60"
-                  r="44"
-                  stroke-dasharray="0.00000 276.46015"
-                  stroke-dashoffset="-269.33081"
-                  transform="rotate(-90 60 60)"
-                />
-                <text class="ring-value" x="60" y="58" text-anchor="middle">97.4%</text>
-                <text class="ring-label" x="60" y="73" text-anchor="middle">
-                  passed
-                </text>
-              </svg>
-              <ul class="chart-key" aria-label="SQLite C API">
-                <li>
-                  <i class="swatch pass" aria-hidden="true"></i>Passed<strong
-                    ><a href="/coverage/sqlite-c?state=pass#sqlite-c-features"
-                      >340</a
-                    ></strong
-                  >
-                </li>
-                <li>
-                  <i class="swatch fail" aria-hidden="true"></i>Failing<strong
-                    >0</strong
-                  >
-                </li>
-                <li>
-                  <i class="swatch untested" aria-hidden="true"></i>Untested<strong
-                    ><a href="/coverage/sqlite-c?state=untested#sqlite-c-features"
-                      >9</a
-                    ></strong
-                  >
-                </li>
-              </ul>
-              <div class="card-actions">
-                <small>C API build checks</small
-                ><a
-                  class="card-details"
-                  href="/coverage/sqlite-c"
-                  aria-label="SQLite C API details"
-                  >Details</a
-                ><a
-                  class="card-link"
-                  href="https://git.waozi.xyz/ziran/sqlite/src/branch/master/tests/statement.c"
-                  title="Runnable C99 example"
-                  aria-label="SQLite C API C99 example"
-                  >Example</a
-                >
-              </div>
-            </article>
-            <article
               id="postgresql-card"
               class="standard-card catalog-card"
               data-category="Databases"
               data-tags="libpq 17.4"
-              data-search="postgresql postgresql databases c api build checks libpq 17.4"
+              data-search="postgresql postgresql databases c functions that compile and link libpq 17.4"
             >
               <div class="card-heading">
                 <h3 id="postgresql-card-title">PostgreSQL</h3>
@@ -7191,7 +7015,7 @@
                 </li>
               </ul>
               <div class="card-actions">
-                <small>C API build checks</small
+                <small>C functions that compile and link</small
                 ><a
                   class="card-details"
                   href="/coverage/postgresql"
@@ -7211,7 +7035,7 @@
               class="standard-card catalog-card"
               data-category="Databases"
               data-tags="libmysqlclient 8.4.4"
-              data-search="mysql mysql databases c api build checks libmysqlclient 8.4.4"
+              data-search="mysql mysql databases c functions that compile and link libmysqlclient 8.4.4"
             >
               <div class="card-heading">
                 <h3 id="mysql-card-title">MySQL</h3>
@@ -7279,7 +7103,7 @@
                 </li>
               </ul>
               <div class="card-actions">
-                <small>C API build checks</small
+                <small>C functions that compile and link</small
                 ><a
                   class="card-details"
                   href="/coverage/mysql"
@@ -7299,7 +7123,7 @@
               class="standard-card catalog-card"
               data-category="Databases"
               data-tags="MariaDB client API, December 2026"
-              data-search="mariadb mariadb databases c api build checks mariadb client api, december 2026"
+              data-search="mariadb mariadb databases c functions that compile and link mariadb client api, december 2026"
             >
               <div class="card-heading">
                 <h3 id="mariadb-card-title">MariaDB</h3>
@@ -7366,7 +7190,7 @@
                 </li>
               </ul>
               <div class="card-actions">
-                <small>C API build checks</small
+                <small>C functions that compile and link</small
                 ><a
                   class="card-details"
                   href="/coverage/mariadb"
@@ -7386,7 +7210,7 @@
               class="standard-card catalog-card"
               data-category="Databases"
               data-tags="DuckDB 1.2.2"
-              data-search="duckdb duckdb databases c api build checks duckdb 1.2.2"
+              data-search="duckdb duckdb databases c functions that compile and link duckdb 1.2.2"
             >
               <div class="card-heading">
                 <h3 id="duckdb-card-title">DuckDB</h3>
@@ -7454,7 +7278,7 @@
                 </li>
               </ul>
               <div class="card-actions">
-                <small>C API build checks</small
+                <small>C functions that compile and link</small
                 ><a
                   class="card-details"
                   href="/coverage/duckdb"
@@ -7474,7 +7298,7 @@
               class="standard-card catalog-card"
               data-category="Databases"
               data-tags="C client tests"
-              data-search="database-calls database client calls databases c functions exercised on zx c client tests"
+              data-search="database-calls database client calls databases c functions called by test programs c client tests"
             >
               <div class="card-heading">
                 <h3 id="database-calls-card-title">Database client calls</h3>
@@ -7546,7 +7370,7 @@
                 </li>
               </ul>
               <div class="card-actions">
-                <small>C functions exercised on ZX</small
+                <small>C functions called by test programs</small
                 ><a
                   class="card-details"
                   href="/coverage/database-calls"
@@ -11073,7 +10897,7 @@
               class="standard-card catalog-card"
               data-category="System &amp; platforms"
               data-tags="Linux"
-              data-search="linux linux system &amp; platforms linux syscall abis"
+              data-search="linux linux system &amp; platforms linux system calls"
             >
               <div class="card-heading">
                 <h3 id="linux-card-title">Linux</h3>
@@ -11143,7 +10967,7 @@
                 </li>
               </ul>
               <div class="card-actions">
-                <small>Syscall ABIs</small
+                <small>System calls</small
                 ><a class="card-link" href="/coverage/linux" aria-label="Linux details"
                   >Details</a
                 >

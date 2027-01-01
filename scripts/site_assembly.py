@@ -28,7 +28,29 @@ def validate(suite):
     suite['summary'] = {'features': len(features)}
 
 
-def report(site, catalog, key, suite, category, title, scope, reference, note, command, *, related=(), details=''):
+def group_rows(site, key, suite):
+    """Count each group. A suite with parts gets one table body for each part, with its total first."""
+    def row(title, features, kind='', scope='row', **filters):
+        totals = Counter(f['status'] for f in features)
+        cells = ''.join(f'<td data-label="{label}">{site.evidence_ui.count(key, totals[s], state=s, **filters)}</td>'
+                        for s, label in zip(STATES, ('Passed', 'Failing', 'Untested')))
+        return f'<tr{kind}><th scope="{scope}">{escape(title)}</th>{cells}</tr>'
+
+    bodies = []
+    for part in dict.fromkeys(f.get('part') for f in suite['features']):
+        features = [f for f in suite['features'] if f.get('part') == part]
+        filters = dict(depth=site.evidence_ui.slug(part)) if part else {}
+        rows = [row(part, features, ' class="part"', 'rowgroup', **filters)] if part else []
+        groups = sorted({f['category'] for f in features})
+        if groups != [part]:
+            rows += [row(group, [f for f in features if f['category'] == group], category=group, **filters)
+                     for group in groups]
+        bodies.append(f'<tbody>{"".join(rows)}</tbody>')
+    return ''.join(bodies)
+
+
+def report(site, catalog, key, suite, category, title, scope, reference, note, command, *, related=(), intro='',
+           details='', aliases=()):
     validate(suite)
     counts = site.catalog_counts(key, suite)
     catalog[key] = site.catalog_card(key, title, counts, category=category, scope=scope,
@@ -37,24 +59,19 @@ def report(site, catalog, key, suite, category, title, scope, reference, note, c
         link=lambda state, text: site.evidence_ui.link(key, text, state=state),
         blob=' '.join((key, title, category, scope, site.REFERENCE_TAGS[key])))
     links = ''.join(f'<a href="{escape(url)}">{escape(label)}</a>' for label, url in related)
-    rows = []
-    for group in suite['categories']:
-        totals = Counter(f['status'] for f in suite['features'] if f['category'] == group)
-        cells = ''.join(f'<td data-label="{label}">{site.evidence_ui.count(key, totals[s], state=s, category=group)}</td>'
-                        for s, label in zip(STATES, ('Passed', 'Failing', 'Untested')))
-        rows.append(f'<tr><th scope="row">{escape(group)}</th>{cells}</tr>')
     content = f'''<section><div class="suite-overview"><div><h1>{escape(title)}</h1>
       <p><strong>{counts[0]:,} / {sum(counts):,} passed</strong> · {escape(scope)} · {escape(suite['utc'])}</p>
-      <p>{escape(note)}</p>
+      <p>{escape(note)}</p>{intro}
       <nav class="report-links"><a href="/coverage?category={category}">{category}</a>
       <a href="{escape(reference)}">{escape(site.REFERENCE_TAGS[key])} reference</a>{links}</nav></div>
       {site.coverage_ring(key, title, counts)}</div>
       <div class="table-wrap"><table class="inventory"><thead><tr><th scope="col">Group</th>
       <th scope="col">Passed</th><th scope="col">Failing</th><th scope="col">Untested</th></tr></thead>
-      <tbody>{''.join(rows)}</tbody></table></div>
-      {site.explorer(key, suite, {}, label=title, units='entries')}
+      {group_rows(site, key, suite)}</table></div>
+      {site.explorer(key, suite, {}, label=title, units='entries', aliases=aliases)}
       {details}<h2>Reproduce locally</h2><pre><code>{escape(command)}</code></pre></section>'''
-    site.write_page(key, title + ' coverage', scope, content, {key: suite, 'groups': {}})
+    site.write_page(key, title + ' coverage', scope, content, {
+        key: suite, 'measurements': {key: {}}, 'groups': site.evidence_ui.groups(key, suite, {})})
     return counts
 
 
@@ -287,7 +304,7 @@ def render_forms(site, catalog, suite):
         10 (overflow and sign).</p><p>Rotate tests check the result byte, carry after a full turn,
         overflow for a single step and preserved flags for a masked count of zero. Bit tests include
         indices beyond the register width. For BSF and BSR with a zero input, the test reads only
-        the zero flag because the destination is undefined.</p><h2>Frontend checks</h2><p>The portable frontend accepted {accepted:,} and rejected
+        the zero flag because the destination is undefined.</p><h2>Frontend checks</h2><p>Ziran’s compiler accepted {accepted:,} and rejected
         {len(checks) - accepted:,} of {len(checks):,} encoding samples across both syntaxes. The explorer lists
         the exact source and diagnostic. The controlled programs can use different operands from the encoding
         samples. Acceptance alone never counts as execution. Forms without a controlled test stay untested,

@@ -12,10 +12,10 @@
     <link rel="icon" href="../assets/logo-capybara.png" type="image/png" />
     <title>Measurement details · Ziran</title>
     <script src="../assets/header.js?v=454920813960"></script>
-    <link rel="stylesheet" href="../assets/header.css?v=9316da5a7f80" />
-    <link rel="stylesheet" href="../assets/coverage.css?v=bed2cb050e1c" />
+    <link rel="stylesheet" href="../assets/header.css?v=4228c33edbd0" />
+    <link rel="stylesheet" href="../assets/coverage.css?v=5f5d25204f1a" />
     <link rel="stylesheet" href="../assets/behavior.css?v=413417faa512" />
-    <script defer src="../assets/coverage.js?v=76910c3e56d4"></script>
+    <script defer src="../assets/coverage.js?v=e2b2b597bdca"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -144,13 +144,17 @@
         <a href="/coverage/x-charts">MUI X Charts</a>
         <a href="/coverage/html">HTML</a>
         <a href="/coverage/css">CSS</a>
+        <a href="/coverage/glsl">GLSL</a>
+        <a href="/coverage/wgsl">WGSL</a>
         <a href="/coverage/c">C99</a>
         <a href="/coverage/javascript">JavaScript</a>
         <a href="/coverage/typescript">TypeScript</a>
         <a href="/coverage/python">Python</a>
         <a href="/coverage/java">Java</a>
+        <a href="/coverage/go">Go</a>
         <a href="/coverage/kotlin">Kotlin</a>
         <a href="/coverage/lua">Lua</a>
+        <a href="/coverage/pascalscript">Pascal Script</a>
         <a href="/coverage/argparse">argparse</a>
         <a href="/coverage/android">Android</a>
         <a href="/coverage/linux">Linux</a>
@@ -167,11 +171,10 @@
         </p>
         <h2>Compatibility and C99 modules</h2>
         <p>
-          A passing example shows what the recorded runtime did for that input. A legacy
-          runtime can supply the behavior. Even a pass on the portable interpreter
-          leaves frontend lowering and C99 module ownership unverified. To establish
-          those, inspect the generated ZX image and verify which adapter and module
-          executed. The
+          A passing example shows what Ziran did for that input when it was measured.
+          Older code in the runtime can supply the behavior, so a pass does not show
+          that a portable C99 module provides it. To find out, inspect the
+          <code>.zx</code> file and check which modules ran. The
           <a href="/modules">module inventory</a> lists implementations separately.
         </p>
         <p>
@@ -206,10 +209,10 @@
         </p>
         <p>
           The <a href="/coverage/javascript">JavaScript report</a> counts all Test262
-          files plus ECMA-262, ESNext and DOM APIs. Files outside the adapter stay
-          untested. Open a case to compare the SameValue assertion counts from ZX,
-          native and portable web. The inventory counts a file as passing only when all
-          three agree with the reference. Files without a usable reference remain
+          files plus ECMA-262, ESNext and DOM APIs. Files that the test program cannot
+          run stay untested. Open a case to compare the SameValue assertion counts from
+          ZX, native and portable web. The inventory counts a file as passing only when
+          all three agree with the reference. Files without a usable reference remain
           unresolved even if all three backends completed the assertions. Unsampled
           files remain untested. The
           <a href="/coverage/conformance">independent conformance tests</a> measure
@@ -286,9 +289,9 @@
         </p>
         <p>
           The <a href="/coverage/linux">Linux report</a> counts each syscall once per
-          x86 ABI. The guest verifies dispatch separately from behavior. Only operations
-          that pass their assertions on both ZX and native execution contribute to the
-          behavior score. The inventory retains reserved numbers.
+          x86 ABI. A test app checks separately which call number reaches the kernel.
+          Only operations that pass their assertions on both ZX and native execution
+          contribute to the behavior score. The inventory retains reserved numbers.
         </p>
         <h2>Document readers</h2>
         <p>

@@ -309,6 +309,12 @@ async function featureExplorer(explorer) {
   );
   const gallery = document.querySelector(`.report-links a[href="/${name}"]`);
   // Grouped inventories can share a score while documenting each module separately.
+  const categories = new Map(
+    Array.from(byId(`${name}-category`).options, (option) => [
+      option.value,
+      option.text
+    ])
+  );
   const moduleDocs = new Map(
     Array.from(document.querySelectorAll(".inventory a[data-module]"), (link) => [
       link.dataset.module,
@@ -445,7 +451,9 @@ async function featureExplorer(explorer) {
         preview.textContent = "Try live example";
         definition.append(preview);
       }
-      row.insertCell().textContent = feature.category;
+      row.insertCell().textContent =
+        (feature.part ? `${feature.part} · ` : "") +
+        (categories.get(feature.category) ?? feature.category);
       const evidence = row.insertCell();
       const badge = document.createElement("span");
       badge.className = `badge ${feature.status}`;
@@ -455,6 +463,11 @@ async function featureExplorer(explorer) {
         untested: "Untested"
       }[feature.status];
       evidence.append(badge);
+      if (feature.reason) {
+        const reason = document.createElement("small");
+        reason.textContent = feature.reason;
+        evidence.append(reason);
+      }
       if (feature.kind) {
         const kind = document.createElement("small");
         kind.textContent = evidenceKinds[feature.kind];

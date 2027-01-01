@@ -97,6 +97,10 @@ h2 {
   letter-spacing: -0.03em;
   margin: 0;
 }
+.table-wrap + h2,
+details + h2 {
+  margin: 2rem 0 0.8rem;
+}
 h3 {
   font-size: 1rem;
 }
@@ -866,6 +870,12 @@ main nav a[aria-current="page"] {
 }
 #conformance-results td:first-child {
   width: 36%;
+}
+.inventory .part {
+  background: var(--site-soft);
+}
+.inventory .part > * {
+  font-weight: 700;
 }
 #conformance-results td:last-child {
   font-family: ui-monospace, monospace;

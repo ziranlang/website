@@ -533,9 +533,9 @@ def benchmark_table(report, benchmark):
     return ('<h2 id="android-sdk-benchmarks">SDK benchmarks</h2>'
             f'<p>Each round runs {len(batches):,} batches covering the {report["verified"]:,} passing entries. '
             'The table shows the median of nine round totals in milliseconds. Each batch runs once '
-            'to warm up, then the executors rotate. Times include process startup and output. '
+            'to warm up, then the four ways to run it take turns. Times include process startup and output. '
             'These measurements run on a host computer and exclude compilation.</p>'
-            '<div class="table-wrap"><table class="inventory"><thead><tr><th scope="col">Executor</th>'
+            '<div class="table-wrap"><table class="inventory"><thead><tr><th scope="col">Run with</th>'
             f'<th scope="col">Median time (ms)</th></tr></thead><tbody>{rows}</tbody></table></div>')
 
 

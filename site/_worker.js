@@ -70,6 +70,15 @@ export default {
       url.pathname = redirect;
       return Response.redirect(url.toString(), 301);
     }
+    // SQLite has one report. Links to its former parts open the same checks there.
+    const part = /^\/coverage\/sqlite-(extensions|c)(?:\.html|\/)?$/.exec(url.pathname);
+    if (part) {
+      url.pathname = "/coverage/sqlite";
+      if (part[1] === "c") {
+        url.searchParams.set("depth", "c-api");
+      }
+      return Response.redirect(url.toString(), 301);
+    }
     if (url.pathname.startsWith("/guide/") || url.pathname.startsWith("/packages/")) {
       return Response.redirect(url.origin + "/docs", 301);
     }

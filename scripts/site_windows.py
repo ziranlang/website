@@ -84,10 +84,10 @@ def content(report, scorecard):
       <p>The inventory covers {report['total']:,} imports in {report['groups']:,} x86-64 MinGW-w64
       {escape(report['version'])} archives. Each function counts once per archive. Every unlisted
       entry remains untested.</p>
-      <p>The same C99 program runs on three ZX executors. It checks Direct2D and DirectWrite
+      <p>The same C99 program runs in three ways: interpreted, portable and native. It checks Direct2D and DirectWrite
       factory creation, rotation, skew and matrix inversion against recorded Windows results.
       Additional assertions check object creation and affine transformations. Coordinates are
-      rounded to thousandths. Each import must pass every assertion on all three executors.</p>
+      rounded to thousandths. Each import must pass every assertion in all three.</p>
       <p>The cross-compiled executable imports the functions from their expected DLLs.
       Windows under Wine supplies the MSVCRT character, string, memory, conversion,
       arithmetic and ordering observations. OLE32 activation checks bitmap dimensions and

@@ -4,15 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="C API build checks" />
+    <meta name="description" content="C functions that compile and link" />
     <link rel="canonical" href="https://ziran.run/coverage/mariadb" />
     <link rel="icon" href="../assets/logo-capybara.png" type="image/png" />
     <title>MariaDB coverage · Ziran</title>
     <script src="../assets/header.js?v=454920813960"></script>
     <link rel="stylesheet" href="../assets/header.css?v=4228c33edbd0" />
-    <link rel="stylesheet" href="../assets/coverage.css?v=bed2cb050e1c" />
+    <link rel="stylesheet" href="../assets/coverage.css?v=5f5d25204f1a" />
     <link rel="stylesheet" href="../assets/behavior.css?v=413417faa512" />
-    <script defer src="../assets/coverage.js?v=76910c3e56d4"></script>
+    <script defer src="../assets/coverage.js?v=e2b2b597bdca"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -141,6 +141,8 @@
         <a href="/coverage/x-charts">MUI X Charts</a>
         <a href="/coverage/html">HTML</a>
         <a href="/coverage/css">CSS</a>
+        <a href="/coverage/glsl">GLSL</a>
+        <a href="/coverage/wgsl">WGSL</a>
         <a href="/coverage/c">C99</a>
         <a href="/coverage/javascript">JavaScript</a>
         <a href="/coverage/typescript">TypeScript</a>
@@ -161,12 +163,15 @@
         <div class="suite-overview">
           <div>
             <h1>MariaDB</h1>
-            <p><strong>103 / 106 passed</strong> · C API build checks · 2026-12-30</p>
             <p>
-              This report checks whether a ZX application can include &lt;mysql.h&gt;
-              and link each function in the list of MariaDB client API, December 2026.
-              It does not execute calls or verify their signatures. The functions belong
-              to Ziran’s own client, not to a library of MySQL or MariaDB.
+              <strong>103 / 106 passed</strong> · C functions that compile and link ·
+              2027-01-01
+            </p>
+            <p>
+              These checks show whether an app can include &lt;mysql.h&gt; and link each
+              function in the list of MariaDB client API, December 2026. They do not run
+              the functions or check their parameters. Tested on Linux. The functions
+              belong to Ziran’s own client, not to a library of MySQL or MariaDB.
             </p>
             <nav class="report-links">
               <a href="/coverage?category=Databases">Databases</a>
@@ -175,7 +180,7 @@
                 >MariaDB client API, December 2026 reference</a
               ><a
                 href="/coverage/database-calls?category=MariaDB#database-calls-features"
-                >103 of 106 called on ZX</a
+                >103 of 106 called by test programs</a
               >
             </nav>
           </div>
@@ -285,6 +290,7 @@
         </div>
         <details id="mariadb-features" class="feature-explorer" data-suite="mariadb">
           <summary>Explore all 106 MariaDB entries</summary>
+
           <div class="toolbar">
             <label
               >Find a feature<input
@@ -363,7 +369,7 @@ python3 -B website/scripts/site_databases.py</code></pre>
     <script type="application/json" id="snapshot-data">
       {
         "mariadb": {
-          "utc": "2026-12-30",
+          "utc": "2027-01-01",
           "source_sha256": "bc83c4c08401dea3ba4a6c7c1fc739092225482c01e4c40482c3c6973c9991d5",
           "categories": [
             "Binary log",
@@ -376,10 +382,25 @@ python3 -B website/scripts/site_databases.py</code></pre>
           },
           "shards": {
             "features": ["/assets/coverage/mariadb/features-0.json?v=d24e55bff6bc8fc3"],
-            "results": ["/assets/coverage/mariadb/results-0.json?v=1717c1c12c8dc36d"]
+            "results": ["/assets/coverage/mariadb/results-0.json?v=de4fda318cc9904c"]
           }
         },
-        "groups": {}
+        "measurements": {
+          "mariadb": {}
+        },
+        "groups": {
+          "single": {
+            "title": "with one registered case",
+            "indices": [
+              0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+              21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38,
+              39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56,
+              57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74,
+              75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92,
+              93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105
+            ]
+          }
+        }
       }
     </script>
   </body>

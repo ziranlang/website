@@ -1,4 +1,5 @@
-"""Publish database behavior and upstream API inventories without merging scores."""
+"""Publish the database reports: one for SQLite, one for each client library and one for recorded calls."""
+from collections import Counter
 from hashlib import sha256
 from html import escape
 from importlib.util import module_from_spec, spec_from_file_location
@@ -16,16 +17,23 @@ DATA = ROOT / 'tests/coverage/databases'
 spec = spec_from_file_location('database_inventory', DATA / 'inventory.py')
 inventory = module_from_spec(spec)
 spec.loader.exec_module(inventory)
-TAGS = {'sqlite': 'SQLite 3.50.4', 'sqlite-extensions': 'SQLite 3.50.4',
-        **{key: row[1] for key, row in inventory.SOURCES.items()},
+# The C API of SQLite is a part of the SQLite report. The other clients have a report each.
+SQLITE = 'sqlite-c'
+CLIENTS = [key for key in inventory.SOURCES if key != SQLITE]
+TAGS = {'sqlite': 'SQLite 3.50.4', **{key: inventory.SOURCES[key][1] for key in CLIENTS},
         'database-calls': 'C client tests'}
+# Each part with a few words for the page.
+SQLITE_PARTS = {
+    'Ziran API': 'Functions of the SQLite module for apps',
+    'SQL': 'Statements, expressions, functions and pragmas',
+    'Extensions': 'Full-text search, spatial indexes, polygons and other virtual tables',
+    'C API': 'Functions of sqlite3.h',
+}
 
 
-def sqlite(extended=False):
-    report = DATA / 'sqlite' / ('extensions.json' if extended else 'results.json')
+def sqlite():
+    report = DATA / 'sqlite/results.json'
     suite = json.loads(report.read_bytes())
-    if ('modules/sqlite/build-linux.py' in suite['inputs']) != extended:
-        raise ValueError('Incorrect SQLite engine profile')
     if suite['reference'] != TAGS['sqlite'] or not suite['inputs']:
         raise ValueError('Missing SQLite measurement inputs or unexpected reference')
     for path, digest in suite['inputs'].items():
@@ -33,6 +41,63 @@ def sqlite(extended=False):
         if not source.is_relative_to(ROOT) or not source.is_file() or sha256(source.read_bytes()).hexdigest() != digest:
             site_evidence.changed(str(report.relative_to(ROOT)), f'Rerun SQLite coverage after changes to {path}')
     return suite
+
+
+def sqlite_suite(sql, build, execution):
+    """Join the SQL checks with the C API. A C function passes when it links and a test program calls it."""
+    features = list(sql['features'])
+    results = list(sql['results'])
+    if {row['part'] for row in features} != SQLITE_PARTS.keys() - {'C API'}:
+        raise ValueError('Unexpected parts in the SQLite measurement')
+    passed = {row['id'] for row in features if row['status'] == 'pass'}
+    if not sql['without_extensions'] or not sql['without_extensions'].keys() <= passed:
+        raise ValueError('Invalid comparison with a SQLite library without extensions')
+    calls = {row['name']: row['cases'] for row in execution['features'] if row['id'].startswith(SQLITE + '/')}
+    evidence = {row['id']: row for suite in (build, execution) for row in suite['results']}
+    for row in build['features']:
+        cases = [*row['cases'], *calls.pop(row['name'])]
+        status, reason = row['status'], row.get('reason')
+        if status == 'pass' and cases == row['cases']:
+            cases, status, reason = [], 'untested', 'It links, but no test program calls it.'
+        feature = dict(row, part='C API', cases=cases, status=status)
+        if reason:
+            feature['reason'] = reason
+        features.append(feature)
+        results.extend(evidence[case] for case in cases)
+    if calls:
+        raise ValueError('The SQLite calls and the C API list differ')
+    return dict(sql, features=features, results=results, source_sha256=build['source_sha256'],
+                utc=min(sql['utc'][:10], build['utc'], execution['utc']))
+
+
+def open_checks(suite):
+    """List every failing and every untested check with its cause."""
+    evidence = {row['id']: row['detail'] for row in suite['results']}
+    sections = []
+    for status, title in (('fail', 'Failing'), ('untested', 'Untested')):
+        reasons = {}
+        for row in suite['features']:
+            if row['status'] == status:
+                # A failure without a known cause shows the message of its test.
+                reason = row.get('reason') or evidence[row['cases'][0]].rpartition(' | ')[2]
+                reasons.setdefault((row['part'] + ' · ' + row['category'], reason), []).append(row['name'])
+        rows = ''.join(f'<tr><th scope="row">{escape(group)}</th><td data-label="Checks">'
+                       f'{", ".join(f"<code>{escape(name)}</code>" for name in names)}</td>'
+                       f'<td data-label="Cause">{escape(reason)}</td></tr>'
+                       for (group, reason), names in reasons.items())
+        if rows:
+            total = sum(map(len, reasons.values()))
+            sections.append(f'<h2 id="{title.lower()}">{title} · {total:,}</h2><div class="table-wrap">'
+                            '<table class="inventory"><thead><tr><th scope="col">Group</th><th scope="col">Checks</th>'
+                            f'<th scope="col">Cause</th></tr></thead><tbody>{rows}</tbody></table></div>')
+    names = [row['name'] for row in suite['features'] if row['id'] in suite['without_extensions']]
+    sections.append(f'<h2 id="library">Which SQLite library an app uses</h2>'
+                    '<p>On Linux an app uses the SQLite library of the computer. That library can be older or built '
+                    'without some extensions. The results on this page come from the library that Ziran’s SQLite '
+                    'module builds.</p>'
+                    f'<details><summary>{len(names)} checks fail with a library without the optional extensions'
+                    f'</summary><p>{", ".join(f"<code>{escape(name)}</code>" for name in names)}</p></details>')
+    return '\n      '.join(sections) + '\n      '
 
 
 # Classify public entry points by use while keeping upstream export lists intact.
@@ -128,7 +193,7 @@ def client_suite(key, row, client, url):
             raise ValueError(f'Inconsistent build result for {name}')
         case_id = 'zx-' + name
         features.append(dict(id=name, name=name + '()', url=url, category=group, cases=[case_id], status=status))
-        detail = diagnostic or reason or f'Built a ZX image referencing &{name} with {includes}.'
+        detail = diagnostic or reason or f'An app that includes {includes} and uses {name}() compiles and links.'
         results.append(dict(id=case_id, status=status, detail=detail))
     return dict(features=features, results=results, utc=client['utc'], source_sha256=row['sha256'])
 
@@ -157,12 +222,14 @@ def execution_suite(data, clients, snapshot):
             for name in trace['calls']:
                 case = f'{key}/{source.stem}/{name}'
                 cases[name].append(case)
-                detail = f'{fixture} called {name}() from a saved ZX image and exited successfully.'
+                detail = f'The test program {fixture} called {name}() in a .zx app and finished without errors.'
                 if trace['native']:
                     detail += (' The same program printed the same text with '
-                               + ('the native build of the client.' if module == 'mysql' else 'the native C library.'))
+                               + ('the client built for this computer.' if module == 'mysql'
+                                  else 'the original C library.'))
                 if fixture == 'modules/duckdb/tests/result_errors.c':
-                    detail = (f'{fixture} checked {name}() on ZX for rejected, interrupted or destroyed results. '
+                    detail = (f'The test program {fixture} checked {name}() in a .zx app for rejected, '
+                              'interrupted or destroyed results. '
                               'The other DuckDB programs read successful queries.')
                 results.append(dict(id=case, status='pass', detail=detail))
         owner, repo, rest = path.split('/', 2)
@@ -194,6 +261,23 @@ def exclusions(keys):
             f'<tbody>{rows}</tbody></table></div>\n      ')
 
 
+def publish_sqlite(site, catalog, suite):
+    counts = Counter(row['part'] for row in suite['features'])
+    parts = ''.join(f'<li><strong>{escape(part)}</strong> · {counts[part]:,} checks · {escape(text)}</li>'
+                    for part, text in SQLITE_PARTS.items())
+    site_assembly.report(site, catalog, 'sqlite', suite, 'Databases', 'SQLite',
+        'SQL, full-text search, spatial indexes and the C API', suite['url'],
+        'Each check counts once. The SQL checks run a statement from an app and compare its result. '
+        'A C function passes when an app can link it and a test program calls it without errors. '
+        'A pass covers the example shown with the check. Tested on Linux.',
+        'python3 -B modules/sqlite/build-linux.py\npython3 -B tests/coverage/databases/sqlite/run.py\n'
+        'python3 -B tests/coverage/databases/client.py\npython3 -B tests/coverage/databases/calls.py\n'
+        'python3 -B website/scripts/site_databases.py',
+        related=[('C example', 'https://git.waozi.xyz/ziran/sqlite/src/branch/master/tests/statement.c')],
+        intro=f'<ul>{parts}</ul>', details=open_checks(suite),
+        aliases=['sqlite-extensions-features', 'sqlite-c-features'])
+
+
 def refresh(site, catalog):
     data = json.loads((DATA / 'inventory.json').read_bytes())
     clients = json.loads((DATA / 'client.json').read_bytes())
@@ -204,24 +288,6 @@ def refresh(site, catalog):
     calls = json.loads((DATA / 'calls.json').read_bytes())
     execution = execution_suite(data, clients, calls)
     site_assembly.validate(execution)
-    suite = sqlite()
-    site_assembly.report(site, catalog, 'sqlite', suite, 'Databases', 'SQLite', 'Linux ZX adapter and SQL', suite['url'],
-        'Each row measures a Ziran database method, the C statement provider, a SQL statement or expression, a named function, a pragma or a selected virtual table. '
-        'Overloads share a row. An unavailable optional extension can fail a query. Results apply to this Linux build.',
-        'python3 tests/coverage/databases/sqlite/run.py\npython3 -B website/scripts/site_databases.py',
-        related=[('Extended SQL checks', '/coverage/sqlite-extensions'), ('C API builds', '/coverage/sqlite-c')])
-    extended = sqlite(extended=True)
-    base = [row['id'] for row in suite['features']]
-    if base != [row['id'] for row in extended['features'][:len(base)]]:
-        raise ValueError('The extended SQLite run must include every standard probe')
-    site_assembly.report(site, catalog, 'sqlite-extensions', extended, 'Databases',
-        'SQLite with extensions', 'Linux ZX adapter with full-text search and spatial indexes', extended['url'],
-        'The SQLite module builds this Linux library from pinned source. It runs the same SQL checks as the '
-        'standard Linux report and adds queries for full-text search, R-Tree and Geopoly. '
-        'The totals overlap. Other SQLite installations may enable different extensions.',
-        'python3 -B modules/sqlite/build-linux.py\npython3 -B tests/coverage/databases/sqlite/run.py --extensions\n'
-        'python3 -B website/scripts/site_databases.py',
-        related=[('Standard SQL checks', '/coverage/sqlite'), ('C API builds', '/coverage/sqlite-c')])
     builds = []
     for key, (title, release, path, digest) in inventory.SOURCES.items():
         row = data[key]
@@ -229,26 +295,26 @@ def refresh(site, catalog):
             raise ValueError(f'Unexpected source for {key}')
         owner, repo, rest = path.split('/', 2)
         url = f'https://github.com/{owner}/{repo}/blob/{rest}'
-        if key == 'sqlite-c':
-            url = 'https://sqlite.org/c3ref/funclist.html'
         client = clients[key]
+        if key == SQLITE:
+            functions = client_suite(key, row, client, 'https://sqlite.org/c3ref/funclist.html')
+            builds.append(('SQLite', '/coverage/sqlite'))
+            publish_sqlite(site, catalog, sqlite_suite(sqlite(), functions, execution))
+            continue
         suite = client_suite(key, row, client, url)
-        note = (f'This report checks whether a ZX application can include <{client["header"]}> and link each '
-                f'function in the list of {release}. It does not execute calls or verify their signatures.')
+        note = (f'These checks show whether an app can include <{client["header"]}> and link each function in the '
+                f'list of {release}. They do not run the functions or check their parameters. Tested on Linux.')
         if inventory.FIXTURES[key][0] == 'mysql':
             note += ' The functions belong to Ziran’s own client, not to a library of MySQL or MariaDB.'
         if client['diagnostic']:
             note += (f' The SDK could not find <{client["header"]}>. All {len(row["functions"])} entries fail '
                      'this shared prerequisite. Individual symbols remain untested.')
-        builds.append((title + ' builds', '/coverage/' + key))
+        builds.append((title, '/coverage/' + key))
         observed = sum(f['status'] == 'pass' for f in execution['features'] if f['category'] == title)
         query = urlencode({'category': title})
-        related = [(f'{observed} of {len(row["functions"])} called on ZX',
+        related = [(f'{observed} of {len(row["functions"])} called by test programs',
                     f'/coverage/database-calls?{query}#database-calls-features')]
-        if key == 'sqlite-c':
-            related.extend([('Standard SQL checks', '/coverage/sqlite'),
-                            ('Extended SQL checks', '/coverage/sqlite-extensions')])
-        site_assembly.report(site, catalog, key, suite, 'Databases', title, 'C API build checks', url, note,
+        site_assembly.report(site, catalog, key, suite, 'Databases', title, 'C functions that compile and link', url, note,
             'python3 tests/coverage/databases/inventory.py\npython3 tests/coverage/databases/client.py\n'
             'python3 -B modules/sqlite/build-linux.py\npython3 -B modules/duckdb/build-linux.py\n'
             'python3 -B modules/libpq/build-linux.py --server\npython3 -B modules/mysql/tests/download.py\n'
@@ -256,15 +322,16 @@ def refresh(site, catalog):
             'python3 -B website/scripts/site_databases.py', related=related, details=exclusions([key]))
 
     site_assembly.report(site, catalog, 'database-calls', execution, 'Databases', 'Database client calls',
-        'C functions exercised on ZX', 'https://git.waozi.xyz/ziran/ziran/src/branch/master/tests/coverage/databases',
-        'SQLite calls use the extended Linux build with column metadata. '
-        'DuckDB result readers on ZX cover error handling and cleanup. Successful SQL queries use the native provider. '
+        'C functions called by test programs', 'https://git.waozi.xyz/ziran/ziran/src/branch/master/tests/coverage/databases',
+        'SQLite programs use the library that Ziran’s SQLite module builds. '
+        'One DuckDB program checks errors and cleanup. The others run queries. '
         'PostgreSQL programs use a private server with TLS and Kerberos. '
         'MySQL and MariaDB programs use Ziran’s own client and private servers with TLS. '
         'A pass means a test client directly called this function and exited successfully. '
         'Functions without a recorded call are untested here, including unavailable functions. '
-        'The table below names the functions that cannot apply to this library or to ZX, with the reason. '
-        'See each database’s build report for missing symbols. These tests do not establish full API or server compatibility.',
+        'The table below names the functions that cannot apply to this library or to Ziran, with the reason. '
+        'See the report of each database for functions that do not link. Tested on Linux. '
+        'These tests do not show full API or server compatibility.',
         'python3 -B modules/sqlite/build-linux.py\npython3 -B modules/duckdb/build-linux.py\n'
         'python3 -B modules/libpq/build-linux.py --server\npython3 -B modules/mysql/tests/download.py\n'
         'python3 -B tests/coverage/databases/client.py\npython3 -B tests/coverage/databases/calls.py\n'

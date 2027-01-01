@@ -27,7 +27,7 @@ def platform_inventories():
            f'https://dl.google.com/android/repository/platform-{level}_r{revision:02}.zip')
     yield 'android', 'Android', sum(android['reference'].values()), 'Java APIs', sdk
     for name, label, scope in [('android-ndk', 'Android NDK', 'Native C APIs'),
-                               ('linux', 'Linux', 'Syscall ABIs'),
+                               ('linux', 'Linux', 'System calls'),
                                ('windows', 'Windows', 'Win32 APIs')]:
         pin = json.loads((COMPATIBILITY / f'{name}.json').read_text())
         version = pin['version']

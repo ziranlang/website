@@ -1294,7 +1294,7 @@ def content(report, scorecard):
             'hard-link creation, preventing full tests of six exports. With '
             'AT_SYMLINK_NOFOLLOW, fstatat and fstatat64 reported 18 bytes for a link whose '
             'target readlinkat returned in four bytes. Both x86 references and both Ziran '
-            'executors reported four bytes. All eight ARMv7 exports remain uncredited.</p>'
+            'runs reported four bytes. All eight ARMv7 exports remain uncredited.</p>'
             '<p>Checks against the pinned static libz archives cover checksums, combining partial '
             f'checksums, buffer limits, compressed data and invalid streams on {measured["zlib"]}. '
             f'Gzip file checks on {measured["gzip"]} include appends, flushes, file positions, '
