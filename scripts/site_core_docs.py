@@ -93,6 +93,7 @@ NOTES = {
     ),
     'i18n/decimal': 'Pass a locale tag and a canonical signed 64-bit decimal string. The result uses local digits, grouping and signs. Invalid or out-of-range integers return null.',
     'i18n/i18n': 'Build a translation function from ordered catalogs. The function reads the array on each call, so replacing a catalog updates later translations.',
+    'i18n/resources': 'Import offline catalogs with .txt?resource and pass them to createResourceI18n in language order. It decodes the selected UTF-8 catalog and replaces its index when you switch languages.',
     'i18n/languages': 'Use matching indices to pair language codes with names and writing directions. Query systemLanguage for the host selection.',
     'json/diagnostics': (
         'Call validate(text) to check a JSON string without building a value. If ok is true, code is “ok” and '
