@@ -1,6 +1,7 @@
 # Changelog
 
 ## [Unreleased]
+- The React Native report counts React Native on Android and has a new measurement. What is for iOS alone has its own list with its number and is marked as not measured.
 - SQLite has one coverage report for SQL, extensions and the C API, with the cause of each failing and untested check. Each other database has one report too, and a C function counts once there: it passes when it links and a test program calls it. Database and x86 reports can search their checks again.
 - The CUI Lua gallery now draws the wave chart with numeric samples.
 - Shader coverage now checks WGSL buffer views, subgroup election and external textures against Tint alongside the GLSL results.

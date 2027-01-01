@@ -74,7 +74,7 @@ SUITES = {
     "html": ("HTML", "HTML engine", "Cases exercise the native HTML parser, form rules, input models and web APIs. A missing browser global fails its program before dependent calls run. Ten informational sections use document parsing only, with case IDs starting with reference-fragment-. These results do not establish browser conformance."),
     "css": ("CSS", "CSS engine", "Native computed declarations, logical box mappings, selectors, conditions, tokenization, numeric values, animation timing, gradient sampling, border painting and bounded grid track sizing/placement. Paired @supports queries test valid and invalid declarations and selectors. Media queries check recognition independently of device settings. Query results do not establish rendering support."),
     "react": ("React", "React API", "The inventory covers React production exports and component members, JSX and compiler runtimes, and the React DOM main, client, server, static and test utility entries. The same TSX component runs with React DOM and as a compiled ZX view in Chromium. The cases exercise state updates, keyed children, reducers, refs, memoization and element helpers. ZX provides its own root binding and component wrapper. A failed import counts as a compiler failure."),
-    "react-native": ("React Native", "React Native API", "The inventory covers every export and declared member of the pinned React Native package, including component props, style properties and event types. The same TypeScript cases run on React Native\u2019s own JavaScript, with stand-ins for its Android host, and as a compiled ZX application in a private Linux window. Each answer must be identical. Cases cover animation, gestures, styles, events and platform services. Component props and types without a case stay Untested. Visual output and iOS services are outside this measurement."),
+    "react-native": ("React Native", "React Native on Android", "The count covers React Native on Android: every export and declared member of the package that does something there, such as component props, style properties, events and platform services. The same TypeScript cases run in React Native and in Ziran, and each answer must be identical. Most cases run in a private Linux window. Text lines, dialogs, fields, reading direction and system settings are also compared with the original React Native app on an Android phone, at one display density. Names without a case stay Untested. iOS is not measured: what React Native has for iOS alone is listed below with its own number, and so is what does nothing on Android."),
     "x-charts": ("MUI X Charts", "MUI X Charts API", "The inventory tracks public exports from the pinned @mui/x-charts entry. Chromium compares chart geometry, text and colors from the same TSX inputs using upstream MUI X Charts and Ziran. Each passing row covers the recorded examples only."),
     "mui": ("MUI", "Material UI API", "The inventory covers all public exports from the pinned Material UI entry. Chromium compares the same TSX with upstream Material UI and the ZX material module. Cases check selected interactions, accessible roles, element structure and layout. A passing case covers only its tested props and behavior."),
     "cui": ("CUI", "CUI headers and bindings", "Chromium runs the compiled ZX bindings with the CUI software renderer and checks pixels, layout, editing, input and focus. Native C tests exercise the pinned upstream engine and renderer directly. Each upstream result covers the behavior named by its case. Native checks do not establish that a declaration is exposed through a ZX binding."),
@@ -1809,6 +1809,19 @@ def css_limits():
             f'<ul>{rows}</ul></details>')
 
 
+def exclusion_list(label, rows):
+    items = "".join(f'<li><a href="{escape(x["url"])}">{escape(x["name"])}</a>: {escape(x["reason"])}</li>'
+                    for x in rows)
+    return f'<details><summary>{label} · {sum(x.get("count", 1) for x in rows):,}</summary><ul>{items}</ul></details>'
+
+
+def exclusion_groups(excluded):
+    """What React Native has for iOS alone, apart from what does nothing on Android."""
+    ios = [x for x in excluded if re.search(r"\biOS\b", x["reason"]) or x["id"].startswith("InputAccessoryView")]
+    rest = [x for x in excluded if x not in ios]
+    return {"Only for iOS, not measured": ios, "Without effect for programs on Android, not counted": rest}
+
+
 def section(name, suite, measured, *, grammar=None, packages=None):
     label, title, description = SUITES[name]
     if name == 'lua':
@@ -1907,10 +1920,9 @@ def section(name, suite, measured, *, grammar=None, packages=None):
     excluded = suite.get("excluded", [])
     if name == "javascript":
         excluded = [{**item, "url": item["url"].replace("/blob/", "/tree/")} for item in excluded]
-    exclusion_rows = "".join(f'<li><a href="{escape(x["url"])}">{escape(x["name"])}</a>: {escape(x["reason"])}</li>' for x in excluded)
-    excluded_count = sum(x.get("count", 1) for x in excluded)
     exclusion_label = 'Files that the test program cannot run, counted as untested' if name == 'javascript' else 'Reference exclusions'
-    exclusions = f'<details><summary>{exclusion_label} · {excluded_count:,}</summary><ul>{exclusion_rows}</ul></details>' if excluded else ""
+    groups = exclusion_groups(excluded) if name == "react-native" else {exclusion_label: excluded}
+    exclusions = "".join(exclusion_list(label, rows) for label, rows in groups.items() if rows)
     inputs = f'<details id="{name}-inputs"><summary>{label} inputs and source hashes</summary><ul class="evidence">{"".join(evidence)}</ul></details>' if evidence else ""
     sampling = ""
     if name == "javascript":
