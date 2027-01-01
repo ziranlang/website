@@ -242,8 +242,9 @@ class CoverageCatalog(unittest.TestCase):
         self.assertEqual({row['id']: row['reason'] for row in suite['features'] if 'reason' in row}, excluded)
         self.assertFalse(observed & excluded.keys())
         # Dropping a runtime hit must leave the row untested even when it still links.
-        trace = calls['clients']['sqlite-c']['modules/sqlite/tests/statement.c']['calls']
-        trace.remove('sqlite3_bind_null')
+        for trace in (row['calls'] for row in calls['clients']['sqlite-c'].values()):
+            if 'sqlite3_bind_null' in trace:
+                trace.remove('sqlite3_bind_null')
         changed = db.execution_suite(inventory, clients, calls)
         row = next(row for row in changed['features'] if row['id'] == 'sqlite-c/sqlite3_bind_null')
         self.assertEqual((row['status'], row['cases']), ('untested', []))
