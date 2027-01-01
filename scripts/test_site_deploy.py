@@ -3,6 +3,7 @@ from functools import cache
 from hashlib import sha256
 import json
 from pathlib import Path
+import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import call, patch
@@ -10,6 +11,7 @@ from urllib.error import HTTPError
 
 import site_assets as assets
 import site_deploy as deploy
+import site_paths
 
 HEAD = 'a' * 40
 RECORD = json.dumps({'commit': HEAD}).encode()
@@ -68,6 +70,58 @@ class Publication(unittest.TestCase):
         for body in (b'null', b'{}', b'{"commit":null}', b'{"commit":"abc"}'):
             with patch.object(deploy, 'public_file', return_value=body), self.assertRaises(ValueError):
                 deploy.live_commit()
+
+    def test_the_order_of_publications_survives_a_rewritten_history(self):
+        def git(folder, *args):
+            return subprocess.run(['git', '-C', folder, '-c', 'user.name=test', '-c', 'user.email=test@localhost', *args],
+                                  check=True, capture_output=True, text=True).stdout.strip()
+
+        def commit(folder, text):
+            git(folder, 'commit', '-q', '--allow-empty', '-m', text)
+            return git(folder, 'rev-parse', 'HEAD')
+
+        with TemporaryDirectory() as scratch:
+            root = Path(scratch).resolve()
+            sdk, website = root / 'sdk', root / 'website'
+            for folder in (sdk, website):
+                folder.mkdir()
+                git(folder, 'init', '-q', '-b', 'master')
+            first, second, third = (commit(website, text) for text in ('first', 'second', 'third'))
+            purged = commit(sdk, 'live before the rewrite')
+            git(sdk, 'checkout', '-q', '--orphan', 'rewritten')
+            base = commit(sdk, 'rewritten')
+            git(sdk, 'checkout', '-q', '-b', 'side')
+            side = commit(sdk, 'side')
+            git(sdk, 'checkout', '-q', 'rewritten')
+            commit(sdk, 'main')
+            git(sdk, 'merge', '-q', '-m', 'merge', 'side')
+            git(sdk, 'branch', '-q', '-M', 'rewritten', 'master')
+            main, newest = git(sdk, 'rev-parse', 'HEAD^'), commit(sdk, 'newest')
+
+            def superseded(live, website_commit, head, checkout=second):
+                with TemporaryDirectory() as work:
+                    copies = Path(work) / 'sdk', Path(work) / 'website'
+                    subprocess.run(['git', 'clone', '-q', f'file://{sdk}', copies[0]], check=True)
+                    subprocess.run(['git', 'clone', '-q', '--depth', '1', f'file://{website}', copies[1]], check=True)
+                    git(copies[1], 'fetch', '-q', '--depth', '1', 'origin', checkout)
+                    git(copies[1], 'checkout', '-q', checkout)
+                    record = json.dumps({'commit': live, 'website': website_commit}).encode()
+                    with patch.object(deploy, 'ROOT', copies[0]), patch.object(deploy, 'WEBSITE', copies[1]), \
+                            patch.object(site_paths, 'WEBSITE', copies[1]), \
+                            patch.object(deploy, 'public_file', return_value=record):
+                        return deploy.superseded(head)
+
+            self.assertFalse(superseded(base, third, newest))
+            self.assertTrue(superseded(newest, first, base))
+            self.assertFalse(superseded(purged, first, newest))
+            self.assertFalse(superseded(purged, second, newest))
+            self.assertTrue(superseded(purged, third, newest))
+            # Two lines of the same history stay unordered, and so do unknown commits.
+            for live, website_commit, head in [(side, first, main), (purged, None, newest), (purged, 'f' * 40, newest)]:
+                with self.assertRaisesRegex(SystemExit, 'not part of the history'):
+                    superseded(live, website_commit, head)
+            with self.assertRaisesRegex(SystemExit, 'not on origin/master'):
+                superseded(base, first, purged)
 
     def test_android_preflight_checks_rendered_links_and_captures(self):
         with TemporaryDirectory() as scratch, patch.object(deploy, 'SITE', Path(scratch)):

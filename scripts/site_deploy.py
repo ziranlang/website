@@ -16,6 +16,8 @@ and /cui down. This refuses unless:
 
 Both kinds of deploy publish only commits that are on origin/master, record the
 commit in /build.json and never replace a newer commit's pages with older ones.
+After a rewrite of the SDK's history, the commit of this repository in that file
+decides which pages are newer.
 
 CI passes --from-commit: it renders the pages in a fresh checkout of the pushed
 commit, so changed files under site/ are the build itself, and every file
@@ -122,8 +124,8 @@ def public_file(url):
         return response.read()
 
 
-def live_commit():
-    """The commit the live site was built from, or None before the first record."""
+def live_build():
+    """What the live site was built from, or None before the first record."""
     try:
         body = public_file(BUILD_RECORD)
     except urllib.error.HTTPError as error:
@@ -137,7 +139,12 @@ def live_commit():
     commit = record.get('commit') if isinstance(record, dict) else None
     if not isinstance(commit, str) or not re.fullmatch('[0-9a-f]{40}', commit):
         raise ValueError(f'Invalid commit in {BUILD_RECORD}')
-    return commit
+    return record
+
+
+def live_commit():
+    record = live_build()
+    return record and record['commit']
 
 
 def coverage_scores(html):
@@ -213,8 +220,8 @@ def verify_publication(head, expected, android):
     sys.exit(f'Upload completed but could not verify {head} on ziran.run: {reason}')
 
 
-def is_ancestor(older, newer):
-    return subprocess.run(['git', '-C', str(ROOT), 'merge-base', '--is-ancestor', older, newer],
+def is_ancestor(older, newer, repository=None):
+    return subprocess.run(['git', '-C', str(repository or ROOT), 'merge-base', '--is-ancestor', older, newer],
                           capture_output=True).returncode == 0
 
 
@@ -223,13 +230,32 @@ def superseded(head):
     git('fetch', '--quiet', 'origin', 'master')
     if not is_ancestor(head, 'origin/master'):
         sys.exit(f'Not deploying: {head} is not on origin/master')
-    live = live_commit()
-    if live is None or is_ancestor(live, head):
+    record = live_build()
+    if record is None:
         return False
-    if is_ancestor(head, live):
+    live = record['commit']
+    older, newer = is_ancestor(live, head), is_ancestor(head, live)
+    # Only commits of origin/master are published. When it does not hold the live one,
+    # its history was rewritten. The sources of the website then tell which is newer.
+    if not (older or newer or is_ancestor(live, 'origin/master')):
+        older, newer = compare_website(record.get('website'))
+    if older:
+        return False
+    if newer:
         print(f'Not deploying {head}: the live site already shows the newer {live}')
         return True
     sys.exit(f'Not deploying: the live commit {live} is not part of the history of {head}')
+
+
+def compare_website(live):
+    """Whether the website commit LIVE is part of the history of this one, and the reverse."""
+    if not isinstance(live, str) or not re.fullmatch('[0-9a-f]{40}', live):
+        return False, False
+    # A publication checks out only the newest commit, without its history.
+    shallow = website_git('rev-parse', '--is-shallow-repository') == 'true'
+    website_git('fetch', '--quiet', *(['--unshallow'] if shallow else []), 'origin', 'master')
+    head = website_git('rev-parse', 'HEAD')
+    return is_ancestor(live, head, WEBSITE), is_ancestor(head, live, WEBSITE)
 
 
 def main():
