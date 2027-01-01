@@ -139,6 +139,7 @@ NOTES = {
     'text/ascii': 'Trim text, compare strings ignoring ASCII case or parse an integer.',
     'text/concat': 'Join a sequence of strings in order. Include any separators in the parts array.',
     'text/fit': 'Match candidate sizes to measured heights and choose a fit under the supplied maximum height.',
+    'process/console': 'Take over the terminal a program was started in: single keys, size, input and output. The terminal is restored at the end, also after a signal. Without a terminal, open returns false.',
     'process/folders': 'List whole folders within limits for depth, folders and entries. Copy files, links and folders with their permissions, and resolve paths whose last parts do not exist yet.',
     'ip/socks5': 'Write and read the messages of a SOCKS5 proxy connection: greeting, password login, request, reply and UDP datagram. Sockets stay with the caller. A reader returns null until its message is complete, and throws if it is malformed.',
     'text/glob': 'Tell whether a path matches a pattern with *, ?, **, [a-z] and {a,b}, as ripgrep reads them. Only ** and classes cross a slash. An invalid pattern throws.',
