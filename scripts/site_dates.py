@@ -13,7 +13,7 @@ import site_evidence
 from site_paths import SDK as ROOT
 SITE = ROOT / "website/site"
 DATA = ROOT / "tests/coverage/dates"
-SOURCE = "https://git.waozi.xyz/ziran/ziran/src/branch/master/tests/coverage/dates"
+SOURCE = "https://git.waozi.xyz/ziran/coverage/src/branch/master/dates"
 PY = "https://docs.python.org/3.13/library/"
 TS = "TypeScript 7.0.2 · Node 26.15.0"
 LIBRARY = "Day and month shifts and month boundaries on Gregorian dates. Each result compares the shared civil module with the upstream library. See the separate API report for package imports and individual members."

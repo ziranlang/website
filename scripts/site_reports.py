@@ -94,7 +94,7 @@ SUITES = {
 SUITES.update({
     'compression': ('Compression', 'DEFLATE, zlib, gzip and LZ4', 'Each check groups related inputs. Every input and applicable encoder level must pass for the group to pass. These native C99 tests cover selected requirements. ZIP archives, LZ4 frames and other platforms are outside this score.'),
     'commonmark': ('CommonMark', 'CommonMark 0.31.2 sections and examples', 'Official specification examples compare the neutral Markdown core with exact specification HTML. Failures include serialization differences as well as behavior gaps; they do not all indicate different document semantics. Each specification heading has a separate authored comparison. The examples sample observable behavior and leave broader prose requirements unverified. Marked API expectations remain separate.'),
-    'gfm': ('GFM', 'GFM sections and examples', 'All 677 examples from the published GFM 0.29-gfm specification compare exact HTML through the neutral Markdown core, using the upstream per-example extension protocol. Separate authored probes sample each heading. These results leave broader prose requirements, mixed extension settings and GitHub sanitization unverified. Default-profile and mixed-document reference differences remain <a href="https://git.waozi.xyz/ziran/ziran/src/branch/master/tests/coverage/standards/MARKDOWN.md">separate evidence with recorded limits</a>.'),
+    'gfm': ('GFM', 'GFM sections and examples', 'All 677 examples from the published GFM 0.29-gfm specification compare exact HTML through the neutral Markdown core, using the upstream per-example extension protocol. Separate authored probes sample each heading. These results leave broader prose requirements, mixed extension settings and GitHub sanitization unverified. Default-profile and mixed-document reference differences remain <a href="https://git.waozi.xyz/ziran/coverage/src/branch/master/standards/MARKDOWN.md">separate evidence with recorded limits</a>.'),
     'csv': ('CSV', 'RFC 4180 rules and checks', 'Selected RFC 4180 section 2 ASCII ABNF and equal-width validation checks use independent fields and legal output bytes. API-only empty-input and roundtrip conventions earn no conformance credit. Header and charset checks cover explicit header choices and the UTF-8 and US-ASCII profiles.'),
     'tsv': ('TSV', 'IANA TSV rules and checks', 'Selected record and field checks against the IANA text/tab-separated-values registration: header plus records, literal text, tabs as separators and equal field counts. Quoted CSV dialect behavior earns no standard credit. Media checks cover declared character sets and 7-bit and 8-bit transfer encodings.'),
     'yaml': ('YAML', 'PyYAML safe_load', 'The portable data reader is compared with PyYAML 6.0.2 on selected single documents, scalar values, block and flow collections, and invalid input. Rejection requires a ValueError. This profile excludes general tag construction, anchors, block scalars and serialization.'),
@@ -266,7 +266,7 @@ CORE_EXAMPLES = {
     'tcpip': '/core/tcpip', 'ip': '/core/ip',
     'json': '/core/json',
     'compression': '/core/zip',
-    'yaml': 'https://git.waozi.xyz/ziran/ziran/src/branch/master/tests/coverage/python/programs/import_yaml.py',
+    'yaml': 'https://git.waozi.xyz/ziran/coverage/src/branch/master/python/programs/import_yaml.py',
     'csv': '/core/csv',
     'tsv': '/core/csv',
     'commonmark': '/core/text',
@@ -1986,13 +1986,13 @@ def section(name, suite, measured, *, grammar=None, packages=None):
         gallery = '<a href="/coverage/go">Go grammar and standard library</a>'
     if name == "python":
         programs = len({r['id'].split('.py-')[0] for r in suite['results']})
-        gallery = f'<a href="#python-benchmark">Core benchmark</a><a href="#tk-benchmark">Tk benchmark</a><a href="/docs/python">Python language guide and limitations →</a><a href="https://git.waozi.xyz/ziran/ziran/src/branch/master/tests/coverage/python/programs">View {programs} Python programs →</a>'
+        gallery = f'<a href="#python-benchmark">Core benchmark</a><a href="#tk-benchmark">Tk benchmark</a><a href="/docs/python">Python language guide and limitations →</a><a href="https://git.waozi.xyz/ziran/coverage/src/branch/master/python/programs">View {programs} Python programs →</a>'
     if name == "java":
         gallery = '<a href="/docs/java">Java language guide →</a><a href="/coverage/libgdx">libGDX API coverage →</a>'
     if name in {"raylib", "raygui"}:
-        gallery = f'<a href="https://git.waozi.xyz/ziran/raylib">C99 module →</a><a href="https://git.waozi.xyz/ziran/ziran/src/branch/master/tests/coverage/{name}/cases.c">View the comparison program →</a>'
+        gallery = f'<a href="https://git.waozi.xyz/ziran/raylib">C99 module →</a><a href="https://git.waozi.xyz/ziran/coverage/src/branch/master/{name}/cases.c">View the comparison program →</a>'
     if name == "direct2d":
-        gallery = '<a href="https://git.waozi.xyz/ziran/direct2d">C99 module →</a><a href="https://git.waozi.xyz/ziran/ziran/src/branch/master/tests/coverage/direct2d/cases.c">View the comparison program →</a>'
+        gallery = '<a href="https://git.waozi.xyz/ziran/direct2d">C99 module →</a><a href="https://git.waozi.xyz/ziran/coverage/src/branch/master/direct2d/cases.c">View the comparison program →</a>'
     if name == "libgdx":
         replay = suite['replay']
         gallery = '<a href="/docs/libgdx#play-petal-catch">Play Petal Catch from the SDK →</a><a href="/coverage/java">Java language coverage →</a>'
@@ -2006,7 +2006,7 @@ def section(name, suite, measured, *, grammar=None, packages=None):
     if name in PY_LIB_SUITES:
         gallery += '<a href="https://git.waozi.xyz/ziran/ziran/src/branch/master/examples/python-libs">Multi-language C99 examples →</a>'
     if name == "tkinter":
-        gallery += '<a href="https://git.waozi.xyz/ziran/ziran/src/branch/master/tests/coverage/tkinter/behavior.py">View the Tkinter program →</a>'
+        gallery += '<a href="https://git.waozi.xyz/ziran/coverage/src/branch/master/tkinter/behavior.py">View the Tkinter program →</a>'
     examples_drilldown = python_library_examples(name) if name in PY_LIB_SUITES else ""
     passed, failed, untested = catalog_counts(name, suite)
     timestamp = measured["generated_at"]

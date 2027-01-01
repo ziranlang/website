@@ -66,7 +66,7 @@ def publish(catalog, card, tag, page, ring):
         <p><strong>{total:,} / {total:,} checks passed</strong> · Native C99 · Linux</p>
         <p>{note}</p><p>Each check counts one input or matrix scenario. The percentage applies only to the listed checks. Full standard conformance and binary interface compatibility are outside this measurement.</p>
         <nav class="report-links"><a href="/coverage?category=Numbers%20%26%20math">Numbers &amp; math</a>
-        <a href="{href}">{reference} reference</a><a href="https://git.waozi.xyz/ziran/ziran/src/branch/master/tests/coverage/numerics">Test source</a>
+        <a href="{href}">{reference} reference</a><a href="https://git.waozi.xyz/ziran/coverage/src/branch/master/numerics">Test source</a>
         <a href="/assets/numerics.json?v={token}">Results and source hashes</a></nav></div>{ring(key, title, counts)}</div>
         <div class="table-wrap"><table class="inventory"><thead><tr><th scope="col">Behavior</th><th scope="col">Passed</th></tr></thead><tbody>{table}</tbody></table></div>
         <h2>Reproduce locally</h2><p>Run from the SDK root with a C99 compiler, Python, Node.js {escape(data['node'])}, NumPy {escape(data['numpy'])} and mpmath {escape(data['mpmath'])}.</p>
