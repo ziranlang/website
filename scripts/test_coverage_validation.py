@@ -18,7 +18,41 @@ import coverage_shards
 import site_reports as site
 
 
+# The 0.14.2 release preserves the ancestry of measurements made before the
+# SDK history rewrite. New measurements belong to the current master history.
+PRE_SPLIT_RELEASE = 'd7394aa27b6a417a0a9e6d1a86e2beda660c6155'
+
+
+def later_revision(commit):
+    revision = site.git('rev-list', '--ancestry-path', '-1', commit + '..HEAD', PRE_SPLIT_RELEASE)
+    if not revision:
+        raise AssertionError(f'No later SDK revision for measurement {commit}')
+    return revision
+
+
+def harness_digest(revision, path):
+    # Compute expected bytes independently of the validator, from the SDK's
+    # exact coverage pin. Never use the working tree or normalize whitespace.
+    root = SDK
+    if path.startswith('tests/coverage/'):
+        root = SDK / 'tests/coverage'
+        revision = site.git('rev-parse', revision + ':tests/coverage')
+        path = path.removeprefix('tests/coverage/')
+    data = subprocess.check_output(['git', 'cat-file', 'blob', revision + ':' + path], cwd=root)
+    return hashlib.sha256(data).hexdigest()
+
+
 class CoverageEvidenceTest(unittest.TestCase):
+    def test_coverage_split_preserves_revision_boundaries(self):
+        split = '23e52336c6cf1c5c3ac0ade0aba91a1307fd1217'
+        self.assertTrue(evidence.ancestor_capture(dict(commit=split), dict(commit=later_revision(split))))
+        self.assertFalse(evidence.ancestor_capture(dict(commit=PRE_SPLIT_RELEASE), dict(commit=split)))
+        path = 'tests/coverage/freeze.ts'
+        for revision in (split, site.git('rev-parse', 'HEAD')):
+            with self.subTest(revision=revision):
+                _, data = evidence.sdk_source(revision, path)
+                self.assertEqual(hashlib.sha256(data).hexdigest(), harness_digest(revision, path))
+
     def test_retired_inventory_keeps_only_the_original_dated_report_in_ci(self):
         suite = site.read_snapshot('txt')['txt']
         suite['features'].append({'id': 'retired'})
@@ -81,7 +115,7 @@ class CoverageEvidenceTest(unittest.TestCase):
         row, = [item for item in measured['inputs'] if item['path'] == path]
         self.assertTrue(row['tracked'])
         self.assertFalse(row['modified'])
-        data = subprocess.check_output(['git', 'cat-file', 'blob', measured['commit'] + ':' + path], cwd=site.ROOT)
+        _, data = evidence.sdk_source(measured['commit'], path)
         self.assertEqual(hashlib.sha256(data).hexdigest(), row['sha256'])
         return json.loads(data)
 
@@ -711,7 +745,7 @@ class CoverageEvidenceTest(unittest.TestCase):
                 suite = site.read_snapshot(name)[name]
                 evidence.validate_scores(suite)
                 baseline = site.validated_capture(suite)
-                current = dict(baseline, commit=site.git('rev-parse', 'HEAD'))
+                current = dict(baseline, commit=later_revision(baseline['commit']))
                 self.assertTrue(evidence.archived_toolchain(suite, baseline, current))
                 for prefix in ('tests/coverage/pylibs/', 'modules/'):
                     inputs = [row for row in current['inputs'] if not row['path'].startswith(prefix)]
@@ -791,7 +825,7 @@ class CoverageEvidenceTest(unittest.TestCase):
         measured = snapshot['measurements'][name]
         baseline = dict(suite=name, commit=measured['commit'], inputs=measured['inputs'])
         report = dict(format=1, commit=baseline['commit'], generated_at=measured['generated_at'])
-        current = dict(baseline, commit=site.git('rev-parse', 'HEAD'))
+        current = dict(baseline, commit=later_revision(baseline['commit']))
         evidence.validate(report, suite, baseline, current)
         self.assertEqual(baseline['commit'], measured['commit'])
         self.assertFalse(evidence.same_standalone_inputs(suite, current, baseline))
@@ -808,7 +842,7 @@ class CoverageEvidenceTest(unittest.TestCase):
     def test_frozen_snapshot_requires_identical_bytes(self):
         suite = site.read_snapshot('re')['re']
         baseline = site.validated_capture(suite)
-        current = dict(baseline, commit=site.git('rev-parse', 'HEAD'))
+        current = dict(baseline, commit=later_revision(baseline['commit']))
         self.assertTrue(evidence.same_frozen_inputs(suite, baseline, current))
         inputs = baseline['inputs']
         for changed in (inputs[1:], inputs + [inputs[0]],
@@ -872,7 +906,7 @@ class CoverageEvidenceTest(unittest.TestCase):
     def test_language_archive_keeps_web_inputs_and_proves_harness(self):
         revision = site.git('rev-parse', 'HEAD')
         paths = ['tests/coverage/freeze.ts', 'scripts/site_coverage.py']
-        inputs = [dict(path=p, sha256=hashlib.sha256((site.git('show', f'{revision}:{p}') + '\n').encode()).hexdigest())
+        inputs = [dict(path=p, sha256=harness_digest(revision, p))
                   for p in paths]
         inputs.extend(dict(path=p, sha256='0' * 64) for p in
                       ['src/compiler/codegen/link.c', 'src/compiler/frontends/c99/include/math.h',
@@ -905,10 +939,8 @@ class CoverageEvidenceTest(unittest.TestCase):
             paths = [*harness, 'src/ui/html/dom.c', 'src/zx/execute.c', 'src/platform/web/execution.ts',
                      'src/compiler/frontends/c99/include/math.h', f'tests/coverage/{name}/cases.ts',
                      'modules/text/html/document.c', 'src/compiler/frontends/java/parser.c']
-            def digest(path):
-                source = site.git('show', revision + ':' + path) + '\n'
-                return hashlib.sha256(source.encode()).hexdigest()
-            inputs = [dict(path=path, sha256=digest(path) if path in harness else 'a' * 64) for path in paths]
+            inputs = [dict(path=path, sha256=harness_digest(revision, path) if path in harness else 'a' * 64)
+                      for path in paths]
             captured = dict(suite=name, commit=revision, inputs=inputs)
             keys = ['compiler', 'reference']
             if name == 'html':
@@ -1095,7 +1127,7 @@ class CoverageEvidenceTest(unittest.TestCase):
 
     def test_javascript_archive_proves_sources_edited_after_the_run(self):
         old = '40681e2776cb6607e95c5d47b9245f7772792ba9'
-        new = site.git('rev-parse', 'HEAD')
+        new = later_revision(old)
         edited = ['Makefile', 'package.json', 'tests/coverage/README.md', 'tests/coverage/javascript/progress.ts']
         runner = 'zx-runner/desktop.mk'
 
@@ -1170,7 +1202,7 @@ class CoverageEvidenceTest(unittest.TestCase):
         revision = site.git('rev-parse', 'HEAD')
         paths = ['tests/coverage/freeze.ts', 'scripts/site_coverage.py', 'ziran',
                  'tests/zx-image/web_browser.mjs', 'tests/coverage/python/cases.ts', 'tests/coverage/web-engine.ts']
-        inputs = [dict(path=p, sha256=hashlib.sha256((site.git('show', f'{revision}:{p}') + '\n').encode()).hexdigest())
+        inputs = [dict(path=p, sha256=harness_digest(revision, p))
                   for p in paths]
         capture = dict(suite='python', commit=revision, inputs=inputs)
         keys = {'compiler', 'runner', 'worker', 'reference', 'native_runtime', 'native_headers',
@@ -1197,7 +1229,7 @@ class CoverageEvidenceTest(unittest.TestCase):
     def test_archive_keeps_case_and_module_checks(self):
         suite = site.read_snapshot('ip')['ip']
         baseline = site.validated_capture(suite)
-        current = dict(baseline, commit=site.git('rev-parse', 'HEAD'))
+        current = dict(baseline, commit=later_revision(baseline['commit']))
         self.assertTrue(evidence.archived_toolchain(suite, baseline, current))
         for prefix in ('modules/ip/', 'tests/coverage/ip/'):
             inputs = [row for row in current['inputs'] if not row['path'].startswith(prefix)]
