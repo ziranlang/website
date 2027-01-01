@@ -1,8 +1,8 @@
 {
-  "utc": "2026-12-30T17:04:18+00:00",
+  "utc": "2027-01-01T01:28:40+00:00",
   "inputs": {
     "modules/bytes/ieee754.h": "5307acaae94536f601c02b2f10cdf804c8ffb699215b79ce2bcb2dbb2842ac2e",
-    "modules/math/bigint.h": "5b315e1ff30989243e31a64034cfb983f1a6f67bf7d22a93f87f5e4d09885330",
+    "modules/math/bigint.h": "b50d69d3cc454931ad05f32bd242f18c444a11edf1fb506d1466c5f69fde0017",
     "modules/math/decimal.h": "b15393631e4c44ebb9a1ce4e7542e26a64a84c4a4d67d92cb036c7ec066e9011",
     "modules/math/digits.h": "b093039f17f962cf08a684516102f47304be8c9f20abedf0b04c7cc301d2f0f7",
     "modules/math/libm.h": "dba95d7aed2009b7ec366f1e268aacef07d572905ef9616ac2645c57756f59e5",

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="C functions that compile and link" />
+    <meta name="description" content="Functions of the C client" />
     <link rel="canonical" href="https://ziran.run/coverage/postgresql" />
     <link rel="icon" href="../assets/logo-capybara.png" type="image/png" />
     <title>PostgreSQL coverage · Ziran</title>
@@ -164,22 +164,21 @@
           <div>
             <h1>PostgreSQL</h1>
             <p>
-              <strong>204 / 205 passed</strong> · C functions that compile and link ·
-              2027-01-01
+              <strong>204 / 205 passed</strong> · Functions of the C client · 2027-01-01
             </p>
             <p>
-              These checks show whether an app can include &lt;libpq-fe.h&gt; and link
-              each function in the list of libpq 17.4. They do not run the functions or
-              check their parameters. Tested on Linux.
+              Each function in the list of libpq 17.4 counts once. It passes when an app
+              can link it and a test program calls it without errors. The test programs
+              use a private PostgreSQL server with TLS and Kerberos. A pass does not
+              cover every parameter or server. Tested on Linux.
             </p>
             <nav class="report-links">
               <a href="/coverage?category=Databases">Databases</a>
               <a
                 href="https://github.com/postgres/postgres/blob/REL_17_4/src/interfaces/libpq/exports.txt"
                 >libpq 17.4 reference</a
-              ><a
-                href="/coverage/database-calls?category=PostgreSQL#database-calls-features"
-                >204 of 205 called by test programs</a
+              ><a href="https://git.waozi.xyz/ziran/libpq/src/branch/master/tests"
+                >C programs for the tests</a
               >
             </nav>
           </div>
@@ -371,6 +370,11 @@
           data-suite="postgresql"
         >
           <summary>Explore all 205 PostgreSQL entries</summary>
+          <span
+            id="database-calls-features"
+            class="catalog-anchor"
+            aria-hidden="true"
+          ></span>
 
           <div class="toolbar">
             <label
@@ -404,12 +408,7 @@
                 <option value="untested">Untested</option>
               </select></label
             >
-            <label
-              >Case coverage<select id="postgresql-depth">
-                <option value="all">All cases</option>
-                <option value="single">With one registered case (204)</option>
-              </select></label
-            >
+
             <label
               >Case result<select id="postgresql-outcome">
                 <option value="all">All results</option>
@@ -440,21 +439,21 @@
           <p id="postgresql-empty" hidden>No features match these filters.</p>
           <noscript><p>Enable JavaScript to search the feature matrix.</p></noscript>
         </details>
-        <h2>Untested because they cannot apply</h2>
+        <h2 id="untested">Untested · 1</h2>
         <div class="table-wrap">
           <table class="inventory">
             <thead>
               <tr>
-                <th scope="col">Library</th>
-                <th scope="col">Functions</th>
-                <th scope="col">Reason</th>
+                <th scope="col">Group</th>
+                <th scope="col">Checks</th>
+                <th scope="col">Cause</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th scope="row">PostgreSQL</th>
-                <td data-label="Functions"><code>pgresStatus</code></td>
-                <td data-label="Reason">
+                <th scope="row">libpq</th>
+                <td data-label="Checks"><code>pgresStatus()</code></td>
+                <td data-label="Cause">
                   A table of texts, not a function. PQresStatus reads it.
                 </td>
               </tr>
@@ -479,8 +478,8 @@ python3 -B website/scripts/site_databases.py</code></pre>
     <script type="application/json" id="snapshot-data">
       {
         "postgresql": {
-          "utc": "2027-01-01",
           "source_sha256": "859f8735a7105202f9aec9c5c394d00ad144f9236245fcf5ff294171626f61ca",
+          "utc": "2027-01-01",
           "categories": [
             "COPY",
             "Cancellation",
@@ -500,34 +499,15 @@ python3 -B website/scripts/site_databases.py</code></pre>
           },
           "shards": {
             "features": [
-              "/assets/coverage/postgresql/features-0.json?v=9f654957dd0501be"
+              "/assets/coverage/postgresql/features-0.json?v=038913e118dd669f"
             ],
-            "results": ["/assets/coverage/postgresql/results-0.json?v=81d73c8e0f4ad9bb"]
+            "results": ["/assets/coverage/postgresql/results-0.json?v=871ba282291b7ab1"]
           }
         },
         "measurements": {
           "postgresql": {}
         },
-        "groups": {
-          "single": {
-            "title": "with one registered case",
-            "indices": [
-              0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
-              21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38,
-              39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56,
-              57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74,
-              75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92,
-              93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108,
-              109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123,
-              124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138,
-              139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153,
-              154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168,
-              169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183,
-              184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198,
-              199, 201, 202, 203, 204
-            ]
-          }
-        }
+        "groups": {}
       }
     </script>
   </body>

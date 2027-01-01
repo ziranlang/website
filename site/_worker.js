@@ -79,6 +79,23 @@ export default {
       }
       return Response.redirect(url.toString(), 301);
     }
+    // Each database report has the recorded calls of its functions.
+    if (/^\/coverage\/database-calls(?:\.html|\/)?$/.test(url.pathname)) {
+      const database = url.searchParams.get("category");
+      const report = ["SQLite", "PostgreSQL", "MySQL", "MariaDB", "DuckDB"].includes(
+        database
+      );
+      url.pathname = report ? "/coverage/" + database.toLowerCase() : "/coverage";
+      if (!report) {
+        url.search = "?category=Databases";
+      } else {
+        url.searchParams.delete("category");
+        if (database === "SQLite") {
+          url.searchParams.set("depth", "c-api");
+        }
+      }
+      return Response.redirect(url.toString(), 301);
+    }
     if (url.pathname.startsWith("/guide/") || url.pathname.startsWith("/packages/")) {
       return Response.redirect(url.origin + "/docs", 301);
     }

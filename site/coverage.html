@@ -407,9 +407,9 @@
         </div>
         <div class="catalog-panel">
           <div class="catalog-stats">
-            <div><strong>123</strong><span>entries</span></div>
+            <div><strong>122</strong><span>entries</span></div>
             <div><strong>14</strong><span>categories</span></div>
-            <div><strong>78</strong><span>references</span></div>
+            <div><strong>77</strong><span>references</span></div>
           </div>
         </div>
       </header>
@@ -432,7 +432,6 @@
               <option>Android</option>
               <option>Android NDK</option>
               <option>BLAS</option>
-              <option>C client tests</option>
               <option>C99</option>
               <option>CPython</option>
               <option>CSS</option>
@@ -510,7 +509,7 @@
             </select>
           </label>
           <output id="catalog-count" class="catalog-count" aria-live="polite"
-            >123 entries</output
+            >122 entries</output
           >
         </div>
         <div class="category-chips" role="group" aria-label="Capability category">
@@ -6845,9 +6844,14 @@
             class="catalog-anchor"
             aria-hidden="true"
           ></span
-          ><span id="sqlite-c-card" class="catalog-anchor" aria-hidden="true"></span>
+          ><span id="sqlite-c-card" class="catalog-anchor" aria-hidden="true"></span
+          ><span
+            id="database-calls-card"
+            class="catalog-anchor"
+            aria-hidden="true"
+          ></span>
           <h2 class="coverage-category">
-            Databases<span aria-label="6 entries">6</span>
+            Databases<span aria-label="5 entries">5</span>
           </h2>
           <div class="catalog-grid">
             <article
@@ -6945,7 +6949,7 @@
               class="standard-card catalog-card"
               data-category="Databases"
               data-tags="libpq 17.4"
-              data-search="postgresql postgresql databases c functions that compile and link libpq 17.4"
+              data-search="postgresql postgresql databases functions of the c client libpq 17.4"
             >
               <div class="card-heading">
                 <h3 id="postgresql-card-title">PostgreSQL</h3>
@@ -7015,7 +7019,7 @@
                 </li>
               </ul>
               <div class="card-actions">
-                <small>C functions that compile and link</small
+                <small>Functions of the C client</small
                 ><a
                   class="card-details"
                   href="/coverage/postgresql"
@@ -7035,7 +7039,7 @@
               class="standard-card catalog-card"
               data-category="Databases"
               data-tags="libmysqlclient 8.4.4"
-              data-search="mysql mysql databases c functions that compile and link libmysqlclient 8.4.4"
+              data-search="mysql mysql databases functions of the c client libmysqlclient 8.4.4"
             >
               <div class="card-heading">
                 <h3 id="mysql-card-title">MySQL</h3>
@@ -7103,7 +7107,7 @@
                 </li>
               </ul>
               <div class="card-actions">
-                <small>C functions that compile and link</small
+                <small>Functions of the C client</small
                 ><a
                   class="card-details"
                   href="/coverage/mysql"
@@ -7123,7 +7127,7 @@
               class="standard-card catalog-card"
               data-category="Databases"
               data-tags="MariaDB client API, December 2026"
-              data-search="mariadb mariadb databases c functions that compile and link mariadb client api, december 2026"
+              data-search="mariadb mariadb databases functions of the c client mariadb client api, december 2026"
             >
               <div class="card-heading">
                 <h3 id="mariadb-card-title">MariaDB</h3>
@@ -7190,7 +7194,7 @@
                 </li>
               </ul>
               <div class="card-actions">
-                <small>C functions that compile and link</small
+                <small>Functions of the C client</small
                 ><a
                   class="card-details"
                   href="/coverage/mariadb"
@@ -7210,7 +7214,7 @@
               class="standard-card catalog-card"
               data-category="Databases"
               data-tags="DuckDB 1.2.2"
-              data-search="duckdb duckdb databases c functions that compile and link duckdb 1.2.2"
+              data-search="duckdb duckdb databases functions of the c client duckdb 1.2.2"
             >
               <div class="card-heading">
                 <h3 id="duckdb-card-title">DuckDB</h3>
@@ -7278,7 +7282,7 @@
                 </li>
               </ul>
               <div class="card-actions">
-                <small>C functions that compile and link</small
+                <small>Functions of the C client</small
                 ><a
                   class="card-details"
                   href="/coverage/duckdb"
@@ -7290,98 +7294,6 @@
                   title="Runnable examples in six languages"
                   aria-label="DuckDB examples in six languages"
                   >Examples</a
-                >
-              </div>
-            </article>
-            <article
-              id="database-calls-card"
-              class="standard-card catalog-card"
-              data-category="Databases"
-              data-tags="C client tests"
-              data-search="database-calls database client calls databases c functions called by test programs c client tests"
-            >
-              <div class="card-heading">
-                <h3 id="database-calls-card-title">Database client calls</h3>
-                <a
-                  class="card-tag"
-                  href="https://git.waozi.xyz/ziran/ziran/src/branch/master/tests/coverage/databases"
-                  title="reference: C client tests · Database client calls"
-                  aria-label="reference: C client tests · Database client calls"
-                  ><span class="tag-prefix">reference:</span> C client tests<span
-                    class="tag-arrow"
-                    aria-hidden="true"
-                    >↗</span
-                  ></a
-                >
-              </div>
-              <svg
-                class="coverage-ring"
-                viewBox="0 0 120 120"
-                role="img"
-                aria-labelledby="database-calls-diagram-title"
-              >
-                <title id="database-calls-diagram-title">
-                  Database client calls · 1,185 passed, 0 failing, 20 untested
-                </title>
-                <circle class="ring-track" cx="60" cy="60" r="44" />
-                <circle
-                  class="ring-pass"
-                  cx="60"
-                  cy="60"
-                  r="44"
-                  stroke-dasharray="271.87160 276.46015"
-                  transform="rotate(-90 60 60)"
-                />
-                <circle
-                  class="ring-fail"
-                  cx="60"
-                  cy="60"
-                  r="44"
-                  stroke-dasharray="0.00000 276.46015"
-                  stroke-dashoffset="-271.87160"
-                  transform="rotate(-90 60 60)"
-                />
-                <text class="ring-value" x="60" y="58" text-anchor="middle">98.3%</text>
-                <text class="ring-label" x="60" y="73" text-anchor="middle">
-                  passed
-                </text>
-              </svg>
-              <ul class="chart-key" aria-label="Database client calls">
-                <li>
-                  <i class="swatch pass" aria-hidden="true"></i>Passed<strong
-                    ><a
-                      href="/coverage/database-calls?state=pass#database-calls-features"
-                      >1,185</a
-                    ></strong
-                  >
-                </li>
-                <li>
-                  <i class="swatch fail" aria-hidden="true"></i>Failing<strong
-                    >0</strong
-                  >
-                </li>
-                <li>
-                  <i class="swatch untested" aria-hidden="true"></i>Untested<strong
-                    ><a
-                      href="/coverage/database-calls?state=untested#database-calls-features"
-                      >20</a
-                    ></strong
-                  >
-                </li>
-              </ul>
-              <div class="card-actions">
-                <small>C functions called by test programs</small
-                ><a
-                  class="card-details"
-                  href="/coverage/database-calls"
-                  aria-label="Database client calls details"
-                  >Details</a
-                ><a
-                  class="card-link"
-                  href="https://git.waozi.xyz/ziran/ziran/src/branch/master/tests/coverage/databases/example.c"
-                  title="Runnable C99 example"
-                  aria-label="Database client calls C99 example"
-                  >Example</a
                 >
               </div>
             </article>

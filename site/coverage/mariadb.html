@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="C functions that compile and link" />
+    <meta name="description" content="Functions of the C client" />
     <link rel="canonical" href="https://ziran.run/coverage/mariadb" />
     <link rel="icon" href="../assets/logo-capybara.png" type="image/png" />
     <title>MariaDB coverage · Ziran</title>
@@ -164,23 +164,23 @@
           <div>
             <h1>MariaDB</h1>
             <p>
-              <strong>103 / 106 passed</strong> · C functions that compile and link ·
-              2027-01-01
+              <strong>103 / 106 passed</strong> · Functions of the C client · 2027-01-01
             </p>
             <p>
-              These checks show whether an app can include &lt;mysql.h&gt; and link each
-              function in the list of MariaDB client API, December 2026. They do not run
-              the functions or check their parameters. Tested on Linux. The functions
-              belong to Ziran’s own client, not to a library of MySQL or MariaDB.
+              Each function in the list of MariaDB client API, December 2026 counts
+              once. It passes when an app can link it and a test program calls it
+              without errors. The functions belong to Ziran’s own client, not to a
+              library of MySQL or MariaDB. The test programs use a private MariaDB
+              server with TLS. A pass does not cover every parameter or server. Tested
+              on Linux.
             </p>
             <nav class="report-links">
               <a href="/coverage?category=Databases">Databases</a>
               <a
                 href="https://github.com/mariadb-corporation/mariadb-docs/blob/a6d603eebfd4bc1ef4657732ae3d945bce5a9ba1/connectors/SUMMARY.md"
                 >MariaDB client API, December 2026 reference</a
-              ><a
-                href="/coverage/database-calls?category=MariaDB#database-calls-features"
-                >103 of 106 called by test programs</a
+              ><a href="https://git.waozi.xyz/ziran/mysql/src/branch/master/tests"
+                >C programs for the tests</a
               >
             </nav>
           </div>
@@ -290,6 +290,11 @@
         </div>
         <details id="mariadb-features" class="feature-explorer" data-suite="mariadb">
           <summary>Explore all 106 MariaDB entries</summary>
+          <span
+            id="database-calls-features"
+            class="catalog-anchor"
+            aria-hidden="true"
+          ></span>
 
           <div class="toolbar">
             <label
@@ -318,7 +323,7 @@
             <label
               >Case coverage<select id="mariadb-depth">
                 <option value="all">All cases</option>
-                <option value="single">With one registered case (106)</option>
+                <option value="single">With one registered case (3)</option>
               </select></label
             >
             <label
@@ -351,6 +356,41 @@
           <p id="mariadb-empty" hidden>No features match these filters.</p>
           <noscript><p>Enable JavaScript to search the feature matrix.</p></noscript>
         </details>
+        <h2 id="failing">Failing · 3</h2>
+        <div class="table-wrap">
+          <table class="inventory">
+            <thead>
+              <tr>
+                <th scope="col">Group</th>
+                <th scope="col">Checks</th>
+                <th scope="col">Cause</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Client API</th>
+                <td data-label="Checks"><code>mariadb_convert_string()</code></td>
+                <td data-label="Cause">
+                  The &lt;mysql.h&gt; of Ziran’s module does not have this function.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Binary log</th>
+                <td data-label="Checks"><code>mariadb_rpl_extract_rows()</code></td>
+                <td data-label="Cause">
+                  The &lt;mysql.h&gt; of Ziran’s module does not have this function.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Nonblocking API</th>
+                <td data-label="Checks"><code>mysql_get_server_name()</code></td>
+                <td data-label="Cause">
+                  The &lt;mysql.h&gt; of Ziran’s module does not have this function.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
         <h2>Reproduce locally</h2>
         <pre><code>python3 tests/coverage/databases/inventory.py
 python3 tests/coverage/databases/client.py
@@ -369,8 +409,8 @@ python3 -B website/scripts/site_databases.py</code></pre>
     <script type="application/json" id="snapshot-data">
       {
         "mariadb": {
-          "utc": "2027-01-01",
           "source_sha256": "bc83c4c08401dea3ba4a6c7c1fc739092225482c01e4c40482c3c6973c9991d5",
+          "utc": "2027-01-01",
           "categories": [
             "Binary log",
             "Client API",
@@ -381,8 +421,8 @@ python3 -B website/scripts/site_databases.py</code></pre>
             "features": 106
           },
           "shards": {
-            "features": ["/assets/coverage/mariadb/features-0.json?v=d24e55bff6bc8fc3"],
-            "results": ["/assets/coverage/mariadb/results-0.json?v=de4fda318cc9904c"]
+            "features": ["/assets/coverage/mariadb/features-0.json?v=9dd45f9fcfa9e61d"],
+            "results": ["/assets/coverage/mariadb/results-0.json?v=b204140175704f6d"]
           }
         },
         "measurements": {
@@ -391,14 +431,7 @@ python3 -B website/scripts/site_databases.py</code></pre>
         "groups": {
           "single": {
             "title": "with one registered case",
-            "indices": [
-              0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
-              21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38,
-              39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56,
-              57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74,
-              75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92,
-              93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105
-            ]
+            "indices": [3, 13, 37]
           }
         }
       }
