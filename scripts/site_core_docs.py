@@ -139,6 +139,7 @@ NOTES = {
     'text/ascii': 'Trim text, compare strings ignoring ASCII case or parse an integer.',
     'text/concat': 'Join a sequence of strings in order. Include any separators in the parts array.',
     'text/fit': 'Match candidate sizes to measured heights and choose a fit under the supplied maximum height.',
+    'ip/socks5': 'Write and read the messages of a SOCKS5 proxy connection: greeting, password login, request, reply and UDP datagram. Sockets stay with the caller. A reader returns null until its message is complete, and throws if it is malformed.',
     'text/glob': 'Tell whether a path matches a pattern with *, ?, **, [a-z] and {a,b}, as ripgrep reads them. Only ** and classes cross a slash. An invalid pattern throws.',
     'text/format': 'Fill one or two %d placeholders with numbers in argument order.',
     'text/html_format': 'Parse an HTML fragment into neutral element and text nodes with attributes and children. The HTML tokenizer decodes character references. Parsing is inert; the caller chooses which elements, attributes and URLs to render or execute.',
