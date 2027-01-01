@@ -308,7 +308,10 @@ def write_page(name, title, description, content, snapshot=None, catalog_head=''
     data = ''
     if snapshot:
         if name in snapshot:
-            snapshot = {**snapshot, name: coverage_shards.publish(name, snapshot[name])}
+            suite = snapshot[name]
+            if name == 'libgdx':
+                suite = dict(suite, results=[*map(coverage_shards.shortened, suite['results'])])
+            snapshot = {**snapshot, name: coverage_shards.publish(name, suite)}
         # Fixture strings must never close the JSON script tag.
         serialized = json.dumps(snapshot, indent=2, ensure_ascii=False).replace('<', '\\u003c')
         data = f'<script type="application/json" id="snapshot-data">\n{serialized}\n</script>'

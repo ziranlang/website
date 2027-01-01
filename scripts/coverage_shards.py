@@ -8,6 +8,7 @@ from coverage_provenance import original_input
 
 SITE = Path(__file__).resolve().parents[1] / 'site'
 LIMIT = 2_000_000
+SHOWN = 8_000
 
 
 def encode(value):
@@ -29,6 +30,17 @@ def chunks(rows):
         batch.append(data)
     if batch:
         yield b'[' + b','.join(batch) + b']'
+
+
+def shortened(row):
+    """A passing case that printed a very long text, by its start, length and digest.
+
+    The comparison used the whole text. A case that does not pass keeps all of it."""
+    detail = row.get('detail')
+    if row.get('status') != 'pass' or not isinstance(detail, str) or len(detail) <= SHOWN:
+        return row
+    digest = sha256(detail.encode()).hexdigest()
+    return dict(row, detail=f'{detail[:SHOWN // 2]} … ({len(detail):,} characters in all, SHA-256 {digest})')
 
 
 def publish(name, suite, *, keys=('features', 'results')):
