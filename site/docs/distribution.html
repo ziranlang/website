@@ -113,7 +113,10 @@
       <div class="article-grid">
         <nav class="page-toc guide-toc" aria-label="On this page">
           <strong>On this page</strong><a href="#package-omission">Package omission</a
-          ><a href="#validation">Validation</a>
+          ><a href="#validation">Validation</a><a href="#html-websites">HTML websites</a
+          ><a href="#stock-web-builds-without-child-tools"
+            >Stock web builds without child tools</a
+          ><a href="#web-engines-at-a-release">Web engines at a release</a>
         </nav>
         <article class="article-body">
           <p>
@@ -128,9 +131,11 @@
             identity and capability.
           </p>
           <p>
-            Every linked application carries one resource with MIME
-            <code>application/vnd.ziran.distribution+json</code>. Libraries do not
-            choose distribution. The portable native service
+            Every application built for an edition (<code>direct</code>,
+            <code>fdroid</code>, <code>gplay</code>) carries one resource with MIME
+            <code>application/vnd.ziran.distribution+json</code>. Builds without an
+            edition carry none and read as <code>unknown</code>. Libraries do not choose
+            distribution. The portable native service
             <code>service("distribution")("state")</code> returns:
           </p>
           <pre><code class="language-json">{&quot;version&quot;:1,&quot;edition&quot;:&quot;direct&quot;,&quot;waltPay&quot;:false}
@@ -191,6 +196,443 @@
             <code>ZIRAN_DISTRIBUTION_TEST_WEB=1</code> additionally builds a WebZX host
             for browser verification. It does not publish, test payment, activate a
             merchant, or verify a released APK or device installation.
+          </p>
+          <h2 id="html-websites">HTML websites</h2>
+          <p>
+            For websites without scripts the compiler writes the linked HTML and assets
+            from the ZX image directly. This requires neither Node nor SDK engine packs.
+            A renamed entry keeps its original URL. The driver checks all routes before
+            writing and removes an obsolete file only when its contents match the last
+            build.
+          </p>
+          <p>
+            For scripted sites set <code>ZIRAN_WEB_PREPARE_PROVIDER</code> to a pack
+            directory on a source build. The SDK bundles the script image there with the
+            parser runtime. Set <code>ZIRAN_WEB_STOCK</code> to that directory to
+            rebuild offline from HTML or ZX. Changes to text, styles and other asset
+            contents can reuse the same pack when the script image, route list and
+            bindings are unchanged. Rebuild the pack after script changes. The browser
+            still controls classic and module script scheduling. Check both paths with
+            <code
+              >CHROMIUM=/usr/bin/chromium python3 -B
+              tests/zx-image/web_static_site.py</code
+            >.
+          </p>
+          <p>
+            To edit scripts offline, prepare <code>runtime-website.pack</code> with the
+            <code>--documents</code> command below. Set
+            <code>ZIRAN_WEB_DOCUMENT=runtime</code> and point
+            <code>ZIRAN_WEB_STOCK</code> at the pack directory for each HTML build. This
+            mode embeds the script image and its bindings in
+            <code>_zx/runtime.js</code>. During HTML parsing, the browser runs the
+            scripts synchronously with the ZX interpreter and WebAssembly reader. Even
+            pages without numeric operations include that reader. The default prepared
+            script bundle instead includes JavaScript compiled for the selected image.
+            Run <code>python3 -B tests/zx-image/web_page_scripts.py</code> with the same
+            settings to check modules, event handlers, shared globals and numeric
+            operations.
+          </p>
+          <h2 id="stock-web-builds-without-child-tools">
+            Stock web builds without child tools
+          </h2>
+          <p>
+            From the SDK root, run
+            <code
+              >node --experimental-transform-types tools/web/stock.ts
+              build/web-stock</code
+            >
+            to prepare eight engine packs, four engine shells, the standalone runner and
+            the DOM and HTML runtimes. This SDK production step uses Node, esbuild and
+            Emscripten. Ship <code>build/web-stock</code> alongside the matching SDK
+            sources or point <code>ZIRAN_WEB_STOCK</code> at the pack directory.
+          </p>
+          <p>
+            For a stock console or view application the compiler checks the selected
+            packs, their input hashes and ABI, fits the engine and writes the HTML,
+            JavaScript, provider, Wasm and portable ZX image. A missing or stale
+            selected pack stops the build. When <code>ZIRAN_WEB_STOCK</code> explicitly
+            selects a directory, a missing document, provider, preview or asset variant
+            also stops the build before starting Node. An incompatible toolchain
+            override such as <code>CPATH</code> or <code>EMCC_CFLAGS</code> also stops
+            an explicit stock build. Prepare the missing variant or set
+            <code>ZIRAN_WEB_ENGINE=build</code> for a source build. Rebuild the packs
+            after changing their inputs. Applications with unprepared custom providers
+            or compiled units, unpacked DOM pages, or special build options can still
+            require the script packager. On Linux,
+            <code>python3 -B tests/zx-image/web_stock.py build/web-stock</code> compares
+            outputs against that build, traces process launches and connections, and
+            exercises the pages in Chromium.
+          </p>
+          <p>
+            To check an installed SDK from a matching source checkout, run
+            <code
+              >python3 -B tests/zx-image/web_launcher.py /path/to/sdk --launcher
+              /path/to/ziran</code
+            >. The test starts in an empty project directory with a clean home and empty
+            PATH. It checks that the launcher executes the expected SDK compiler in the
+            same process and compares a console edit and view with source builds. Omit
+            <code>--launcher</code> to start the SDK launcher directly. Supply
+            <code>--packs DIR</code> only when testing a separately prepared pack
+            directory.
+          </p>
+          <p>
+            Set <code>ZIRAN_WEB_RUNNER=1</code> to build a standalone picker. The input
+            program selects providers. The picker loads a guest image at runtime, so its
+            output omits the input image and keeps the full asynchronous view engine. A
+            DOM guest that needs no native bindings skips the engine download. For
+            custom providers, keep <code>ZIRAN_WEB_RUNNER=1</code> set during both
+            provider preparation and offline builds. Prepare staged files as described
+            below. The guest script checks the archive before mounting it for a native
+            guest.
+          </p>
+          <p>
+            Run <code>node tests/zx-image/web_runner.mjs build/web-stock</code> to
+            compare the stock picker with a source build and open DOM, console and view
+            images in Chromium. Replace the directory with <code>--services</code> to
+            prepare and test a custom runner. Append <code>--assets</code> to either
+            command to exercise file edits.
+          </p>
+          <p>
+            For plain DOM pages the standard SDK packs include the reusable shell. To
+            prepare the DOM and HTML runtimes without a sample app or a C engine, run
+            <code
+              >node --experimental-transform-types tools/web/stock.ts build/web-stock
+              --documents</code
+            >. Add <code>--preview</code> for the editor shell. The generator uses the
+            shipped ZX reader when its inputs match. Rebuilding a stale reader requires
+            Emscripten. The pack checks the reader sources and headers when building
+            offline. Verify with
+            <code
+              >python3 -B tests/zx-image/web_stock.py build/web-stock --documents</code
+            >, adding <code>--preview</code> for editor builds.
+          </p>
+          <p>
+            For an exact DOM bundle or a page with providers, set
+            <code>ZIRAN_WEB_PREPARE_PROVIDER</code> to an absolute pack directory and
+            <code>ZIRAN_WEB_ENGINE=build</code> for the source build. Use
+            <code>ZIRAN_WEB_STOCK</code> pointing to that directory on subsequent
+            builds. By default, the bundle includes JavaScript compiled from that exact
+            image. Prepare it again after editing. To reuse a pack across compatible
+            edits, set one of these options on both preparation and subsequent builds.
+          </p>
+          <ul>
+            <li>
+              <code>ZIRAN_WEB_DOCUMENT=runtime</code> builds a standalone page. The
+              browser compiles the ZX graph on startup. The driver updates the SHA-256
+              fetch integrity check for each image. The page has no hot reload
+              interface.
+            </li>
+            <li>
+              <code>ZIRAN_WEB_PREVIEW=1</code> builds an editor preview that accepts
+              image updates.
+            </li>
+          </ul>
+          <p>
+            The shell includes the selected SDK browser adapters and can load
+            freestanding C services. For services such as storage, the browser runs the
+            document code and the pack supplies the intact Wasm service module and its
+            loader. Document services use the same port checks as console engines. Paint
+            includes its fonts and the Cairo license notice. Pages importing a native
+            library such as AVIF include its Wasm module, loader and notices, with or
+            without a separate browser service. A page that names
+            <code>onPinch</code> uses a separate pack with the native gesture provider,
+            even without a service declaration. Adding or removing that binding in a
+            document preview requires reloading the page. For a native import or
+            document service reading files under <code>/app</code>, prepare with
+            <code>ZIRAN_WEB_PREPARE_ASSETS=1</code> and supply
+            <code>ZIRAN_WEB_ASSETS</code> when consuming that pack.
+            <code>python3 -B tests/zx-image/web_document_assets.py</code> verifies file
+            edits and archive checksums. Changing the service selection requires its own
+            pack. A change in native bindings requires reloading the page. Run
+            <code>python3 -B tests/zx-image/web_documents.py</code> and
+            <code>python3 -B tests/zx-image/web_provider_c.py</code> to check document
+            builds.
+          </p>
+          <p>
+            For editor previews, run the same preparation command with
+            <code>--preview</code>. It adds four engines and two shells to the
+            directory. Each preview engine retains pattern support and the full code
+            needed by later edits. Set <code>ZIRAN_WEB_PREVIEW=1</code> for a preview
+            build. An explicit <code>ZIRAN_WEB_STOCK</code> selection takes precedence
+            over cached editor hosts. Without it, a current editor host can serve the
+            preview. Explicit <code>prepare</code> builds continue to produce the
+            separate SDK preview archive. Add <code>--preview</code> to the Python check
+            to compare all four preview combinations.
+          </p>
+          <h2 id="web-engines-at-a-release">Web engines at a release</h2>
+          <p>
+            An offline SDK can include the generated <code>api/</code> package tree
+            under <code>tools/web/engines/</code> alongside the matching
+            <code>tools/web/engines.json</code>. When that directory exists, the SDK
+            checks the selected variant’s source hashes and both compressed files before
+            writing the provider and Wasm module. Missing, stale or damaged inputs stop
+            the build without a registry request. Custom C code still requires a source
+            build. <code>ZIRAN_WEB_ENGINE=build</code> explicitly selects the source
+            toolchain.
+          </p>
+          <p>
+            Without the bundled directory, a web build can download its engines from the
+            package registry by the fingerprint that
+            <code>tools/web/engines.json</code> records. Every change to an engine
+            source makes that record stale, so master does not renew it; builds from
+            master compile the engines with Emscripten until the next release. A release
+            is prepared on its own branch, <code>release/&lt;version&gt;</code>, which
+            later pushes to master do not change. It publishes the engines in this
+            order, before <code>VERSION</code> changes:
+          </p>
+          <ol>
+            <li>
+              Run <code>work release ziran/ziran &lt;version&gt;</code>. It makes the
+              branch and a working copy with all pinned modules, <code>$E</code>.
+            </li>
+            <li>
+              Build and record the engines from that copy:
+              <code
+                >ZIRAN_ROOT=$E EMCC_JOBS=2 nice -n 15 node
+                --experimental-transform-types tools/web/engines.ts --write
+                $E/build/engines</code
+              >. Run it again with <code>--build</code> instead of <code>--write</code>;
+              it must match.
+            </li>
+            <li>
+              Commit the record, <code>tools/web/engines.json</code>, in the copy.
+            </li>
+            <li>
+              Upload the eight engines from that same run, the files under
+              <code
+                >$E/build/engines/api/packages/ziran/generic/web-engine/&lt;fingerprint&gt;/</code
+              >, to the generic package <code>web-engine</code> with the fingerprint as
+              its version.
+            </li>
+            <li>
+              Build one web program from the release commit without Emscripten on
+              <code>PATH</code>. It has to download the engines; a 404 means step 4 is
+              incomplete.
+            </li>
+            <li>
+              Only then date the changelog section, run
+              <code>./update_version.sh</code>, commit and run
+              <code>work push ziran-&lt;version&gt;</code>. The workflow tests and tags
+              the newest commit of the branch, so a fix only needs another push. When
+              the tag exists, <code>work land ziran-&lt;version&gt;</code> merges the
+              branch into master.
+            </li>
+          </ol>
+          <p>
+            The release stops if a source of the engines has changed since or an engine
+            is not published, which
+            <code>python3 scripts/check_web_engines.py</code> also tells before.
+          </p>
+          <h3 id="engines-with-native-providers">Engines with native providers</h3>
+          <p>
+            Prepare the stock shells first. For a fixed application with SDK native
+            providers, set <code>ZIRAN_WEB_PREPARE_PROVIDER</code> to the same absolute
+            pack directory for one source build. The build also saves the uncut engine.
+            Later builds with <code>ZIRAN_WEB_STOCK</code> can fit that engine to other
+            ZX images and edits that use the same registration order, native paths,
+            features, scheduler and pattern support. A changed provider selection needs
+            a new pack. Each selected pack verifies the SDK files it used. Engines that
+            embed time zones also check the database index and included files under
+            <code>/usr/share/zoneinfo</code>.
+          </p>
+          <pre><code class="language-sh">packs=&quot;$PWD/build/web-stock&quot;
+ZIRAN_WEB_PREPARE_PROVIDER=&quot;$packs&quot; ZIRAN_WEB_ENGINE=build ./ziran build tests/coverage/python/programs/loop_sendfile.py --target web -o build/sample
+ZIRAN_WEB_STOCK=&quot;$packs&quot; ./ziran build build/sample-web.zx --target web -o build/offline
+python3 -B tests/zx-image/web_providers.py &quot;$packs&quot;
+</code></pre>
+          <p>
+            Python source parsing still uses Python 3. The last check builds both Python
+            fixtures and compares native and Chromium output before and after edits. It
+            traces the ZX-to-web step with an empty PATH. Fixed console and view builds
+            can include native SDK services and browser service adapters. For a view
+            with a browser adapter, the compiler regenerates the callback export names
+            on every build and binds them to the image checksum. Set
+            <code>ZIRAN_WEB_PREVIEW=1</code> for both preparation and consumption to
+            build a separate live preview. Previews resolve callbacks from each
+            replacement image. Views exporting a mounted service such as
+            <code>GreetingService</code> use a distinct pack with the SDK apps adapter.
+            Reload the page after replacing a mounted preview image so the previous
+            service binding closes before the new one starts. Hosts that call
+            <code>apps</code> or <code>embedded-app</code> use an engine with the
+            complete instruction set and scheduler because a guest can require code
+            absent from the host. Console and view applications using the
+            <code>host</code> window adapter keep the browser runtime for input and
+            clipboard waits. Run
+            <code>python3 -B tests/zx-image/web_guest_images.py</code>
+            to verify that changing a guest updates just the portable image. Service
+            packs include their own shell, selected manifests and adapter dependencies.
+            Prepare a new pack when changing the service list or locale requirements.
+            Verify with
+            <code>python3 -B tests/zx-image/web_provider_services.py</code>. For HTTP,
+            the compiler checks the final image for request names listed in the service
+            manifest. Prepare separate packs for calls that wait for a response and
+            calls that return immediately. When a service declares
+            <code>host-suspension</code>, every request can wait. The compiler uses the
+            active provider's declaration, so a <code>webExecutor</code> can run
+            immediately even if the document adapter waits. Check both paths with
+            <code>python3 -B tests/zx-image/web_provider_waits.py</code>.
+          </p>
+          <p>
+            With <code>ZIRAN_WEB_WAITS=0</code>, prepare a separate provider pack even
+            for a plain console. Keep the setting on both builds. Calls that require the
+            browser to wait stop with an error. <code>ZIRAN_WEB_WAITS=1</code> uses the
+            default packs. Run
+            <code
+              >node tests/zx-image/web_no_waits.mjs build/ziran-compile
+              build/web-stock</code
+            >
+            to compare source and offline LÖVE builds and exercise saves and wait errors
+            in Chromium.
+          </p>
+          <p>
+            SQLite is linked into its provider engine during preparation. A first
+            preparation can download the Emscripten SQLite port. With asset shells
+            prepared, run
+            <code
+              >python3 -B tests/zx-image/web_provider_sqlite.py build/web-stock</code
+            >
+            to compare queries against two versions of a packaged database. AVIF, Cairo
+            and Theora engines include their upstream license notices. The LÖVE provider
+            uses FreeType, JPEG, Theora, embedded fonts and a browser audio adapter. Its
+            suspending engine stays whole. When a hosted console uses compiled units,
+            the loader checks the ZX digest before decoding the image or starting any
+            adapters. OpenSSL is linked during preparation using the SDK's pinned
+            recipe. With console and asset shells prepared, run
+            <code>python3 -B tests/zx-image/web_provider_ports.py build/web-stock</code>
+            to check the decoders, paint service and Ed25519 example in Chromium.
+          </p>
+          <p>
+            A service with <code>"web": null</code> stays unavailable in the browser.
+            Its manifest is still a pack input. Prepare again if the service gains a web
+            implementation. Run
+            <code>python3 -B tests/zx-image/web_unbound.py</code> for fixed and preview
+            builds of console and document applications.
+          </p>
+          <p>
+            For freestanding C services, preparation uses Clang and wasm-ld once and
+            checks that each module exports memory and the four service functions
+            without imports. Before using that module offline, the driver checks the
+            selected manifest, source files, non-system headers, memory export and
+            function signatures. It rejects imports, start functions, incomplete
+            function bodies and memory smaller than the two 1 MiB bridge buffers. The
+            browser validates the actual buffer addresses before use. Keep project
+            dependencies within the declared provider directory or SDK. Prepare again
+            when those inputs change. An explicit <code>ZIRAN_WASM_CC</code> selects
+            source compilation. Run
+            <code>python3 -B tests/zx-image/web_provider_c.py</code> to compare two
+            service names sharing a provider alongside a project-local browser adapter.
+            The driver also checks the adapter manifest and its bundled imports under
+            the selected provider directory. Changing an imported file requires
+            preparing a new pack. Projects outside the SDK can move with their prepared
+            packs. Keep provider paths relative to the project unchanged and point
+            <code>ZIRAN_WEB_STOCK</code> at the new pack directory. Prepare older
+            project-local service packs once more to replace keys that included the
+            original absolute directory.
+          </p>
+          <p>
+            The SDK key derivation worker ships with its verified module and engine. Run
+            <code
+              >python3 -B tests/zx-image/web_provider_worker.py build/web-stock</code
+            >
+            to check the worker and its imports in Chromium. If a synchronous
+            application selects LLVM units, the provider pack also binds the complete ZX
+            image and function selection. File-only edits reuse that pack. A changed
+            image or selection requires preparation again. The browser verifies the
+            image before startup.
+          </p>
+          <p>
+            For a whole-program engine, set <code>ZIRAN_WEB_AOT=1</code> both when
+            preparing the provider pack and when consuming it. This includes
+            initializers and ignores selection changes. It needs the same fixed ZX image
+            and a compatible C engine. A whole-program pack cannot replace a selective
+            pack or a preview engine. The preparation still uses LLVM and Emscripten.
+            The offline build verifies the pack and writes the already linked engine
+            without invoking either tool.
+          </p>
+          <h3 id="application-files-in-fixed-builds">
+            Application files in fixed builds
+          </h3>
+          <p>
+            Run
+            <code
+              >node --experimental-transform-types tools/web/stock.ts build/web-stock
+              --assets</code
+            >
+            to add filesystem engines and shells. For native provider packs also set
+            <code>ZIRAN_WEB_PREPARE_ASSETS=1</code> during provider preparation. Leave
+            <code>ZIRAN_WEB_ASSETS</code> unset until building the application. Then set
+            it to a staging directory for one build or edit. The compiler writes a
+            deterministic archive and embeds its SHA-256 in the entry script. The
+            browser verifies it before mounting <code>/app</code>. Serve the page over
+            HTTPS or localhost for Web Crypto. The directory may contain regular files
+            and directories, including empty ones. Symbolic links are rejected. Check
+            with <code>python3 -B tests/zx-image/web_assets.py build/web-stock</code>.
+          </p>
+          <p>
+            For editor builds combine <code>--preview --assets</code> when preparing the
+            shells. Set <code>ZIRAN_WEB_PREVIEW=1</code> for both provider preparation
+            and application builds. The preview engine keeps pattern support and mounts
+            the same archive into each new instance on hot reload. Rebuild the page
+            after changing files. Add <code>--preview</code> to the asset check to
+            exercise Lua file reads across a live edit.
+          </p>
+          <h3 id="compile-a-numeric-function-directly-to-wasm">
+            Compile a numeric function directly to Wasm
+          </h3>
+          <p>
+            For a fixed stock build, set <code>ZIRAN_WEB_TYPED</code> to one unique
+            function name or <code>@selected</code> to compile the project and package
+            <code>compiled-functions.txt</code> selection in image order. The selected
+            functions share one module and common callees. An empty selection or a
+            single unsupported entry rejects the group. For stock engines, synchronous
+            lists of supported numeric functions compile directly by default. A matching
+            image-specific provider pack takes precedence. To reuse an engine across
+            numeric edits, prepare it without a function list. For other synchronous
+            lists, set <code>ZIRAN_WEB_PREPARE_PROVIDER</code> during a source build,
+            even for an app without providers. The pack matches that exact image and
+            selection. When <code>ZIRAN_WEB_STOCK</code> explicitly selects a directory,
+            an unsupported list without a matching pack stops before launching Node. Use
+            <code>ZIRAN_WEB_ENGINE=build</code> for the LLVM source build or
+            <code>@selected</code> to require direct compilation. Run
+            <code>python3 -B tests/zx-image/web_compiled_list.py</code> to check both
+            kinds of lists. The native driver emits
+            <code>NAME-typed.wasm</code> alongside the unchanged ZX image. The function
+            and all direct callees must use supported numeric operations. For groups
+            with multiple functions, the driver caches unlinked Wasm bodies. After an
+            edit it checks the operands, types, source lines and direct call signatures
+            of each function and links unchanged bodies with the new indices. The last
+            bodies lie in the <code>build</code> folder of the app. A missing or damaged
+            file causes a fresh compile. Hosted consoles can use these functions
+            alongside browser services. A caller can wait for a host service between
+            numeric calls and reuse the same provider pack after editing the numeric
+            code. The selected functions and their callees must still be synchronous.
+            <code>python3 -B tests/zx-image/web_provider_waits.py</code> checks a
+            recursive function on both sides of a browser wait. The browser checks the
+            image and module before starting those adapters. Numeric globals are
+            resolved by module and slot at runtime. They share their values with
+            interpreted code. Dynamic globals, service calls and suspension inside the
+            selected functions remain unsupported. Typed loads and stores use the
+            engine’s checked C memory. The module imports the shared memory only when
+            needed and reloads the arena location after calls that can grow it. An
+            unknown, ambiguous or unsupported name fails the build. Preview and site
+            outputs cannot use this option.
+          </p>
+          <p>
+            The browser checks both SHA-256 digests before initializing the program.
+            Serve from a secure context such as HTTPS or localhost for Web Crypto. The
+            module exports <code>run</code>, <code>run1</code> and so on, each taking
+            the current ZX call depth followed by the function arguments. It imports
+            named helpers from <code>zx.typed.v1</code>. The engine supplies those
+            helpers and a small adapter for its own frame layout. Rebuild older packs
+            before use.
+          </p>
+          <pre><code class="language-sh">ZIRAN_WEB_TYPED=fib ./ziran build tests/zx-image/live_code/memory.c --target web -o build/numbers
+CHROMIUM=/usr/bin/chromium node tests/zx-image/web_typed.mjs &quot;$PWD/build/web-stock&quot;
+</code></pre>
+          <p>
+            The test uses Linux strace and a prepared console pack. It compares native
+            and Chromium results, checks deterministic builds and exercises damaged
+            inputs.
           </p>
         </article>
       </div>
