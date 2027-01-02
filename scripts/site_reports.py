@@ -202,7 +202,8 @@ GROUPS = {
     'storage': ('Storage & data', ('pathlib', 'collections', 'itertools')),
     'ui': ('UI', tuple(json.loads((ROOT / 'tests/coverage/ui.json').read_text()))),
     'gpu': ('GPU', tuple(evidence_ui.GPU_APIS)),
-    'languages': ('Languages', ('glsl', 'wgsl', 'c', 'javascript', 'typescript', 'python', 'java', 'go', 'kotlin', 'lua', 'pascalscript')),
+    'shaders': ('Shaders', ('glsl', 'wgsl')),
+    'languages': ('Languages', ('c', 'javascript', 'typescript', 'python', 'java', 'go', 'kotlin', 'lua', 'pascalscript')),
     'assembly': ('Assembly', site_assembly.KEYS),
     'system': ('System & platforms', ('argparse', 'android', 'android-ndk', 'linux', 'windows')),
 }
@@ -1345,7 +1346,7 @@ def catalog_suite_card(name, suite, measured=None):
     if name == 'lua':
         manual, _, jit = lua_references(suite)
         scope = f'{manual} + {jit}'
-    if category == 'languages' and measured is not None:
+    if category in {'languages', 'shaders'} and measured is not None:
         if name == 'lua':
             _, interpreter, jit = lua_references(suite)
             scope = f'{interpreter} + {jit}'
