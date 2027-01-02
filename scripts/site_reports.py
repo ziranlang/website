@@ -263,7 +263,7 @@ CORE_EXAMPLES = {
     **dict.fromkeys(site_assembly.MODES, '/core/asm'),
     **{name: f'https://git.waozi.xyz/ziran/ziran/src/branch/master/examples/module-libraries/entries/{module}_{module}'
        for name, module in [('sqlite', 'sqlite'), ('postgresql', 'libpq'), ('mysql', 'mysql'),
-                            ('mariadb', 'mysql'), ('duckdb', 'duckdb')]},
+                            ('mariadb', 'mysql'), ('duckdb', 'duckdb'), ('redis', 'redis')]},
     'txt': '/core/text',
     'tcpip': '/core/tcpip', 'ip': '/core/ip',
     'json': '/core/json',

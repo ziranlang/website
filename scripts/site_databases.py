@@ -31,6 +31,9 @@ SQLITE_PARTS = {
 FORMER_CALLS = 'database-calls-features'
 # What the test programs of each client use.
 CLIENT_TESTS = {
+    'redis': 'The inventory covers hiredis.h and read.h. A ZX program and upstream hiredis exchange '
+             'binary commands, pipelines and RESP3 push messages with a private Redis server over TCP and '
+             'Unix sockets. The separate async and TLS APIs are outside this inventory.',
     'postgresql': 'The test programs use a private PostgreSQL server with TLS and Kerberos.',
     'mysql': 'The functions belong to Ziran’s own client, not to a library of MySQL or MariaDB. '
              'The test programs use private MySQL servers with TLS.',
@@ -154,6 +157,12 @@ CLIENT_GROUPS = {
         'Connections': r'real_connect|init$|close|change_user|select_db|reset_connection|ping|options|get_option|get_ssl_cipher|ssl_|.*ssl_session|session_|set_server_option',
         'Diagnostics': r'err|warning_|sqlstate|debug|dump_debug|info$|stat$',
         'Plugins and replication': r'.*plugin|binlog_',
+    }),
+    'redis': ('', {
+        'Reading replies': r'redisReader|freeReplyObject|redisGetReply',
+        'Command formatting': r'redis(?:v?Format|Free(?:Sds)?Command)',
+        'Commands and pipelines': r'redis(?:v?Command|v?Append|Buffer)',
+        'Connections and callbacks': r'redis',
     }),
     'duckdb': ('duckdb_', {
         'Arrow': r'.*arrow',

@@ -2,7 +2,7 @@
 
 REPORTS = {'asm':'x86-64', 'gdx':'libgdx', 'love':'love', 'mui':'mui', 'numpy':'numpy', 'python':'python',
            'python-datetime':'datetime', 'python-random':'random', 'python-re':'re', 'python-struct':'struct',
-           'python-urllib':'requests', 'raylib':'raylib', 'react':'react', 'requests':'requests', 'terminal':'xterm',
+           'python-urllib':'requests', 'raylib':'raylib', 'react':'react', 'redis':'redis', 'requests':'requests', 'terminal':'xterm',
            'ip':'ip', 'tcpip':'tcpip', 'json':'json', 'text':'commonmark', 'csv':'csv', 'zip':'compression'}
 
 

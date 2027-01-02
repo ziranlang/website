@@ -257,6 +257,7 @@
   <url><loc>https://ziran.run/coverage/re</loc></url>
   <url><loc>https://ziran.run/coverage/react</loc></url>
   <url><loc>https://ziran.run/coverage/react-native</loc></url>
+  <url><loc>https://ziran.run/coverage/redis</loc></url>
   <url><loc>https://ziran.run/coverage/requests</loc></url>
   <url><loc>https://ziran.run/coverage/rfc3339</loc></url>
   <url><loc>https://ziran.run/coverage/rfc5545</loc></url>

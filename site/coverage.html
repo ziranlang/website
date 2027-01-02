@@ -407,9 +407,9 @@
         </div>
         <div class="catalog-panel">
           <div class="catalog-stats">
-            <div><strong>123</strong><span>entries</span></div>
+            <div><strong>124</strong><span>entries</span></div>
             <div><strong>15</strong><span>categories</span></div>
-            <div><strong>77</strong><span>references</span></div>
+            <div><strong>78</strong><span>references</span></div>
           </div>
         </div>
       </header>
@@ -498,6 +498,7 @@
               <option>Ziran</option>
               <option>date-fns</option>
               <option>dateutil</option>
+              <option>hiredis 1.2.0</option>
               <option>iced-x86 1.21.0</option>
               <option>libGDX</option>
               <option>libmysqlclient 8.4.4</option>
@@ -509,7 +510,7 @@
             </select>
           </label>
           <output id="catalog-count" class="catalog-count" aria-live="polite"
-            >123 entries</output
+            >124 entries</output
           >
         </div>
         <div class="category-chips" role="group" aria-label="Capability category">
@@ -6852,7 +6853,7 @@
             aria-hidden="true"
           ></span>
           <h2 class="coverage-category">
-            Databases<span aria-label="5 entries">5</span>
+            Databases<span aria-label="6 entries">6</span>
           </h2>
           <div class="catalog-grid">
             <article
@@ -6941,6 +6942,92 @@
                   href="https://git.waozi.xyz/ziran/ziran/src/branch/master/examples/module-libraries/entries/sqlite_sqlite"
                   title="Runnable examples in six languages"
                   aria-label="SQLite examples in six languages"
+                  >Examples</a
+                >
+              </div>
+            </article>
+            <article
+              id="redis-card"
+              class="standard-card catalog-card"
+              data-category="Databases"
+              data-tags="hiredis 1.2.0"
+              data-search="redis redis databases functions of the c client hiredis 1.2.0"
+            >
+              <div class="card-heading">
+                <h3 id="redis-card-title">Redis</h3>
+                <a
+                  class="card-tag"
+                  href="https://github.com/redis/hiredis/blob/v1.2.0/hiredis.h"
+                  title="reference: hiredis 1.2.0 · Redis"
+                  aria-label="reference: hiredis 1.2.0 · Redis"
+                  ><span class="tag-prefix">reference:</span> hiredis 1.2.0<span
+                    class="tag-arrow"
+                    aria-hidden="true"
+                    >↗</span
+                  ></a
+                >
+              </div>
+              <svg
+                class="coverage-ring"
+                viewBox="0 0 120 120"
+                role="img"
+                aria-labelledby="redis-diagram-title"
+              >
+                <title id="redis-diagram-title">
+                  Redis · 41 passed, 0 failing, 0 untested
+                </title>
+                <circle class="ring-track" cx="60" cy="60" r="44" />
+                <circle
+                  class="ring-pass"
+                  cx="60"
+                  cy="60"
+                  r="44"
+                  stroke-dasharray="276.46015 276.46015"
+                  transform="rotate(-90 60 60)"
+                />
+                <circle
+                  class="ring-fail"
+                  cx="60"
+                  cy="60"
+                  r="44"
+                  stroke-dasharray="0.00000 276.46015"
+                  stroke-dashoffset="-276.46015"
+                  transform="rotate(-90 60 60)"
+                />
+                <text class="ring-value" x="60" y="58" text-anchor="middle">100%</text>
+                <text class="ring-label" x="60" y="73" text-anchor="middle">
+                  passed
+                </text>
+              </svg>
+              <ul class="chart-key" aria-label="Redis">
+                <li>
+                  <i class="swatch pass" aria-hidden="true"></i>Passed<strong
+                    ><a href="/coverage/redis?state=pass#redis-features">41</a></strong
+                  >
+                </li>
+                <li>
+                  <i class="swatch fail" aria-hidden="true"></i>Failing<strong
+                    >0</strong
+                  >
+                </li>
+                <li>
+                  <i class="swatch untested" aria-hidden="true"></i>Untested<strong
+                    >0</strong
+                  >
+                </li>
+              </ul>
+              <div class="card-actions">
+                <small>Functions of the C client</small
+                ><a
+                  class="card-details"
+                  href="/coverage/redis"
+                  aria-label="Redis details"
+                  >Details</a
+                ><a
+                  class="card-link"
+                  href="https://git.waozi.xyz/ziran/ziran/src/branch/master/examples/module-libraries/entries/redis_redis"
+                  title="Runnable examples in six languages"
+                  aria-label="Redis examples in six languages"
                   >Examples</a
                 >
               </div>
