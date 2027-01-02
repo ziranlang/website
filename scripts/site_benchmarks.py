@@ -10,7 +10,7 @@ from statistics import median
 
 from site_paths import SDK as ROOT
 ASSETS = ROOT / 'website/site/assets'
-SOURCE = ROOT / 'tests/benchmarks/suites/omega-20261226/zx01.json'
+SOURCE = ROOT / 'tests/benchmarks/suites/zx01-20270102.json'
 DATABASES = ROOT / 'tests/benchmarks/databases/results.json'
 OUTPUT = ASSETS / 'benchmark-pairs.json'
 

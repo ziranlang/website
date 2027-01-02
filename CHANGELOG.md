@@ -1,7 +1,8 @@
 # Changelog
 
 ## [Unreleased]
-- The code explorer uses short labels and compares ten languages, including Go, Kotlin, Pascal Script and Rust. Runtime benchmarks open with LuaJIT, followed by Uxn.
+- The code explorer uses short labels and compares ten languages, including Go, Kotlin, Pascal Script and Rust.
+- Runtime benchmarks open with LuaJIT, followed by Uxn. The January 2 results include the faster recursive function calls and explain what the test measures.
 - Ziran’s footer now keeps the project tagline without the company and individual credits.
 - The benchmark page compares SQLite, PostgreSQL, MySQL, MariaDB and DuckDB in Ziran apps with native C programs.
 - The React Native report counts React Native on Android and has a new measurement. What is for iOS alone has its own list with its number and is marked as not measured.
