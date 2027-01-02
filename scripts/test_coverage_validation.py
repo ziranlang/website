@@ -620,6 +620,24 @@ class CoverageEvidenceTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Rust tool digest'):
             evidence.validated_capture(suite)
 
+    def test_frozen_compiler_archive_preserves_runtime_and_cases(self):
+        paths = ['src/compiler/frontends/rust/lower.c', 'tests/coverage/go/examples.ts',
+                 'src/compiler/frontends/c99/include/math.h', 'src/compiler/frontends/java/zip.c',
+                 'src/compiler/shared/jvm/calendar.c', 'modules/javascript/object.c', 'src/zx/execute.c']
+        baseline = dict(suite='go', commit=site.git('rev-parse', 'HEAD'),
+                        inputs=[dict(path=path, sha256='a' * 64) for path in paths])
+        keys = ('compiler', 'runner', 'worker', 'reference', 'native_runtime', 'native_headers')
+        digest = hashlib.sha256(json.dumps(baseline, separators=(',', ':')).encode()).hexdigest()
+        measurement = dict(capture=baseline, capture_sha256=digest, artifacts=dict.fromkeys(keys, 'b' * 64),
+                           imports_stable=True, validated_before_and_after_freeze=True, artifacts_stable=True)
+        suite = dict(name='go', measurement=measurement)
+        for index, path in enumerate(paths):
+            current = json.loads(json.dumps(baseline))
+            current['inputs'][index]['sha256'] = 'c' * 64
+            self.assertEqual(evidence.archived_toolchain(suite, baseline, current), index == 0, path)
+        measurement['imports_stable'] = False
+        self.assertFalse(evidence.archived_toolchain(suite, baseline, baseline))
+
     def test_shared_java_helpers(self):
         helpers = inputs_api.java_helpers()
         for path in ['frontends/java/boxes.ts', 'frontends/java/texts.ts', 'frontends/java/natives.ts',
