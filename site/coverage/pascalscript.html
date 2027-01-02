@@ -165,7 +165,7 @@
       <section id="pascalscript" aria-labelledby="pascalscript-title">
         <div class="suite-overview">
           <div>
-            <h1 id="pascalscript-title">Pascal Script tokens</h1>
+            <h1 id="pascalscript-title">Pascal Script tokens and standard library</h1>
             <p>
               <strong>Stale run · source inputs changed</strong> · 2026-12-29 ·
               <code>8e0e6b5e720c</code><br />Compiler hash unavailable · Runner hash
@@ -177,7 +177,7 @@
               <a href="/coverage/method">How to read the evidence</a>
             </p>
             <p>
-              <strong>70 / 95 inventory features passed.</strong> 0 failing · 25
+              <strong>70 / 255 inventory features passed.</strong> 0 failing · 185
               untested.
             </p>
 
@@ -191,16 +191,27 @@
             <details>
               <summary>Measurement details</summary>
               <p>
-                Each named token in the pinned RemObjects TPSPasToken declaration counts
-                once, excluding the end-of-file sentinel. Hand-written programs exercise
-                selected behaviors through both .ps and .script. Each assigned program
-                must build and print the expected output from both source and the saved
-                ZX image. One program may exercise several tokens. Unassigned tokens
-                remain untested. This measures examples of language behavior, not full
-                grammar or library compatibility.
+                The total includes built-in functions, procedures, types and constants
+                across conditional builds. Each named token in the pinned RemObjects
+                TPSPasToken declaration counts once, excluding the end-of-file sentinel.
+                Hand-written programs exercise selected behaviors through both .ps and
+                .script. Each assigned program must build and print the expected output
+                from both source and the saved ZX image. One program may exercise
+                several tokens. Unassigned entries remain untested. This measures
+                examples of language behavior, not full grammar or library
+                compatibility.
               </p>
               <p>162 / 162 cases passed, 0 failed.</p>
 
+              <p class="depth-links">
+                <a href="/coverage/pascalscript?depth=tokens#pascalscript-features"
+                  >95 tokens</a
+                >
+                ·
+                <a href="/coverage/pascalscript?depth=stdlib#pascalscript-features"
+                  >160 standard library entries</a
+                >
+              </p>
               <p>Targets · compile, zx, source</p>
               <p>
                 Changes · 150 comparable cases since 2026-12-29 · 0 regressed · 0
@@ -246,7 +257,7 @@
               aria-labelledby="pascalscript-diagram-title"
             >
               <title id="pascalscript-diagram-title">
-                Inventory · 70 passed, 0 failing, 25 untested
+                Inventory · 70 passed, 0 failing, 185 untested
               </title>
               <circle class="ring-track" cx="60" cy="60" r="44" />
               <circle
@@ -254,7 +265,7 @@
                 cx="60"
                 cy="60"
                 r="44"
-                stroke-dasharray="203.70748 276.46015"
+                stroke-dasharray="75.89102 276.46015"
                 transform="rotate(-90 60 60)"
               />
               <circle
@@ -263,10 +274,10 @@
                 cy="60"
                 r="44"
                 stroke-dasharray="0.00000 276.46015"
-                stroke-dashoffset="-203.70748"
+                stroke-dashoffset="-75.89102"
                 transform="rotate(-90 60 60)"
               />
-              <text class="ring-value" x="60" y="58" text-anchor="middle">73.7%</text>
+              <text class="ring-value" x="60" y="58" text-anchor="middle">27.5%</text>
               <text class="ring-label" x="60" y="73" text-anchor="middle">passed</text>
             </svg>
             <ul class="chart-key" aria-label="Inventory">
@@ -283,7 +294,7 @@
               <li>
                 <i class="swatch untested" aria-hidden="true"></i>Untested<strong
                   ><a href="/coverage/pascalscript?state=untested#pascalscript-features"
-                    >25</a
+                    >185</a
                   ></strong
                 >
               </li>
@@ -382,6 +393,74 @@
                   >
                 </td>
               </tr>
+              <tr>
+                <th scope="row">Types</th>
+                <td data-label="Total">
+                  <a
+                    href="/coverage/pascalscript?state=all&amp;category=Types#pascalscript-features"
+                    >40</a
+                  >
+                </td>
+                <td data-label="Passing">0</td>
+                <td data-label="Failing">0</td>
+                <td data-label="Untested">
+                  <a
+                    href="/coverage/pascalscript?state=untested&amp;category=Types#pascalscript-features"
+                    >40</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Constants</th>
+                <td data-label="Total">
+                  <a
+                    href="/coverage/pascalscript?state=all&amp;category=Constants#pascalscript-features"
+                    >53</a
+                  >
+                </td>
+                <td data-label="Passing">0</td>
+                <td data-label="Failing">0</td>
+                <td data-label="Untested">
+                  <a
+                    href="/coverage/pascalscript?state=untested&amp;category=Constants#pascalscript-features"
+                    >53</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Functions</th>
+                <td data-label="Total">
+                  <a
+                    href="/coverage/pascalscript?state=all&amp;category=Functions#pascalscript-features"
+                    >54</a
+                  >
+                </td>
+                <td data-label="Passing">0</td>
+                <td data-label="Failing">0</td>
+                <td data-label="Untested">
+                  <a
+                    href="/coverage/pascalscript?state=untested&amp;category=Functions#pascalscript-features"
+                    >54</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Procedures</th>
+                <td data-label="Total">
+                  <a
+                    href="/coverage/pascalscript?state=all&amp;category=Procedures#pascalscript-features"
+                    >13</a
+                  >
+                </td>
+                <td data-label="Passing">0</td>
+                <td data-label="Failing">0</td>
+                <td data-label="Untested">
+                  <a
+                    href="/coverage/pascalscript?state=untested&amp;category=Procedures#pascalscript-features"
+                    >13</a
+                  >
+                </td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -441,7 +520,7 @@
           class="feature-explorer"
           data-suite="pascalscript"
         >
-          <summary>Explore all 95 Pascal Script inventory features</summary>
+          <summary>Explore all 255 Pascal Script inventory features</summary>
 
           <div class="toolbar">
             <label
@@ -457,6 +536,10 @@
                 <option>Identifiers and literals</option>
                 <option>Symbols</option>
                 <option>Keywords</option>
+                <option>Types</option>
+                <option>Constants</option>
+                <option>Functions</option>
+                <option>Procedures</option>
               </select></label
             >
             <label
@@ -467,7 +550,13 @@
                 <option value="untested">Untested</option>
               </select></label
             >
-
+            <label
+              >Case coverage<select id="pascalscript-depth">
+                <option value="all">All cases</option>
+                <option value="tokens">Tokens (95)</option>
+                <option value="stdlib">Standard library entries (160)</option>
+              </select></label
+            >
             <label
               >Case result<select id="pascalscript-outcome">
                 <option value="all">All results</option>
@@ -511,6 +600,24 @@
               ><code class="digest"
                 >SHA-256
                 f334450e2336302d514ec78bae5498fc9a7f17c7c664d13edf81660d38a9ee92</code
+              >
+            </li>
+            <li>
+              <a
+                href="https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas"
+                >uPSCompiler</a
+              ><code class="digest"
+                >SHA-256
+                9f5e753c5941806b19969c78dcd8fffd1966f4d002b173337d7e95bd3af9df9e</code
+              >
+            </li>
+            <li>
+              <a
+                href="https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas"
+                >uPSRuntime</a
+              ><code class="digest"
+                >SHA-256
+                96434bdccd83a6035d7c55b4383c28cee3ee9ae4091f6e7eb7f80f871c834cf0</code
               >
             </li>
           </ul>
@@ -9743,14 +9850,28 @@
               "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSUtils.pas",
               "sha256": "f334450e2336302d514ec78bae5498fc9a7f17c7c664d13edf81660d38a9ee92",
               "license": "RemObjects Pascal Script, token identifiers only"
+            },
+            {
+              "name": "uPSCompiler",
+              "version": "20c4c18f8b73f9b27cd912751ee3e01070158101",
+              "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas",
+              "sha256": "9f5e753c5941806b19969c78dcd8fffd1966f4d002b173337d7e95bd3af9df9e",
+              "license": "RemObjects Pascal Script, registration names only"
+            },
+            {
+              "name": "uPSRuntime",
+              "version": "20c4c18f8b73f9b27cd912751ee3e01070158101",
+              "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas",
+              "sha256": "96434bdccd83a6035d7c55b4383c28cee3ee9ae4091f6e7eb7f80f871c834cf0",
+              "license": "RemObjects Pascal Script, registration names only"
             }
           ],
           "excluded": [],
           "summary": {
-            "features": 95,
+            "features": 255,
             "tested_features": 70,
-            "untested_features": 25,
-            "tested_feature_percent": 73.68,
+            "untested_features": 185,
+            "tested_feature_percent": 27.45,
             "cases": 162,
             "passed": 162,
             "failed": 0,
@@ -9778,7 +9899,7 @@
               "passing": 2,
               "failing": 0,
               "untested": 0,
-              "tested_percent": 100
+              "tested_percent": 100.0
             },
             "Identifiers and literals": {
               "total": 6,
@@ -9786,7 +9907,7 @@
               "passing": 6,
               "failing": 0,
               "untested": 0,
-              "tested_percent": 100
+              "tested_percent": 100.0
             },
             "Symbols": {
               "total": 22,
@@ -9803,11 +9924,43 @@
               "failing": 0,
               "untested": 24,
               "tested_percent": 63.08
+            },
+            "Types": {
+              "total": 40,
+              "tested": 0,
+              "passing": 0,
+              "failing": 0,
+              "untested": 40,
+              "tested_percent": 0.0
+            },
+            "Constants": {
+              "total": 53,
+              "tested": 0,
+              "passing": 0,
+              "failing": 0,
+              "untested": 53,
+              "tested_percent": 0.0
+            },
+            "Functions": {
+              "total": 54,
+              "tested": 0,
+              "passing": 0,
+              "failing": 0,
+              "untested": 54,
+              "tested_percent": 0.0
+            },
+            "Procedures": {
+              "total": 13,
+              "tested": 0,
+              "passing": 0,
+              "failing": 0,
+              "untested": 13,
+              "tested_percent": 0.0
             }
           },
           "shards": {
             "features": [
-              "/assets/coverage/pascalscript/features-0.json?v=94666e6f2c9e3236"
+              "/assets/coverage/pascalscript/features-0.json?v=c703c8220b2a211b"
             ],
             "results": [
               "/assets/coverage/pascalscript/results-0.json?v=9839571b965c9538"
@@ -17232,7 +17385,35 @@
             }
           }
         },
-        "groups": {}
+        "groups": {
+          "tokens": {
+            "title": "tokens",
+            "indices": [
+              0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+              21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38,
+              39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56,
+              57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74,
+              75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92,
+              93, 94
+            ]
+          },
+          "stdlib": {
+            "title": "standard library entries",
+            "indices": [
+              95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110,
+              111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125,
+              126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140,
+              141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155,
+              156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170,
+              171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185,
+              186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200,
+              201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215,
+              216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230,
+              231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245,
+              246, 247, 248, 249, 250, 251, 252, 253, 254
+            ]
+          }
+        }
       }
     </script>
   </body>

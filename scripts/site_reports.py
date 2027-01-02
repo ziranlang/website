@@ -57,10 +57,10 @@ SUITES = {
     "javascript": ("JavaScript", "Test262 and global APIs", "Every pinned Test262 file counts. Executable cases compare the reference assertion count with ZX, native and portable web. Scripts use function bodies and modules retain their relative imports. Async cases must signal completion. Syntax checks compare parser errors. Module resolution checks require a matching dependency or export error before evaluation. Neither counts as a runtime check. Files that the test program cannot run and unresolved comparisons remain untested. Separate JavaScript programs check ESNext and DOM behavior against Node or Chromium. Console cases compare ZX output streams with Node. This sample does not establish full ECMAScript conformance."),
     "typescript": ("TypeScript", "TypeScript language","The inventory counts syntax, ESNext and DOM declarations, and every pinned conformance file. Type-only successes leave runtime APIs untested. Diagnostic samples are separate. The pinned TypeScript checker validates syntax and library usage. Type checks compare valid and invalid programs. Executable cases also compare ZX, native and portable output with the reference."),
     "python": ("Python", "Python 3.13 compatibility", "This inventory combines 92 abstract grammar alternatives, public builtins and their members, standard library modules and members, Tkinter and ttk exports, and four selected packages. Each entry has equal weight. An untested entry earns no passing credit. A passing row means its listed examples matched CPython output. It makes no claim about untested methods or inputs. Tk examples use a private Linux display and run on the ZX interpreter and native executable. Other examples also run on the engine a web build picks for them: the portable JavaScript interpreter, or the C/Wasm runtime on a page in headless Chromium. An example that reads standard input always uses the portable interpreter. The compiler uses CPython to parse the source. Saved images run independently."),
-    "pascalscript": ("Pascal Script", "Pascal Script tokens", "Each named token in the pinned RemObjects TPSPasToken declaration counts once, excluding the end-of-file sentinel. Hand-written programs exercise selected behaviors through both .ps and .script. Each assigned program must build and print the expected output from both source and the saved ZX image. One program may exercise several tokens. Unassigned tokens remain untested. This measures examples of language behavior, not full grammar or library compatibility."),
+    "pascalscript": ("Pascal Script", "Pascal Script tokens and standard library", "The total includes built-in functions, procedures, types and constants across conditional builds. Each named token in the pinned RemObjects TPSPasToken declaration counts once, excluding the end-of-file sentinel. Hand-written programs exercise selected behaviors through both .ps and .script. Each assigned program must build and print the expected output from both source and the saved ZX image. One program may exercise several tokens. Unassigned entries remain untested. This measures examples of language behavior, not full grammar or library compatibility."),
     "go": ("Go", "Go grammar and standard library", "Each named grammar production and each selected standard library function or method counts once. All assigned examples must match Go on ZX, portable JavaScript and native execution. Untested entries stay in the total. Third-party packages are listed in the package evidence and excluded from this score."),
     "go-stdlib": ("Go libraries", "Go functions and methods in 59 packages", "Each exported function counts once, and so does each exported method of an exported type. The inventory includes the 16 public packages most imported by Go 1.27.4 standard library and command packages on Linux amd64, plus context, encoding/json, path, cmp and every other library that the Waozi server imports. Four of those are third-party: zeroconf, zstd, go-sqlite3 and chacha20poly1305. Every assigned program must match Go stdout on ZX, portable JavaScript and native execution. Untested entries stay in the total. Interface methods, types and other packages are outside this inventory."),
-    "kotlin": ("Kotlin", "Kotlin grammar", "Each named parser rule counts once. A rule passes when its assigned programs match Kotlin/JVM 2.2.0 on the ZX interpreter, portable JavaScript interpreter and native executable. Multiple rules can share a program. This measures examples of syntax, not every alternative or standard library API."),
+    "kotlin": ("Kotlin", "Kotlin grammar and standard library", "Each named parser rule and each public common or JVM declaration in kotlin-stdlib 2.2.0 counts once. An entry passes when its assigned programs match Kotlin/JVM 2.2.0 on the ZX interpreter, portable JavaScript interpreter and native executable. Grammar examples earn no library credit. Untested declarations stay in the total."),
     "java": ("Java", "Java language","The inventory counts the most specific sections of chapters 3–18 of the Java SE 21 Language Specification. Each example runs on a reference JDK. Ziran compiles the same source to ZX and compares output on the ZX interpreter, portable JavaScript interpreter and native executable. A passing example covers only the behavior it exercises. Exported JDK types and their public and protected declarations count separately. libGDX has its own inventory."),
     "lua": ("Lua", "Lua language", "Each case compares output and exit status on ZX, native and browser C/Wasm with its reference interpreter. The manual inventory covers language sections, grammar alternatives, metamethods and standard libraries. LuaJIT adds separate extension checks. Exercising every entry does not establish full conformance or C ABI compatibility."),
     "libgdx": ("libGDX", "libGDX core API", "The inventory counts declared public classes, nested types, constructors, fields and method signatures in libGDX core. Each case compares Java and TypeScript compiled through the ZX interpreter, native and Chromium paths against upstream Java. The portable JavaScript runtime joins when a web build picks it. Passing cases exercise the listed inputs only. The API score excludes rendering, platform backends, Java language conformance and extensions."),
@@ -344,7 +344,7 @@ def go_inventory(grammar):
 
 def write_suite(name, suite, measured):
     label = SUITES[name][0]
-    display = suite
+    display = coverage_go.kotlin(suite) if name == 'kotlin' else suite
     packages = None
     if name == 'go':
         display, packages = go_inventory(suite)
@@ -356,8 +356,8 @@ def write_suite(name, suite, measured):
         published = dict(capture, inputs=published_inputs(capture['inputs']))
         suite = dict(suite, measurement=dict(suite['measurement'], capture=published))
     snapshot = {name: suite}
-    if name == 'go':
-        snapshot = {'raw_suite': coverage_shards.publish('go-grammar', suite), 'go': display}
+    if name in {'go', 'kotlin'}:
+        snapshot = {'raw_suite': coverage_shards.publish(name + '-grammar', suite), name: display}
     snapshot.update(measurements={name: measured}, groups=evidence_ui.groups(name, display, measured))
     write_page(name, f'{label} coverage',
                f'Ziran {label} test results, searchable inventory, case evidence and pinned sources.',
@@ -1337,6 +1337,8 @@ def lua_breakdown(suite):
 def catalog_suite_card(name, suite, measured=None):
     if name == 'go':
         suite, packages = go_inventory(suite)
+    if name == 'kotlin':
+        suite = coverage_go.kotlin(suite)
     label = SUITES[name][0]
     category = next(key for key, (_, names) in GROUPS.items() if name in names)
     url, version = suite_reference_target(name, suite)
@@ -1362,6 +1364,12 @@ def catalog_suite_card(name, suite, measured=None):
             kind = 'Archived' if measured.get('archived_toolchain') else 'Measured'
             scope += f" · {kind} {measured['generated_at'][:10]}"
 
+    scopes = {'c': 'Clauses 5–7 + Annex B', 'java': 'JLS + JDK',
+              'javascript': 'Test262 + ESNext + DOM', 'typescript': 'Syntax + conformance + ESNext + DOM',
+              'python': 'Grammar + builtins + library + packages', 'lua': 'Language + libraries + extensions',
+              'kotlin': 'Grammar + kotlin-stdlib 2.2.0', 'pascalscript': 'Tokens + standard library'}
+    if name in scopes:
+        scope = scopes[name] + ' · ' + scope
     if name == 'go':
         scope = 'Grammar + standard library · ' + scope
         if measured:
@@ -1978,6 +1986,9 @@ def section(name, suite, measured, *, grammar=None, packages=None):
         units = "JLS sections and JDK declarations"
     gallery = ''
     breakdown = ''
+    if name == 'kotlin':
+        breakdown = '<h3>Grammar measurement</h3>' + evidence_ui.provenance(grammar, measured)
+        breakdown += '<h3>Standard library</h3><p>Public Kotlin declarations from kotlin-stdlib 2.2.0. The library has its own execution results.</p>'
     if name == 'go':
         library_run = packages['measurements']['go-stdlib']
         breakdown = coverage_go.breakdown(suite, measured, library_run)
@@ -2038,7 +2049,7 @@ def section(name, suite, measured, *, grammar=None, packages=None):
       <div class="suite-overview">
         <div>
           <h1 id="{name}-title">{title}</h1>
-          {breakdown if name == "go" else evidence_ui.provenance(suite, measured)}
+          {breakdown if breakdown else evidence_ui.provenance(suite, measured)}
           <p><strong>{passed:,} / {s['features']:,} {units} passed.</strong> {failed:,} failing · {untested:,} untested.</p>
           {lua_breakdown(suite) if name == 'lua' else ''}
           <nav class="report-links" aria-label="{label} evidence">

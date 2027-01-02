@@ -121,6 +121,12 @@ def groups(name, suite, measured):
         if indices:
             groups[key] = {'title': title, 'indices': indices}
 
+    if name == 'kotlin':
+        select('grammar', 'grammar rules', lambda f: f['id'].startswith('grammar/'))
+        select('stdlib', 'standard library declarations', lambda f: not f['id'].startswith('grammar/'))
+    if name == 'pascalscript':
+        select('tokens', 'tokens', lambda f: not f['id'].startswith('stdlib-'))
+        select('stdlib', 'standard library entries', lambda f: f['id'].startswith('stdlib-'))
     if name == 'go':
         select('grammar', 'grammar productions', lambda f: f['category'] == 'grammar')
         select('stdlib', 'standard library entries', lambda f: f['category'] != 'grammar')

@@ -1,5 +1,6 @@
-"""One Go inventory, backed by independent grammar and package measurements."""
+"""Combine independent grammar and standard library measurements."""
 from collections import Counter
+import json
 from html import escape
 
 import coverage_evidence as evidence
@@ -23,11 +24,42 @@ def combine(grammar, libraries):
         packages[path] = source
     for suite in (grammar, libraries):
         validation.validate_scores(suite)
-    features = grammar['features'] + [f for f in libraries['features'] if f['category'] in packages]
+    return merge(grammar, libraries, packages)
+
+
+def kotlin(grammar):
+    folder = SDK / 'tests/coverage/kotlin-stdlib'
+    inventory = json.loads((folder / 'inventory.json').read_text())
+    library, = json.loads((folder / 'report.json').read_text())['suites']
+    if (library['name'] != 'kotlin-stdlib' or library['sources'] != inventory['sources']
+            or library['sources'][0]['version'] != '2.2.0'):
+        raise ValueError('Wrong kotlin-stdlib reference')
+    rows = library['results']
+    for row in rows:
+        row.setdefault('id', 'stdlib/' + row['feature'])
+    # Recompute all feature states from the observations, including the empty baseline.
+    suite = dict(name='kotlin-stdlib', features=[], sources=library['sources'], results=rows,
+                 summary=dict(library['summary'], case_pass_percent=round(
+                     100 * library['summary']['passed'] / len(rows), 2) if rows else 0))
+    validation.expand_inventory(suite)
+    if [{k: v for k, v in f.items() if k != 'cases'} for f in suite['features']] != library['features']:
+        raise ValueError('Inconsistent Kotlin library evidence')
+    if rows:
+        validation.validate_scores(suite)
+    else:
+        validation.validate_inventory(suite, inventory)
+    validation.validate_scores(grammar)
+    return merge(grammar, suite, None)
+
+
+def merge(grammar, libraries, packages):
+    version = grammar['inventory_version']
+    sources = libraries['sources'] if packages is None else list(packages.values())
+    features = grammar['features'] + [f for f in libraries['features'] if packages is None or f['category'] in packages]
     ids = {f['id'] for f in features}
     results = grammar['results'] + [r for r in libraries['results'] if r['feature'] in ids]
     if len(ids) != len(features) or len({r['id'] for r in results}) != len(results):
-        raise ValueError('Duplicate Go feature or case')
+        raise ValueError('Duplicate language feature or case')
     tested = sum(f['status'] != 'untested' for f in features)
     cases = Counter(r['status'] for r in results)
     summary = dict(features=len(features), tested_features=tested, untested_features=len(features)-tested,
@@ -36,10 +68,10 @@ def combine(grammar, libraries):
                    case_pass_percent=round(100 * cases['pass'] / len(results), 2),
                    inventory_complete=all(f['status'] == 'pass' for f in features),
                    backends=validation.backends({'results': results}))
-    return dict(name='go', inventory_version=version, features=features, results=results,
-                summary=summary, sources=grammar['sources'] + list(packages.values()),
+    return dict(name=grammar['name'], inventory_version=version, features=features, results=results,
+                summary=summary, sources=grammar['sources'] + sources,
                 categories={**grammar['categories'], **{k: v for k, v in libraries['categories'].items()
-                                                       if k in packages}})
+                                                       if packages is None or k in packages}})
 
 
 def breakdown(suite, grammar, libraries):
