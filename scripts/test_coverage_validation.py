@@ -1372,7 +1372,8 @@ class CoverageEvidenceTest(unittest.TestCase):
         suite = dict(name='javascript', measurement=measurement, results=[])
         with self.assertRaisesRegex(ValueError, 'import digest'):
             site.validated_capture(suite)
-        imports = [row for row in capture['inputs'] if row['path'].startswith(
+        built = set(capture.get('compiler_modules', []))
+        imports = [row for row in capture['inputs'] if row['path'] not in built and row['path'].startswith(
             ('modules/', 'src/compiler/frontends/c99/include/'))]
         encoded = json.dumps(imports, separators=(',', ':'), ensure_ascii=False).encode()
         measurement['frozen_imports_sha256'] = hashlib.sha256(encoded).hexdigest()
@@ -1696,6 +1697,44 @@ class CoverageEvidenceTest(unittest.TestCase):
             for keys in invalid:
                 measurement['artifacts'] = {name: '0' * 64 for name in keys}
                 with self.subTest(sources=sources, keys=keys), self.assertRaisesRegex(ValueError, 'Invalid frozen'):
+                    site.validated_capture(suite)
+
+    def test_compiler_only_modules_stay_out_of_the_import_digest(self):
+        runtime = dict(path='modules/javascript/parents.c', sha256='1' * 64)
+        build = dict(path='modules/asm/encoding.inc', sha256='2' * 64)
+        java = dict(path='src/compiler/frontends/java/library/Example.java', sha256='3' * 64)
+        capture = dict(suite='typescript', inputs=[runtime, build, java], compiler_modules=[build['path']])
+        digest = hashlib.sha256(json.dumps([runtime], separators=(',', ':')).encode()).hexdigest()
+        suite = dict(name='typescript', measurement=dict(frozen_imports_sha256=digest))
+        self.assertEqual(evidence.verified_sdk_imports(suite, capture), [runtime])
+        for paths in ([], ['modules/unknown.h'], [build['path']] * 2, [runtime['path']]):
+            with self.subTest(paths=paths), self.assertRaises(ValueError):
+                evidence.verified_sdk_imports(suite, dict(capture, compiler_modules=paths))
+        with self.assertRaisesRegex(ValueError, 'Changed compiler module'):
+            evidence.validate({}, suite, capture, dict(capture, compiler_modules=[]), archive=True)
+
+    def test_script_transport_and_typescript_workers(self):
+        for name in ('typescript', 'javascript'):
+            paths = ['tests/coverage/javascript/api-worker.ts']
+            keys = {'compiler', 'runner', 'worker', 'reference', 'native_runtime', 'native_headers', 'api_worker'}
+            if name == 'typescript':
+                keys.update({'browser_reference', 'typescript_cases'})
+            else:
+                keys.update({'engine262', 'zx-html.so', 'web_worker', 'web_module', 'web_wasm'})
+            capture = dict(suite=name, inputs=[dict(path=p, sha256='0' * 64) for p in paths])
+            data = json.dumps(capture, separators=(',', ':')).encode()
+            measurement = dict(capture=capture, capture_sha256=hashlib.sha256(data).hexdigest(),
+                               validated_before_and_after_freeze=True, artifacts_stable=True,
+                               artifacts=dict.fromkeys(keys, '0' * 64))
+            suite = dict(name=name, measurement=measurement, results=[])
+            self.assertEqual(site.validated_capture(suite), capture)
+            suite['results'].append(dict(id='run-WebTransport.ready', feature='library/WebTransport.ready'))
+            keys.add('libzx-webtransport.so')
+            measurement['artifacts'] = dict.fromkeys(keys, '0' * 64)
+            self.assertEqual(site.validated_capture(suite), capture)
+            for missing in keys:
+                measurement['artifacts'] = dict.fromkeys(keys - {missing}, '0' * 64)
+                with self.subTest(suite=name, missing=missing), self.assertRaisesRegex(ValueError, 'Invalid frozen'):
                     site.validated_capture(suite)
 
     def test_c_frozen_artifact_contract(self):
