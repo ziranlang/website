@@ -595,6 +595,31 @@ class CoverageEvidenceTest(unittest.TestCase):
         self.assertIn('Lua 5.1 manual and registrations (Lua 5.1.5)</strong> · 275 / 275 passed', summary)
         self.assertIn('LuaJIT 2.1.1737090214 extensions</strong> · 0 / 73 passed · 73 failing', summary)
 
+    def test_rust_frozen_tools(self):
+        revision = site.git('rev-parse', 'HEAD')
+        paths = [*evidence.RUST_TOOLS.values(), 'tests/coverage/rust/library_probes.py']
+        baseline = dict(suite='rust', commit=revision,
+                        inputs=[dict(path=path, sha256='a' * 64) for path in paths])
+        artifacts = dict.fromkeys(['compiler', 'zx', 'host', 'library', 'reference'], 'a' * 64)
+        digest = hashlib.sha256(json.dumps(baseline, separators=(',', ':')).encode()).hexdigest()
+        measurement = dict(capture=baseline, capture_sha256=digest, artifacts=artifacts,
+                           imports_stable=True, validated_before_and_after_freeze=True, artifacts_stable=True)
+        suite = dict(name='rust', measurement=measurement)
+        current = json.loads(json.dumps(baseline))
+        current['inputs'][0]['sha256'] = 'b' * 64
+        self.assertTrue(evidence.archived_toolchain(suite, baseline, current))
+        current['inputs'][-1]['sha256'] = 'c' * 64
+        self.assertFalse(evidence.archived_toolchain(suite, baseline, current))
+        artifacts['compiler'] = 'd' * 64
+        with self.assertRaisesRegex(ValueError, 'Rust tool digest'):
+            evidence.validated_capture(suite)
+
+    def test_shared_java_helpers(self):
+        helpers = inputs_api.java_helpers()
+        for path in ['frontends/java/boxes.ts', 'frontends/java/texts.ts', 'frontends/java/natives.ts',
+                     'frontends/java/runtime/arrays.ts', 'shared/jvm/builders.ts']:
+            self.assertIn('src/compiler/' + path, helpers)
+
     def test_rust_execution_required(self):
         suite = site.read_snapshot('rust')['rust']
         evidence.validate_scores(suite)
