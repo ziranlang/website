@@ -1,5 +1,6 @@
 """Combine independent grammar and standard library measurements."""
 from collections import Counter
+from hashlib import sha256
 import json
 from html import escape
 
@@ -35,8 +36,18 @@ def kotlin(grammar):
             or library['sources'][0]['version'] != '2.2.0'):
         raise ValueError('Wrong kotlin-stdlib reference')
     rows = library['results']
-    for row in rows:
-        row.setdefault('id', 'stdlib/' + row['feature'])
+    measurement = library.get('measurement', {})
+    if rows:
+        def digest(values):
+            return sha256(json.dumps(values, ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()
+
+        probes = [[r['feature'], r['statement']] for r in rows]
+        expected = [r['expected'] for r in rows]
+        if (not all(measurement.get(k) is True for k in (
+                'validated_before_and_after_freeze', 'imports_stable', 'artifacts_stable'))
+                or digest(probes) != measurement['probes_sha256']
+                or digest(expected) != measurement['artifacts']['reference'] or not all(expected)):
+            raise ValueError('Invalid Kotlin standard library measurement')
     # Recompute all feature states from the observations, including the empty baseline.
     suite = dict(name='kotlin-stdlib', features=[], sources=library['sources'], results=rows,
                  summary=dict(library['summary'], case_pass_percent=round(
@@ -49,7 +60,7 @@ def kotlin(grammar):
     else:
         validation.validate_inventory(suite, inventory)
     validation.validate_scores(grammar)
-    return merge(grammar, suite, None)
+    return dict(merge(grammar, suite, None), library_measurement=measurement)
 
 
 def merge(grammar, libraries, packages):
@@ -77,8 +88,12 @@ def merge(grammar, libraries, packages):
 def breakdown(suite, grammar, libraries):
     rows = []
     for key, title, measured in [('grammar', 'Grammar', grammar), ('stdlib', 'Standard library', libraries)]:
-        entries = [f for f in suite['features'] if (f['category'] == 'grammar') == (key == 'grammar')]
+        def is_grammar(feature):
+            if suite['name'] == 'kotlin':
+                return feature['id'].startswith('grammar/')
+            return feature['category'] == 'grammar'
+        entries = [f for f in suite['features'] if is_grammar(f) == (key == 'grammar')]
         passed = sum(f['status'] == 'pass' for f in entries)
-        link = evidence.link('go', f'{title} · {passed:,} / {len(entries):,} passed', depth=key)
+        link = evidence.link(suite['name'], f'{title} · {passed:,} / {len(entries):,} passed', depth=key)
         rows.append(f'<li>{link} · {escape(measured["generated_at"][:10])}</li>')
     return '<ul class="depth-links">' + ''.join(rows) + '</ul>'

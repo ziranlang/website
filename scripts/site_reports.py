@@ -63,7 +63,7 @@ SUITES = {
     "rust": ("Rust", "Rust grammar and standard library", "Each Rust Reference production and stable public path in core, alloc and std counts once. Assigned programs must match rustc 1.95.0 stdout and exit status on both generated host C and ZX. Compilation alone earns no credit. Unassigned entries stay untested."),
     "kotlin": ("Kotlin", "Kotlin grammar and standard library", "Each named parser rule and each public common or JVM declaration in kotlin-stdlib 2.2.0 counts once. An entry passes when its assigned programs match Kotlin/JVM 2.2.0 on the ZX interpreter, portable JavaScript interpreter and native executable. Grammar examples earn no library credit. Untested declarations stay in the total."),
     "java": ("Java", "Java language","The inventory counts the most specific sections of chapters 3–18 of the Java SE 21 Language Specification. Each example runs on a reference JDK. Ziran compiles the same source to ZX and compares output on the ZX interpreter, portable JavaScript interpreter and native executable. A passing example covers only the behavior it exercises. Exported JDK types and their public and protected declarations count separately. libGDX has its own inventory."),
-    "lua": ("Lua", "Lua language", "Each case compares output and exit status on ZX, native and browser C/Wasm with its reference interpreter. The manual inventory covers language sections, grammar alternatives, metamethods and standard libraries. LuaJIT adds separate extension checks. Exercising every entry does not establish full conformance or C ABI compatibility."),
+    "lua": ("Lua", "Lua language", "Each case compares output and exit status on ZX, native and browser C/Wasm with its reference interpreter. The inventory includes manual sections, grammar alternatives, metamethods, standard libraries and additional names registered by Lua 5.1.5. LuaJIT adds separate extension checks. Exercising every entry does not establish full conformance or C ABI compatibility."),
     "libgdx": ("libGDX", "libGDX core API", "The inventory counts declared public classes, nested types, constructors, fields and method signatures in libGDX core. Each case compares Java and TypeScript compiled through the ZX interpreter, native and Chromium paths against upstream Java. The portable JavaScript runtime joins when a web build picks it. Passing cases exercise the listed inputs only. The API score excludes rendering, platform backends, Java language conformance and extensions."),
     "raygui": ("raygui", "raygui C API", "The inventory counts raygui 5.0 functions, types, fields and constants. A C99 program compares style, state, controls and offscreen rendering against the official header and raylib 6.2. The same program compiles to one ZX image and runs on the interpreter, portable JavaScript, packaged Chromium and native executable. Browser controls compare state and rendered pixels against the pinned reference. Each passing case covers its listed inputs."),
     "direct2d": ("Direct2D", "Direct2D and DirectWrite C API", "The inventory counts exported functions, types, fields, constants and methods declared by the Direct2D 1.0 and DirectWrite 1.0 C interfaces in the pinned MinGW-w64 headers. Inherited methods count once, under their declaring interface. One C99 program runs against the system Direct2D on Windows, whose observations are recorded and pinned by hash, and against the portable Ziran module. Each result must agree on the ZX interpreter, portable JavaScript interpreter and native executable. Geometry areas and lengths are rounded to whole units and other floating-point values to thousandths. Drawings into WIC bitmaps compare nonempty pixel bounds, coverage, centroid and mean color. These cases do not verify windows, text layout or glyph rendering. Each passing case covers only its listed inputs."),
@@ -1988,8 +1988,14 @@ def section(name, suite, measured, *, grammar=None, packages=None):
     gallery = ''
     breakdown = ''
     if name == 'kotlin':
-        breakdown = '<h3>Grammar measurement</h3>' + evidence_ui.provenance(grammar, measured)
-        breakdown += '<h3>Standard library</h3><p>Public Kotlin declarations from kotlin-stdlib 2.2.0. The library has its own execution results.</p>'
+        library = suite['library_measurement']
+        if library:
+            breakdown = coverage_go.breakdown(suite, measured, {'generated_at': library['measured_at']})
+        breakdown += '<h3>Grammar measurement</h3>' + evidence_ui.provenance(grammar, measured)
+        if library:
+            breakdown += ('<h3>Standard library measurement</h3><p>Compiler <code>'
+                          + escape(library['artifacts']['compiler'][:12]) + '</code> · Kotlin/JVM output <code>'
+                          + escape(library['artifacts']['reference'][:12]) + '</code></p>')
     if name == 'go':
         library_run = packages['measurements']['go-stdlib']
         breakdown = coverage_go.breakdown(suite, measured, library_run)
@@ -2070,7 +2076,7 @@ def section(name, suite, measured, *, grammar=None, packages=None):
             {javascript_assertions(suite)}{reference_comparison(suite)}
             {evidence_ui.depth(name, suite, measured)}{evidence_ui.overview(name, suite, measured)}
             {sampling}
-            <p class="measurement">{"Grammar · " if name == "go" else ""}<time datetime="{timestamp}">{timestamp.replace('T', ' ').replace('Z', ' UTC')}</time> · {reference_link(name, suite)}</p>
+            <p class="measurement">{"Grammar · " if name in {"go", "kotlin"} else ""}<time datetime="{timestamp}">{timestamp.replace('T', ' ').replace('Z', ' UTC')}</time> · {reference_link(name, suite)}</p>
           </details>
         </div>
         {card(name, suite, detail=True)}
@@ -2084,7 +2090,7 @@ def section(name, suite, measured, *, grammar=None, packages=None):
       {unresolved_details}{explorer(name, suite, measured)}
       <details><summary>Pinned {label} reference sources</summary><ul class="evidence">{sources}</ul></details>
       {exclusions}
-      <p class="muted">{"Grammar · " if name == "go" else ""}Measured checkout base <code>{measured['commit']}</code>. Local source changes, where present, are identified by exact input hashes below. This is a saved local measurement, not a CI result.</p>
+      <p class="muted">{"Grammar · " if name in {"go", "kotlin"} else ""}Measured checkout base <code>{measured['commit']}</code>. Local source changes, where present, are identified by exact input hashes below. This is a saved local measurement, not a CI result.</p>
       {inputs}
     </section>'''
 

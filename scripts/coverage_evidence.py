@@ -121,6 +121,13 @@ def groups(name, suite, measured):
         if indices:
             groups[key] = {'title': title, 'indices': indices}
 
+    if name in {'javascript', 'typescript'}:
+        select('esnext', 'ESNext declarations', lambda f: f['category'] == 'library' and f['id'].startswith('library/'))
+        select('dom', 'DOM declarations including console', lambda f: f['id'].startswith('library/') and '/lib.dom.d.ts#' in f['url'])
+        select('ecma', 'ECMA-262 globals and built-ins', lambda f: f['category'] == 'ECMAScript')
+    if name == 'lua':
+        select('luajit', 'LuaJIT extensions', lambda f: f['category'] == 'LuaJIT')
+        select('stdlib', 'Lua 5.1 library names', lambda f: f['category'] in {'library', 'Lua 5.1 registrations'})
     if name == 'kotlin':
         select('grammar', 'grammar rules', lambda f: f['id'].startswith('grammar/'))
         select('stdlib', 'standard library declarations', lambda f: not f['id'].startswith('grammar/'))
