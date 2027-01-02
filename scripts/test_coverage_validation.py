@@ -608,6 +608,12 @@ class CoverageEvidenceTest(unittest.TestCase):
         current = json.loads(json.dumps(baseline))
         current['inputs'][0]['sha256'] = 'b' * 64
         self.assertTrue(evidence.archived_toolchain(suite, baseline, current))
+        current['inputs'].append(dict(path='src/compiler/frontends/rust/tests/programs/goals/new.rs',
+                                      sha256='c' * 64))
+        self.assertTrue(evidence.archived_toolchain(suite, baseline, current))
+        suite['results'] = [{'id': 'new.rs/api/std::u8::MAX'}]
+        self.assertFalse(evidence.archived_toolchain(suite, baseline, current))
+        current['inputs'].pop()
         current['inputs'][-1]['sha256'] = 'c' * 64
         self.assertFalse(evidence.archived_toolchain(suite, baseline, current))
         artifacts['compiler'] = 'd' * 64
