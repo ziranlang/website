@@ -2516,7 +2516,7 @@ function showPairs(data, id, url, platform) {
       ),
       element(
         "p",
-        "The function calls test runs recursive Fibonacci for inputs 10, 11 and 12 in rotation. The result includes startup and any work the runtime saves by reusing earlier results."
+        `The function calls test runs ${amount(data.call_rounds)} rounds of recursive Fibonacci, cycling through inputs 10, 11 and 12. The time covers the whole program, including startup. Reusing previous results can speed up this workload.`
       ),
       element(
         "p",

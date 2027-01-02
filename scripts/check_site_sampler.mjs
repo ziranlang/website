@@ -8,6 +8,21 @@ import { tmpdir } from "node:os";
 import { chromium } from "playwright-core";
 
 const root = resolve("website/site");
+const calls = JSON.parse(
+  readFileSync(resolve(root, "assets/benchmark-pairs.json"), "utf8")
+).cases.calls;
+
+async function checkFunctionCalls(page, runtime) {
+  assert.equal(await page.locator("#framework").inputValue(), runtime);
+  const row = page
+    .locator("#paired-table tbody tr")
+    .filter({ hasText: "Function calls" });
+  assert.deepEqual(
+    await row.locator("td.zx, td.reference").allTextContents(),
+    ["zx01", runtime].map((id) => (calls[id].launch_exit_ns[0] / 1e6).toFixed(3))
+  );
+}
+
 const types = {
   ".html": "text/html",
   ".css": "text/css",
@@ -242,10 +257,10 @@ try {
         .evaluateAll((nodes) => nodes.slice(0, 2).map((node) => node.value)),
       ["luajit", "uxn"]
     );
-    assert.equal(await page.locator("#framework").inputValue(), "luajit");
+    await checkFunctionCalls(page, "luajit");
     await page.goto(`${base}/benchmarks.html?compare=uxn`);
     await page.waitForSelector("#paired-table tbody tr");
-    assert.equal(await page.locator("#framework").inputValue(), "uxn");
+    await checkFunctionCalls(page, "uxn");
     assert.deepEqual(errors, []);
     await page.close();
   }

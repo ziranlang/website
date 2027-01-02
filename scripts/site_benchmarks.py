@@ -116,6 +116,7 @@ def generate(source):
     data = json.loads(raw)
     gui = json.loads((ASSETS / 'gui-benchmarks.json').read_text())
     return dict(schema=1, measured=data['timing_start']['at'], pairs=data['pairs'],
+                call_rounds=data['matrix']['calls']['zx01']['variants']['workload']['rounds'],
                 source=source.relative_to(ROOT).as_posix(), sha256=hashlib.sha256(raw).hexdigest(),
                 cases=paired_cases(data), databases=databases(DATABASES), apps=gui_pairs(gui))
 

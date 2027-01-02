@@ -2,6 +2,7 @@
   "schema": 1,
   "measured": "2026-12-26T20:42:11.758921+00:00",
   "pairs": 32,
+  "call_rounds": 2000,
   "source": "tests/benchmarks/suites/omega-20261226/zx01.json",
   "sha256": "4107ff9330379b1220544f332973732a0bf6409f76a9f3c335db85aecd72f7d8",
   "cases": {
