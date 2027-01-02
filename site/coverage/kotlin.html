@@ -153,6 +153,7 @@
         <a href="/coverage/java">Java</a>
         <a href="/coverage/go">Go</a>
         <a href="/coverage/kotlin" aria-current="page">Kotlin</a>
+        <a href="/coverage/rust">Rust</a>
         <a href="/coverage/lua">Lua</a>
         <a href="/coverage/pascalscript">Pascal Script</a>
         <a href="/coverage/argparse">argparse</a>
@@ -183,13 +184,13 @@
               own execution results.
             </p>
             <p>
-              <strong>174 / 7,373 inventory features passed.</strong> 0 failing · 7,199
-              untested.
+              <strong>509 / 7,373 inventory features passed.</strong> 139 failing ·
+              6,725 untested.
             </p>
 
             <nav class="report-links" aria-label="Kotlin evidence">
               <a href="#kotlin-features">Search inventory</a>
-              <a href="#kotlin-failures">Inventory failures (0)</a>
+              <a href="#kotlin-failures">Inventory failures (139)</a>
 
               <a href="#kotlin-inputs">Source hashes</a>
             </nav>
@@ -203,7 +204,7 @@
                 JavaScript interpreter and native executable. Grammar examples earn no
                 library credit. Untested declarations stay in the total.
               </p>
-              <p>176 / 176 cases passed, 0 failed.</p>
+              <p>511 / 650 cases passed, 139 failed.</p>
 
               <p class="depth-links">
                 <a href="/coverage/kotlin?depth=grammar#kotlin-features"
@@ -215,7 +216,7 @@
                 >
                 ·
                 <a href="/coverage/kotlin?depth=single#kotlin-features"
-                  >172 with one registered case</a
+                  >646 with one registered case</a
                 >
               </p>
               <p>Targets · compile, zx, portable, native</p>
@@ -312,7 +313,7 @@
               aria-labelledby="kotlin-diagram-title"
             >
               <title id="kotlin-diagram-title">
-                Inventory · 174 passed, 0 failing, 7,199 untested
+                Inventory · 509 passed, 139 failing, 6,725 untested
               </title>
               <circle class="ring-track" cx="60" cy="60" r="44" />
               <circle
@@ -320,7 +321,7 @@
                 cx="60"
                 cy="60"
                 r="44"
-                stroke-dasharray="6.52435 276.46015"
+                stroke-dasharray="19.08561 276.46015"
                 transform="rotate(-90 60 60)"
               />
               <circle
@@ -328,26 +329,28 @@
                 cx="60"
                 cy="60"
                 r="44"
-                stroke-dasharray="0.00000 276.46015"
-                stroke-dashoffset="-6.52435"
+                stroke-dasharray="5.21198 276.46015"
+                stroke-dashoffset="-19.08561"
                 transform="rotate(-90 60 60)"
               />
-              <text class="ring-value" x="60" y="58" text-anchor="middle">2.4%</text>
+              <text class="ring-value" x="60" y="58" text-anchor="middle">6.9%</text>
               <text class="ring-label" x="60" y="73" text-anchor="middle">passed</text>
             </svg>
             <ul class="chart-key" aria-label="Inventory">
               <li>
                 <i class="swatch pass" aria-hidden="true"></i>Passed<strong
-                  ><a href="/coverage/kotlin?state=pass#kotlin-features">174</a></strong
+                  ><a href="/coverage/kotlin?state=pass#kotlin-features">509</a></strong
                 >
               </li>
               <li>
-                <i class="swatch fail" aria-hidden="true"></i>Failing<strong>0</strong>
+                <i class="swatch fail" aria-hidden="true"></i>Failing<strong
+                  ><a href="/coverage/kotlin?state=fail#kotlin-features">139</a></strong
+                >
               </li>
               <li>
                 <i class="swatch untested" aria-hidden="true"></i>Untested<strong
                   ><a href="/coverage/kotlin?state=untested#kotlin-features"
-                    >7,199</a
+                    >6,725</a
                   ></strong
                 >
               </li>
@@ -546,12 +549,22 @@
                     >1,271</a
                   >
                 </td>
-                <td data-label="Passing">0</td>
-                <td data-label="Failing">0</td>
+                <td data-label="Passing">
+                  <a
+                    href="/coverage/kotlin?state=pass&amp;category=kotlin#kotlin-features"
+                    >251</a
+                  >
+                </td>
+                <td data-label="Failing">
+                  <a
+                    href="/coverage/kotlin?state=fail&amp;category=kotlin#kotlin-features"
+                    >60</a
+                  >
+                </td>
                 <td data-label="Untested">
                   <a
                     href="/coverage/kotlin?state=untested&amp;category=kotlin#kotlin-features"
-                    >1,271</a
+                    >960</a
                   >
                 </td>
               </tr>
@@ -580,12 +593,22 @@
                     >3,251</a
                   >
                 </td>
-                <td data-label="Passing">0</td>
-                <td data-label="Failing">0</td>
+                <td data-label="Passing">
+                  <a
+                    href="/coverage/kotlin?state=pass&amp;category=kotlin.collections#kotlin-features"
+                    >47</a
+                  >
+                </td>
+                <td data-label="Failing">
+                  <a
+                    href="/coverage/kotlin?state=fail&amp;category=kotlin.collections#kotlin-features"
+                    >33</a
+                  >
+                </td>
                 <td data-label="Untested">
                   <a
                     href="/coverage/kotlin?state=untested&amp;category=kotlin.collections#kotlin-features"
-                    >3,251</a
+                    >3,171</a
                   >
                 </td>
               </tr>
@@ -767,12 +790,22 @@
                     >116</a
                   >
                 </td>
-                <td data-label="Passing">0</td>
-                <td data-label="Failing">0</td>
+                <td data-label="Passing">
+                  <a
+                    href="/coverage/kotlin?state=pass&amp;category=kotlin.io#kotlin-features"
+                    >8</a
+                  >
+                </td>
+                <td data-label="Failing">
+                  <a
+                    href="/coverage/kotlin?state=fail&amp;category=kotlin.io#kotlin-features"
+                    >8</a
+                  >
+                </td>
                 <td data-label="Untested">
                   <a
                     href="/coverage/kotlin?state=untested&amp;category=kotlin.io#kotlin-features"
-                    >116</a
+                    >100</a
                   >
                 </td>
               </tr>
@@ -920,12 +953,22 @@
                     >104</a
                   >
                 </td>
-                <td data-label="Passing">0</td>
-                <td data-label="Failing">0</td>
+                <td data-label="Passing">
+                  <a
+                    href="/coverage/kotlin?state=pass&amp;category=kotlin.math#kotlin-features"
+                    >5</a
+                  >
+                </td>
+                <td data-label="Failing">
+                  <a
+                    href="/coverage/kotlin?state=fail&amp;category=kotlin.math#kotlin-features"
+                    >33</a
+                  >
+                </td>
                 <td data-label="Untested">
                   <a
                     href="/coverage/kotlin?state=untested&amp;category=kotlin.math#kotlin-features"
-                    >104</a
+                    >66</a
                   >
                 </td>
               </tr>
@@ -1056,12 +1099,22 @@
                     >746</a
                   >
                 </td>
-                <td data-label="Passing">0</td>
-                <td data-label="Failing">0</td>
+                <td data-label="Passing">
+                  <a
+                    href="/coverage/kotlin?state=pass&amp;category=kotlin.text#kotlin-features"
+                    >24</a
+                  >
+                </td>
+                <td data-label="Failing">
+                  <a
+                    href="/coverage/kotlin?state=fail&amp;category=kotlin.text#kotlin-features"
+                    >5</a
+                  >
+                </td>
                 <td data-label="Untested">
                   <a
                     href="/coverage/kotlin?state=untested&amp;category=kotlin.text#kotlin-features"
-                    >746</a
+                    >717</a
                   >
                 </td>
               </tr>
@@ -1117,44 +1170,946 @@
                 <th scope="row">Kotlin to ZX</th>
                 <td>
                   <a href="/coverage/kotlin?outcome=compile%3Apass#kotlin-features"
-                    >176</a
+                    >566</a
                   >
                 </td>
-                <td>0</td>
+                <td>
+                  <a href="/coverage/kotlin?outcome=compile%3Afail#kotlin-features"
+                    >84</a
+                  >
+                </td>
               </tr>
               <tr>
                 <th scope="row">ZX interpreter</th>
                 <td>
-                  <a href="/coverage/kotlin?outcome=zx%3Apass#kotlin-features">176</a>
+                  <a href="/coverage/kotlin?outcome=zx%3Apass#kotlin-features">511</a>
                 </td>
-                <td>0</td>
+                <td>
+                  <a href="/coverage/kotlin?outcome=zx%3Afail#kotlin-features">55</a>
+                </td>
               </tr>
               <tr>
                 <th scope="row">Portable JavaScript interpreter</th>
                 <td>
                   <a href="/coverage/kotlin?outcome=portable%3Apass#kotlin-features"
-                    >176</a
+                    >511</a
                   >
                 </td>
-                <td>0</td>
+                <td>
+                  <a href="/coverage/kotlin?outcome=portable%3Afail#kotlin-features"
+                    >55</a
+                  >
+                </td>
               </tr>
               <tr>
                 <th scope="row">Native executable</th>
                 <td>
                   <a href="/coverage/kotlin?outcome=native%3Apass#kotlin-features"
-                    >176</a
+                    >511</a
                   >
                 </td>
-                <td>0</td>
+                <td>
+                  <a href="/coverage/kotlin?outcome=native%3Afail#kotlin-features"
+                    >55</a
+                  >
+                </td>
               </tr>
             </tbody>
           </table>
         </div>
 
         <details id="kotlin-failures" class="case-failures">
-          <summary>Observed failures · 0</summary>
+          <summary>Observed failures · 139</summary>
           <ul>
-            <li>None observed.</li>
+            <li>
+              <code>probe16/16</code>
+              <pre>
+zx: Error: expected &quot;3.0\n&quot;, received &quot;3\n&quot;
+portable: Error: expected &quot;3.0\n&quot;, received &quot;3\n&quot;
+native: Error: expected &quot;3.0\n&quot;, received &quot;3\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe21/21</code>
+              <pre>
+zx: Error: expected &quot;4.857143\n&quot;, received &quot;4.857142925262451\n&quot;
+portable: Error: expected &quot;4.857143\n&quot;, received &quot;4.857142925262451\n&quot;
+native: Error: expected &quot;4.857143\n&quot;, received &quot;4.857142925262451\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe22/22</code>
+              <pre>
+zx: Error: expected &quot;3.0\n&quot;, received &quot;3\n&quot;
+portable: Error: expected &quot;3.0\n&quot;, received &quot;3\n&quot;
+native: Error: expected &quot;3.0\n&quot;, received &quot;3\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe36/36</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe36.kt -o &lt;scratch&gt;/probe36.zx
+&lt;scratch&gt;/probe36.kt:4:37: TS1005: &#x27;,&#x27; expected, got &#x27;inc&#x27;</pre>
+            </li>
+            <li>
+              <code>probe37/37</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe37.kt -o &lt;scratch&gt;/probe37.zx
+&lt;scratch&gt;/probe37.kt:4:37: TS1005: &#x27;,&#x27; expected, got &#x27;dec&#x27;</pre>
+            </li>
+            <li>
+              <code>probe40/40</code>
+              <pre>
+zx: Error: expected &quot;17.0\n&quot;, received &quot;17\n&quot;
+portable: Error: expected &quot;17.0\n&quot;, received &quot;17\n&quot;
+native: Error: expected &quot;17.0\n&quot;, received &quot;17\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe41/41</code>
+              <pre>
+zx: Error: expected &quot;17.0\n&quot;, received &quot;17\n&quot;
+portable: Error: expected &quot;17.0\n&quot;, received &quot;17\n&quot;
+native: Error: expected &quot;17.0\n&quot;, received &quot;17\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe63/63</code>
+              <pre>
+zx: Error: expected &quot;3.0\n&quot;, received &quot;3\n&quot;
+portable: Error: expected &quot;3.0\n&quot;, received &quot;3\n&quot;
+native: Error: expected &quot;3.0\n&quot;, received &quot;3\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe68/68</code>
+              <pre>
+zx: Error: expected &quot;4.857143\n&quot;, received &quot;4.857142925262451\n&quot;
+portable: Error: expected &quot;4.857143\n&quot;, received &quot;4.857142925262451\n&quot;
+native: Error: expected &quot;4.857143\n&quot;, received &quot;4.857142925262451\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe69/69</code>
+              <pre>
+zx: Error: expected &quot;3.0\n&quot;, received &quot;3\n&quot;
+portable: Error: expected &quot;3.0\n&quot;, received &quot;3\n&quot;
+native: Error: expected &quot;3.0\n&quot;, received &quot;3\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe83/83</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe83.kt -o &lt;scratch&gt;/probe83.zx
+&lt;scratch&gt;/probe83.kt:4:37: TS1005: &#x27;,&#x27; expected, got &#x27;inc&#x27;</pre>
+            </li>
+            <li>
+              <code>probe84/84</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe84.kt -o &lt;scratch&gt;/probe84.zx
+&lt;scratch&gt;/probe84.kt:4:37: TS1005: &#x27;,&#x27; expected, got &#x27;dec&#x27;</pre>
+            </li>
+            <li>
+              <code>probe87/87</code>
+              <pre>
+zx: Error: expected &quot;17.0\n&quot;, received &quot;17\n&quot;
+portable: Error: expected &quot;17.0\n&quot;, received &quot;17\n&quot;
+native: Error: expected &quot;17.0\n&quot;, received &quot;17\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe88/88</code>
+              <pre>
+zx: Error: expected &quot;17.0\n&quot;, received &quot;17\n&quot;
+portable: Error: expected &quot;17.0\n&quot;, received &quot;17\n&quot;
+native: Error: expected &quot;17.0\n&quot;, received &quot;17\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe106/106</code>
+              <pre>
+zx: Error: expected &quot;21.0\n&quot;, received &quot;21\n&quot;
+portable: Error: expected &quot;21.0\n&quot;, received &quot;21\n&quot;
+native: Error: expected &quot;21.0\n&quot;, received &quot;21\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe107/107</code>
+              <pre>
+zx: Error: expected &quot;14.0\n&quot;, received &quot;14\n&quot;
+portable: Error: expected &quot;14.0\n&quot;, received &quot;14\n&quot;
+native: Error: expected &quot;14.0\n&quot;, received &quot;14\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe109/109</code>
+              <pre>
+zx: Error: expected &quot;5.0\n&quot;, received &quot;5\n&quot;
+portable: Error: expected &quot;5.0\n&quot;, received &quot;5\n&quot;
+native: Error: expected &quot;5.0\n&quot;, received &quot;5\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe110/110</code>
+              <pre>
+zx: Error: expected &quot;0.0\n&quot;, received &quot;0\n&quot;
+portable: Error: expected &quot;0.0\n&quot;, received &quot;0\n&quot;
+native: Error: expected &quot;0.0\n&quot;, received &quot;0\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe112/112</code>
+              <pre>
+zx: Error: expected &quot;21.0\n&quot;, received &quot;21\n&quot;
+portable: Error: expected &quot;21.0\n&quot;, received &quot;21\n&quot;
+native: Error: expected &quot;21.0\n&quot;, received &quot;21\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe113/113</code>
+              <pre>
+zx: Error: expected &quot;14.0\n&quot;, received &quot;14\n&quot;
+portable: Error: expected &quot;14.0\n&quot;, received &quot;14\n&quot;
+native: Error: expected &quot;14.0\n&quot;, received &quot;14\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe115/115</code>
+              <pre>
+zx: Error: expected &quot;5.0\n&quot;, received &quot;5\n&quot;
+portable: Error: expected &quot;5.0\n&quot;, received &quot;5\n&quot;
+native: Error: expected &quot;5.0\n&quot;, received &quot;5\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe116/116</code>
+              <pre>
+zx: Error: expected &quot;0.0\n&quot;, received &quot;0\n&quot;
+portable: Error: expected &quot;0.0\n&quot;, received &quot;0\n&quot;
+native: Error: expected &quot;0.0\n&quot;, received &quot;0\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe130/130</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe130.kt -o &lt;scratch&gt;/probe130.zx
+&lt;scratch&gt;/probe130.kt:4:39: TS2339: property inc does not exist on this type</pre>
+            </li>
+            <li>
+              <code>probe131/131</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe131.kt -o &lt;scratch&gt;/probe131.zx
+&lt;scratch&gt;/probe131.kt:4:39: TS2339: property dec does not exist on this type</pre>
+            </li>
+            <li>
+              <code>probe142/142</code>
+              <pre>
+zx: Error: expected &quot;5.8333335\n&quot;, received &quot;5.833333492279053\n&quot;
+portable: Error: expected &quot;5.8333335\n&quot;, received &quot;5.833333492279053\n&quot;
+native: Error: expected &quot;5.8333335\n&quot;, received &quot;5.833333492279053\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe148/148</code>
+              <pre>
+zx: Error: expected &quot;5.8333335\n&quot;, received &quot;5.833333492279053\n&quot;
+portable: Error: expected &quot;5.8333335\n&quot;, received &quot;5.833333492279053\n&quot;
+native: Error: expected &quot;5.8333335\n&quot;, received &quot;5.833333492279053\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe151/151</code>
+              <pre>
+zx: Error: expected &quot;21.0\n&quot;, received &quot;21\n&quot;
+portable: Error: expected &quot;21.0\n&quot;, received &quot;21\n&quot;
+native: Error: expected &quot;21.0\n&quot;, received &quot;21\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe152/152</code>
+              <pre>
+zx: Error: expected &quot;14.0\n&quot;, received &quot;14\n&quot;
+portable: Error: expected &quot;14.0\n&quot;, received &quot;14\n&quot;
+native: Error: expected &quot;14.0\n&quot;, received &quot;14\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe154/154</code>
+              <pre>
+zx: Error: expected &quot;5.0\n&quot;, received &quot;5\n&quot;
+portable: Error: expected &quot;5.0\n&quot;, received &quot;5\n&quot;
+native: Error: expected &quot;5.0\n&quot;, received &quot;5\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe155/155</code>
+              <pre>
+zx: Error: expected &quot;0.0\n&quot;, received &quot;0\n&quot;
+portable: Error: expected &quot;0.0\n&quot;, received &quot;0\n&quot;
+native: Error: expected &quot;0.0\n&quot;, received &quot;0\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe157/157</code>
+              <pre>
+zx: Error: expected &quot;21.0\n&quot;, received &quot;21\n&quot;
+portable: Error: expected &quot;21.0\n&quot;, received &quot;21\n&quot;
+native: Error: expected &quot;21.0\n&quot;, received &quot;21\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe158/158</code>
+              <pre>
+zx: Error: expected &quot;14.0\n&quot;, received &quot;14\n&quot;
+portable: Error: expected &quot;14.0\n&quot;, received &quot;14\n&quot;
+native: Error: expected &quot;14.0\n&quot;, received &quot;14\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe160/160</code>
+              <pre>
+zx: Error: expected &quot;5.0\n&quot;, received &quot;5\n&quot;
+portable: Error: expected &quot;5.0\n&quot;, received &quot;5\n&quot;
+native: Error: expected &quot;5.0\n&quot;, received &quot;5\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe161/161</code>
+              <pre>
+zx: Error: expected &quot;0.0\n&quot;, received &quot;0\n&quot;
+portable: Error: expected &quot;0.0\n&quot;, received &quot;0\n&quot;
+native: Error: expected &quot;0.0\n&quot;, received &quot;0\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe166/166</code>
+              <pre>
+zx: Error: expected &quot;5.8333335\n&quot;, received &quot;5.833333492279053\n&quot;
+portable: Error: expected &quot;5.8333335\n&quot;, received &quot;5.833333492279053\n&quot;
+native: Error: expected &quot;5.8333335\n&quot;, received &quot;5.833333492279053\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe172/172</code>
+              <pre>
+zx: Error: expected &quot;5.8333335\n&quot;, received &quot;5.833333492279053\n&quot;
+portable: Error: expected &quot;5.8333335\n&quot;, received &quot;5.833333492279053\n&quot;
+native: Error: expected &quot;5.8333335\n&quot;, received &quot;5.833333492279053\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe175/175</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe175.kt -o &lt;scratch&gt;/probe175.zx
+&lt;scratch&gt;/probe175.kt:4:52: TS2339: property inc does not exist on this type</pre>
+            </li>
+            <li>
+              <code>probe176/176</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe176.kt -o &lt;scratch&gt;/probe176.zx
+&lt;scratch&gt;/probe176.kt:4:52: TS2339: property dec does not exist on this type</pre>
+            </li>
+            <li>
+              <code>probe200/200</code>
+              <pre>
+zx: Error: expected &quot;3.0\n&quot;, received &quot;3\n&quot;
+portable: Error: expected &quot;3.0\n&quot;, received &quot;3\n&quot;
+native: Error: expected &quot;3.0\n&quot;, received &quot;3\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe205/205</code>
+              <pre>
+zx: Error: expected &quot;4.857143\n&quot;, received &quot;4.857142925262451\n&quot;
+portable: Error: expected &quot;4.857143\n&quot;, received &quot;4.857142925262451\n&quot;
+native: Error: expected &quot;4.857143\n&quot;, received &quot;4.857142925262451\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe206/206</code>
+              <pre>
+zx: Error: expected &quot;3.0\n&quot;, received &quot;3\n&quot;
+portable: Error: expected &quot;3.0\n&quot;, received &quot;3\n&quot;
+native: Error: expected &quot;3.0\n&quot;, received &quot;3\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe220/220</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe220.kt -o &lt;scratch&gt;/probe220.zx
+&lt;scratch&gt;/probe220.kt:4:49: TS2339: property inc does not exist on this type</pre>
+            </li>
+            <li>
+              <code>probe221/221</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe221.kt -o &lt;scratch&gt;/probe221.zx
+&lt;scratch&gt;/probe221.kt:4:49: TS2339: property dec does not exist on this type</pre>
+            </li>
+            <li>
+              <code>probe224/224</code>
+              <pre>
+zx: Error: expected &quot;17.0\n&quot;, received &quot;17\n&quot;
+portable: Error: expected &quot;17.0\n&quot;, received &quot;17\n&quot;
+native: Error: expected &quot;17.0\n&quot;, received &quot;17\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe225/225</code>
+              <pre>
+zx: Error: expected &quot;17.0\n&quot;, received &quot;17\n&quot;
+portable: Error: expected &quot;17.0\n&quot;, received &quot;17\n&quot;
+native: Error: expected &quot;17.0\n&quot;, received &quot;17\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe247/247</code>
+              <pre>
+zx: Error: expected &quot;3.0\n&quot;, received &quot;3\n&quot;
+portable: Error: expected &quot;3.0\n&quot;, received &quot;3\n&quot;
+native: Error: expected &quot;3.0\n&quot;, received &quot;3\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe252/252</code>
+              <pre>
+zx: Error: expected &quot;4.857143\n&quot;, received &quot;4.857142925262451\n&quot;
+portable: Error: expected &quot;4.857143\n&quot;, received &quot;4.857142925262451\n&quot;
+native: Error: expected &quot;4.857143\n&quot;, received &quot;4.857142925262451\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe253/253</code>
+              <pre>
+zx: Error: expected &quot;3.0\n&quot;, received &quot;3\n&quot;
+portable: Error: expected &quot;3.0\n&quot;, received &quot;3\n&quot;
+native: Error: expected &quot;3.0\n&quot;, received &quot;3\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe267/267</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe267.kt -o &lt;scratch&gt;/probe267.zx
+&lt;scratch&gt;/probe267.kt:4:49: TS2339: property inc does not exist on this type</pre>
+            </li>
+            <li>
+              <code>probe268/268</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe268.kt -o &lt;scratch&gt;/probe268.zx
+&lt;scratch&gt;/probe268.kt:4:49: TS2339: property dec does not exist on this type</pre>
+            </li>
+            <li>
+              <code>probe271/271</code>
+              <pre>
+zx: Error: expected &quot;17.0\n&quot;, received &quot;17\n&quot;
+portable: Error: expected &quot;17.0\n&quot;, received &quot;17\n&quot;
+native: Error: expected &quot;17.0\n&quot;, received &quot;17\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe272/272</code>
+              <pre>
+zx: Error: expected &quot;17.0\n&quot;, received &quot;17\n&quot;
+portable: Error: expected &quot;17.0\n&quot;, received &quot;17\n&quot;
+native: Error: expected &quot;17.0\n&quot;, received &quot;17\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe284/284</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe284.kt -o &lt;scratch&gt;/probe284.zx
+&lt;scratch&gt;/probe284.kt:4:37: TS1005: &#x27;,&#x27; expected, got &#x27;inv&#x27;</pre>
+            </li>
+            <li>
+              <code>probe291/291</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe291.kt -o &lt;scratch&gt;/probe291.zx
+&lt;scratch&gt;/probe291.kt:4:37: TS1005: &#x27;,&#x27; expected, got &#x27;inv&#x27;</pre>
+            </li>
+            <li>
+              <code>probe293/293</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe293.kt -o &lt;scratch&gt;/probe293.zx
+&lt;scratch&gt;/probe293.kt:4:34: TS2304: unknown binding kotlin</pre>
+            </li>
+            <li>
+              <code>probe294/294</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe294.kt -o &lt;scratch&gt;/probe294.zx
+&lt;scratch&gt;/probe294.kt:4:34: TS2304: unknown binding kotlin</pre>
+            </li>
+            <li>
+              <code>probe296/296</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe296.kt -o &lt;scratch&gt;/probe296.zx
+&lt;scratch&gt;/probe296.kt:4:34: TS2304: unknown binding kotlin</pre>
+            </li>
+            <li>
+              <code>probe297/297</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe297.kt -o &lt;scratch&gt;/probe297.zx
+&lt;scratch&gt;/probe297.kt:4:34: TS2304: unknown binding kotlin</pre>
+            </li>
+            <li>
+              <code>probe299/299</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe299.kt -o &lt;scratch&gt;/probe299.zx
+&lt;scratch&gt;/probe299.kt:4:34: TS2304: unknown binding kotlin</pre>
+            </li>
+            <li>
+              <code>probe300/300</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe300.kt -o &lt;scratch&gt;/probe300.zx
+&lt;scratch&gt;/probe300.kt:4:34: TS2304: unknown binding kotlin</pre>
+            </li>
+            <li>
+              <code>probe302/302</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe302.kt -o &lt;scratch&gt;/probe302.zx
+&lt;scratch&gt;/probe302.kt:4:34: TS2304: unknown binding kotlin</pre>
+            </li>
+            <li>
+              <code>probe303/303</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe303.kt -o &lt;scratch&gt;/probe303.zx
+&lt;scratch&gt;/probe303.kt:4:34: TS2304: unknown binding kotlin</pre>
+            </li>
+            <li>
+              <code>probe305/305</code>
+              <pre>
+zx: Error: expected &quot;4.1833\n&quot;, received &quot;4.183300132670378\n&quot;
+portable: Error: expected &quot;4.1833\n&quot;, received &quot;4.183300132670378\n&quot;
+native: Error: expected &quot;4.1833\n&quot;, received &quot;4.183300132670378\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe306/306</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe306.kt -o &lt;scratch&gt;/probe306.zx
+&lt;scratch&gt;/probe306.kt:4:34: TS2304: unknown binding kotlin</pre>
+            </li>
+            <li>
+              <code>probe307/307</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe307.kt -o &lt;scratch&gt;/probe307.zx
+&lt;scratch&gt;/probe307.kt:4:34: TS2304: unknown binding kotlin</pre>
+            </li>
+            <li>
+              <code>probe308/308</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe308.kt -o &lt;scratch&gt;/probe308.zx
+&lt;scratch&gt;/probe308.kt:4:34: TS2304: unknown binding kotlin</pre>
+            </li>
+            <li>
+              <code>probe309/309</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe309.kt -o &lt;scratch&gt;/probe309.zx
+&lt;scratch&gt;/probe309.kt:4:34: TS2304: unknown binding kotlin</pre>
+            </li>
+            <li>
+              <code>probe310/310</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe310.kt -o &lt;scratch&gt;/probe310.zx
+&lt;scratch&gt;/probe310.kt:4:34: TS2304: unknown binding kotlin</pre>
+            </li>
+            <li>
+              <code>probe311/311</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe311.kt -o &lt;scratch&gt;/probe311.zx
+&lt;scratch&gt;/probe311.kt:4:34: TS2304: unknown binding kotlin</pre>
+            </li>
+            <li>
+              <code>probe312/312</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe312.kt -o &lt;scratch&gt;/probe312.zx
+&lt;scratch&gt;/probe312.kt:4:34: TS2304: unknown binding kotlin</pre>
+            </li>
+            <li>
+              <code>probe313/313</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe313.kt -o &lt;scratch&gt;/probe313.zx
+&lt;scratch&gt;/probe313.kt:4:34: TS2304: unknown binding kotlin</pre>
+            </li>
+            <li>
+              <code>probe314/314</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe314.kt -o &lt;scratch&gt;/probe314.zx
+&lt;scratch&gt;/probe314.kt:4:34: TS2304: unknown binding kotlin</pre>
+            </li>
+            <li>
+              <code>probe315/315</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe315.kt -o &lt;scratch&gt;/probe315.zx
+&lt;scratch&gt;/probe315.kt:4:34: TS2304: unknown binding kotlin</pre>
+            </li>
+            <li>
+              <code>probe316/316</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe316.kt -o &lt;scratch&gt;/probe316.zx
+&lt;scratch&gt;/probe316.kt:4:34: TS2304: unknown binding kotlin</pre>
+            </li>
+            <li>
+              <code>probe317/317</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe317.kt -o &lt;scratch&gt;/probe317.zx
+&lt;scratch&gt;/probe317.kt:4:34: TS2304: unknown binding kotlin</pre>
+            </li>
+            <li>
+              <code>probe318/318</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe318.kt -o &lt;scratch&gt;/probe318.zx
+&lt;scratch&gt;/probe318.kt:4:34: TS2304: unknown binding kotlin</pre>
+            </li>
+            <li>
+              <code>probe319/319</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe319.kt -o &lt;scratch&gt;/probe319.zx
+&lt;scratch&gt;/probe319.kt:4:34: TS2304: unknown binding kotlin</pre>
+            </li>
+            <li>
+              <code>probe320/320</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe320.kt -o &lt;scratch&gt;/probe320.zx
+&lt;scratch&gt;/probe320.kt:4:34: TS2304: unknown binding kotlin</pre>
+            </li>
+            <li>
+              <code>probe321/321</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe321.kt -o &lt;scratch&gt;/probe321.zx
+&lt;scratch&gt;/probe321.kt:4:34: TS2304: unknown binding kotlin</pre>
+            </li>
+            <li>
+              <code>probe322/322</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe322.kt -o &lt;scratch&gt;/probe322.zx
+&lt;scratch&gt;/probe322.kt:4:34: TS2304: unknown binding kotlin</pre>
+            </li>
+            <li>
+              <code>probe323/323</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe323.kt -o &lt;scratch&gt;/probe323.zx
+&lt;scratch&gt;/probe323.kt:4:34: TS2304: unknown binding kotlin</pre>
+            </li>
+            <li>
+              <code>probe324/324</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe324.kt -o &lt;scratch&gt;/probe324.zx
+&lt;scratch&gt;/probe324.kt:4:34: TS2304: unknown binding kotlin</pre>
+            </li>
+            <li>
+              <code>probe325/325</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe325.kt -o &lt;scratch&gt;/probe325.zx
+&lt;scratch&gt;/probe325.kt:4:34: TS2304: unknown binding kotlin</pre>
+            </li>
+            <li>
+              <code>probe326/326</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe326.kt -o &lt;scratch&gt;/probe326.zx
+&lt;scratch&gt;/probe326.kt:4:34: TS2304: unknown binding kotlin</pre>
+            </li>
+            <li>
+              <code>probe327/327</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe327.kt -o &lt;scratch&gt;/probe327.zx
+&lt;scratch&gt;/probe327.kt:4:34: TS2304: unknown binding kotlin</pre>
+            </li>
+            <li>
+              <code>probe328/328</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe328.kt -o &lt;scratch&gt;/probe328.zx
+&lt;scratch&gt;/probe328.kt:4:34: TS2304: unknown binding kotlin</pre>
+            </li>
+            <li>
+              <code>probe329/329</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe329.kt -o &lt;scratch&gt;/probe329.zx
+&lt;scratch&gt;/probe329.kt:4:34: TS2304: unknown binding kotlin</pre>
+            </li>
+            <li>
+              <code>probe343/343</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe343.kt -o &lt;scratch&gt;/probe343.zx
+&lt;scratch&gt;/probe343.kt:4:46: TS2322: value is not assignable to the declared type</pre>
+            </li>
+            <li>
+              <code>probe344/344</code>
+              <pre>
+zx: Error: expected &quot;-42.0\n&quot;, received &quot;-42\n&quot;
+portable: Error: expected &quot;-42.0\n&quot;, received &quot;-42\n&quot;
+native: Error: expected &quot;-42.0\n&quot;, received &quot;-42\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe345/345</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe345.kt -o &lt;scratch&gt;/probe345.zx
+&lt;scratch&gt;/probe345.kt:4:36: TS2362: the left operand of an arithmetic operation must be numeric</pre>
+            </li>
+            <li>
+              <code>probe346/346</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe346.kt -o &lt;scratch&gt;/probe346.zx
+&lt;scratch&gt;/probe346.kt:4:36: TS2362: the left operand of an arithmetic operation must be numeric</pre>
+            </li>
+            <li>
+              <code>probe348/348</code>
+              <pre>
+zx: Error: expected &quot;-42.0\n&quot;, received &quot;-42\n&quot;
+portable: Error: expected &quot;-42.0\n&quot;, received &quot;-42\n&quot;
+native: Error: expected &quot;-42.0\n&quot;, received &quot;-42\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe362/362</code>
+              <pre>
+zx: Error: expected &quot;17&quot;, received &quot;17\n&quot;
+portable: Error: expected &quot;17&quot;, received &quot;17\n&quot;
+native: Error: expected &quot;17&quot;, received &quot;17\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe373/373</code>
+              <pre>
+zx: Error: expected &quot;17.0\n&quot;, received &quot;17\n&quot;
+portable: Error: expected &quot;17.0\n&quot;, received &quot;17\n&quot;
+native: Error: expected &quot;17.0\n&quot;, received &quot;17\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe377/377</code>
+              <pre>
+zx: Error: expected &quot;17&quot;, received &quot;17\n&quot;
+portable: Error: expected &quot;17&quot;, received &quot;17\n&quot;
+native: Error: expected &quot;17&quot;, received &quot;17\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe388/388</code>
+              <pre>
+zx: Error: expected &quot;17.0\n&quot;, received &quot;17\n&quot;
+portable: Error: expected &quot;17.0\n&quot;, received &quot;17\n&quot;
+native: Error: expected &quot;17.0\n&quot;, received &quot;17\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe392/392</code>
+              <pre>
+zx: Error: expected &quot;17.5&quot;, received &quot;17.5\n&quot;
+portable: Error: expected &quot;17.5&quot;, received &quot;17.5\n&quot;
+native: Error: expected &quot;17.5&quot;, received &quot;17.5\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe404/404</code>
+              <pre>
+zx: Error: expected &quot;35.0\n&quot;, received &quot;35\n&quot;
+portable: Error: expected &quot;35.0\n&quot;, received &quot;35\n&quot;
+native: Error: expected &quot;35.0\n&quot;, received &quot;35\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe407/407</code>
+              <pre>
+zx: Error: expected &quot;17.5&quot;, received &quot;17.5\n&quot;
+portable: Error: expected &quot;17.5&quot;, received &quot;17.5\n&quot;
+native: Error: expected &quot;17.5&quot;, received &quot;17.5\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe409/409</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe409.kt -o &lt;scratch&gt;/probe409.zx
+&lt;scratch&gt;/probe409.kt:4:34: TS2552: Cannot find name &#x27;floatArrayOf&#x27;. Did you mean &#x27;Float16Array&#x27;?</pre>
+            </li>
+            <li>
+              <code>probe410/410</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe410.kt -o &lt;scratch&gt;/probe410.zx
+&lt;scratch&gt;/probe410.kt:4:34: TS2552: Cannot find name &#x27;floatArrayOf&#x27;. Did you mean &#x27;Float16Array&#x27;?</pre>
+            </li>
+            <li>
+              <code>probe411/411</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe411.kt -o &lt;scratch&gt;/probe411.zx
+&lt;scratch&gt;/probe411.kt:4:130: TS2552: Cannot find name &#x27;floatArrayOf&#x27;. Did you mean &#x27;Float16Array&#x27;?</pre>
+            </li>
+            <li>
+              <code>probe412/412</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe412.kt -o &lt;scratch&gt;/probe412.zx
+&lt;scratch&gt;/probe412.kt:4:134: TS2552: Cannot find name &#x27;floatArrayOf&#x27;. Did you mean &#x27;Float16Array&#x27;?</pre>
+            </li>
+            <li>
+              <code>probe413/413</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe413.kt -o &lt;scratch&gt;/probe413.zx
+&lt;scratch&gt;/probe413.kt:4:34: TS2552: Cannot find name &#x27;floatArrayOf&#x27;. Did you mean &#x27;Float16Array&#x27;?</pre>
+            </li>
+            <li>
+              <code>probe414/414</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe414.kt -o &lt;scratch&gt;/probe414.zx
+&lt;scratch&gt;/probe414.kt:4:35: TS2552: Cannot find name &#x27;floatArrayOf&#x27;. Did you mean &#x27;Float16Array&#x27;?</pre>
+            </li>
+            <li>
+              <code>probe415/415</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe415.kt -o &lt;scratch&gt;/probe415.zx
+&lt;scratch&gt;/probe415.kt:4:35: TS2552: Cannot find name &#x27;floatArrayOf&#x27;. Did you mean &#x27;Float16Array&#x27;?</pre>
+            </li>
+            <li>
+              <code>probe416/416</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe416.kt -o &lt;scratch&gt;/probe416.zx
+&lt;scratch&gt;/probe416.kt:4:98: TS2552: Cannot find name &#x27;floatArrayOf&#x27;. Did you mean &#x27;Float16Array&#x27;?</pre>
+            </li>
+            <li>
+              <code>probe417/417</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe417.kt -o &lt;scratch&gt;/probe417.zx
+&lt;scratch&gt;/probe417.kt:4:93: TS2552: Cannot find name &#x27;floatArrayOf&#x27;. Did you mean &#x27;Float16Array&#x27;?</pre>
+            </li>
+            <li>
+              <code>probe418/418</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe418.kt -o &lt;scratch&gt;/probe418.zx
+&lt;scratch&gt;/probe418.kt:4:117: TS2552: Cannot find name &#x27;floatArrayOf&#x27;. Did you mean &#x27;Float16Array&#x27;?</pre>
+            </li>
+            <li>
+              <code>probe419/419</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe419.kt -o &lt;scratch&gt;/probe419.zx
+&lt;scratch&gt;/probe419.kt:5:39: TS2552: Cannot find name &#x27;floatArrayOf&#x27;. Did you mean &#x27;Float16Array&#x27;?</pre>
+            </li>
+            <li>
+              <code>probe420/420</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe420.kt -o &lt;scratch&gt;/probe420.zx
+&lt;scratch&gt;/probe420.kt:4:205: TS2552: Cannot find name &#x27;floatArrayOf&#x27;. Did you mean &#x27;Float16Array&#x27;?</pre>
+            </li>
+            <li>
+              <code>probe421/421</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe421.kt -o &lt;scratch&gt;/probe421.zx
+&lt;scratch&gt;/probe421.kt:4:205: TS2552: Cannot find name &#x27;floatArrayOf&#x27;. Did you mean &#x27;Float16Array&#x27;?</pre>
+            </li>
+            <li>
+              <code>probe422/422</code>
+              <pre>
+zx: Error: expected &quot;17&quot;, received &quot;17\n&quot;
+portable: Error: expected &quot;17&quot;, received &quot;17\n&quot;
+native: Error: expected &quot;17&quot;, received &quot;17\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe433/433</code>
+              <pre>
+zx: Error: expected &quot;17.0\n&quot;, received &quot;17\n&quot;
+portable: Error: expected &quot;17.0\n&quot;, received &quot;17\n&quot;
+native: Error: expected &quot;17.0\n&quot;, received &quot;17\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe437/437</code>
+              <pre>
+zx: Error: expected &quot;17&quot;, received &quot;17\n&quot;
+portable: Error: expected &quot;17&quot;, received &quot;17\n&quot;
+native: Error: expected &quot;17&quot;, received &quot;17\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe439/439</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe439.kt -o &lt;scratch&gt;/probe439.zx
+&lt;scratch&gt;/probe439.kt:4:34: TS2304: unknown binding shortArrayOf</pre>
+            </li>
+            <li>
+              <code>probe440/440</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe440.kt -o &lt;scratch&gt;/probe440.zx
+&lt;scratch&gt;/probe440.kt:4:34: TS2304: unknown binding shortArrayOf</pre>
+            </li>
+            <li>
+              <code>probe441/441</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe441.kt -o &lt;scratch&gt;/probe441.zx
+&lt;scratch&gt;/probe441.kt:4:130: TS2304: unknown binding shortArrayOf</pre>
+            </li>
+            <li>
+              <code>probe442/442</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe442.kt -o &lt;scratch&gt;/probe442.zx
+&lt;scratch&gt;/probe442.kt:4:134: TS2304: unknown binding shortArrayOf</pre>
+            </li>
+            <li>
+              <code>probe443/443</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe443.kt -o &lt;scratch&gt;/probe443.zx
+&lt;scratch&gt;/probe443.kt:4:34: TS2304: unknown binding shortArrayOf</pre>
+            </li>
+            <li>
+              <code>probe444/444</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe444.kt -o &lt;scratch&gt;/probe444.zx
+&lt;scratch&gt;/probe444.kt:4:35: TS2304: unknown binding shortArrayOf</pre>
+            </li>
+            <li>
+              <code>probe445/445</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe445.kt -o &lt;scratch&gt;/probe445.zx
+&lt;scratch&gt;/probe445.kt:4:35: TS2304: unknown binding shortArrayOf</pre>
+            </li>
+            <li>
+              <code>probe446/446</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe446.kt -o &lt;scratch&gt;/probe446.zx
+&lt;scratch&gt;/probe446.kt:4:98: TS2304: unknown binding shortArrayOf</pre>
+            </li>
+            <li>
+              <code>probe447/447</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe447.kt -o &lt;scratch&gt;/probe447.zx
+&lt;scratch&gt;/probe447.kt:4:93: TS2304: unknown binding shortArrayOf</pre>
+            </li>
+            <li>
+              <code>probe448/448</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe448.kt -o &lt;scratch&gt;/probe448.zx
+&lt;scratch&gt;/probe448.kt:4:117: TS2304: unknown binding shortArrayOf</pre>
+            </li>
+            <li>
+              <code>probe449/449</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe449.kt -o &lt;scratch&gt;/probe449.zx
+&lt;scratch&gt;/probe449.kt:5:39: TS2304: unknown binding shortArrayOf</pre>
+            </li>
+            <li>
+              <code>probe450/450</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe450.kt -o &lt;scratch&gt;/probe450.zx
+&lt;scratch&gt;/probe450.kt:4:205: TS2304: unknown binding shortArrayOf</pre>
+            </li>
+            <li>
+              <code>probe451/451</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe451.kt -o &lt;scratch&gt;/probe451.zx
+&lt;scratch&gt;/probe451.kt:4:205: TS2304: unknown binding shortArrayOf</pre>
+            </li>
+            <li>
+              <code>probe452/452</code>
+              <pre>
+zx: Error: expected &quot;true&quot;, received &quot;true\n&quot;
+portable: Error: expected &quot;true&quot;, received &quot;true\n&quot;
+native: Error: expected &quot;true&quot;, received &quot;true\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe463/463</code>
+              <pre>
+zx: Error: expected &quot;Z&quot;, received &quot;Z\n&quot;
+portable: Error: expected &quot;Z&quot;, received &quot;Z\n&quot;
+native: Error: expected &quot;Z&quot;, received &quot;Z\n&quot;</pre>
+            </li>
+            <li>
+              <code>probe465/465</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe465.kt -o &lt;scratch&gt;/probe465.zx
+&lt;scratch&gt;/probe465.kt:4:34: TS2304: unknown binding charArrayOf</pre>
+            </li>
+            <li>
+              <code>probe466/466</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe466.kt -o &lt;scratch&gt;/probe466.zx
+&lt;scratch&gt;/probe466.kt:4:34: TS2304: unknown binding charArrayOf</pre>
+            </li>
+            <li>
+              <code>probe467/467</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe467.kt -o &lt;scratch&gt;/probe467.zx
+&lt;scratch&gt;/probe467.kt:4:130: TS2304: unknown binding charArrayOf</pre>
+            </li>
+            <li>
+              <code>probe468/468</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe468.kt -o &lt;scratch&gt;/probe468.zx
+&lt;scratch&gt;/probe468.kt:4:134: TS2304: unknown binding charArrayOf</pre>
+            </li>
+            <li>
+              <code>probe469/469</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe469.kt -o &lt;scratch&gt;/probe469.zx
+&lt;scratch&gt;/probe469.kt:4:34: TS2304: unknown binding charArrayOf</pre>
+            </li>
+            <li>
+              <code>probe470/470</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe470.kt -o &lt;scratch&gt;/probe470.zx
+&lt;scratch&gt;/probe470.kt:4:35: TS2304: unknown binding charArrayOf</pre>
+            </li>
+            <li>
+              <code>probe471/471</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe471.kt -o &lt;scratch&gt;/probe471.zx
+&lt;scratch&gt;/probe471.kt:4:35: TS2304: unknown binding charArrayOf</pre>
+            </li>
+            <li>
+              <code>probe472/472</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe472.kt -o &lt;scratch&gt;/probe472.zx
+&lt;scratch&gt;/probe472.kt:4:98: TS2304: unknown binding charArrayOf</pre>
+            </li>
+            <li>
+              <code>probe473/473</code>
+              <pre>
+compile: Error: Command failed: &lt;scratch&gt;/ziran-compile source &lt;scratch&gt;/probe473.kt -o &lt;scratch&gt;/probe473.zx
+&lt;scratch&gt;/probe473.kt:4:93: TS2304: unknown binding charArrayOf</pre>
+            </li>
           </ul>
         </details>
         <details id="kotlin-features" class="feature-explorer" data-suite="kotlin">
@@ -1228,7 +2183,7 @@
                 <option value="all">All cases</option>
                 <option value="grammar">Grammar rules (174)</option>
                 <option value="stdlib">Standard library declarations (7,199)</option>
-                <option value="single">With one registered case (172)</option>
+                <option value="single">With one registered case (646)</option>
               </select></label
             >
             <label
@@ -1237,9 +2192,13 @@
                 <option value="pass">Passed</option>
                 <option value="fail">Failed</option>
                 <option value="compile:pass">compile · passed</option>
+                <option value="compile:fail">compile · failed</option>
                 <option value="zx:pass">zx · passed</option>
+                <option value="zx:fail">zx · failed</option>
                 <option value="portable:pass">portable · passed</option>
+                <option value="portable:fail">portable · failed</option>
                 <option value="native:pass">native · passed</option>
+                <option value="native:fail">native · failed</option>
               </select></label
             >
             <button type="button" id="kotlin-reset">Reset</button
@@ -12128,31 +13087,31 @@
           "inventory_version": "0f762a2314a9304e4b3fc386b1aceef1d56c7e4c",
           "summary": {
             "features": 7373,
-            "tested_features": 174,
-            "untested_features": 7199,
-            "tested_feature_percent": 2.36,
-            "cases": 176,
-            "passed": 176,
-            "failed": 0,
+            "tested_features": 648,
+            "untested_features": 6725,
+            "tested_feature_percent": 8.79,
+            "cases": 650,
+            "passed": 511,
+            "failed": 139,
             "unresolved": 0,
-            "case_pass_percent": 100.0,
+            "case_pass_percent": 78.62,
             "inventory_complete": false,
             "backends": {
               "compile": {
-                "passed": 176,
-                "failed": 0
+                "passed": 566,
+                "failed": 84
               },
               "zx": {
-                "passed": 176,
-                "failed": 0
+                "passed": 511,
+                "failed": 55
               },
               "portable": {
-                "passed": 176,
-                "failed": 0
+                "passed": 511,
+                "failed": 55
               },
               "native": {
-                "passed": 176,
-                "failed": 0
+                "passed": 511,
+                "failed": 55
               }
             }
           },
@@ -12255,11 +13214,11 @@
             },
             "kotlin": {
               "total": 1271,
-              "tested": 0,
-              "passing": 0,
-              "failing": 0,
-              "untested": 1271,
-              "tested_percent": 0.0
+              "tested": 311,
+              "passing": 251,
+              "failing": 60,
+              "untested": 960,
+              "tested_percent": 24.47
             },
             "kotlin.annotation": {
               "total": 30,
@@ -12271,11 +13230,11 @@
             },
             "kotlin.collections": {
               "total": 3251,
-              "tested": 0,
-              "passing": 0,
-              "failing": 0,
-              "untested": 3251,
-              "tested_percent": 0.0
+              "tested": 80,
+              "passing": 47,
+              "failing": 33,
+              "untested": 3171,
+              "tested_percent": 2.46
             },
             "kotlin.comparisons": {
               "total": 95,
@@ -12359,11 +13318,11 @@
             },
             "kotlin.io": {
               "total": 116,
-              "tested": 0,
-              "passing": 0,
-              "failing": 0,
-              "untested": 116,
-              "tested_percent": 0.0
+              "tested": 16,
+              "passing": 8,
+              "failing": 8,
+              "untested": 100,
+              "tested_percent": 13.79
             },
             "kotlin.io.encoding": {
               "total": 23,
@@ -12431,11 +13390,11 @@
             },
             "kotlin.math": {
               "total": 104,
-              "tested": 0,
-              "passing": 0,
-              "failing": 0,
-              "untested": 104,
-              "tested_percent": 0.0
+              "tested": 38,
+              "passing": 5,
+              "failing": 33,
+              "untested": 66,
+              "tested_percent": 36.54
             },
             "kotlin.properties": {
               "total": 16,
@@ -12495,11 +13454,11 @@
             },
             "kotlin.text": {
               "total": 746,
-              "tested": 0,
-              "passing": 0,
-              "failing": 0,
-              "untested": 746,
-              "tested_percent": 0.0
+              "tested": 29,
+              "passing": 24,
+              "failing": 5,
+              "untested": 717,
+              "tested_percent": 3.89
             },
             "kotlin.time": {
               "total": 170,
@@ -12519,8 +13478,8 @@
             }
           },
           "shards": {
-            "features": ["/assets/coverage/kotlin/features-0.json?v=cecf84af8083aab8"],
-            "results": ["/assets/coverage/kotlin/results-0.json?v=f9df9075e535493e"]
+            "features": ["/assets/coverage/kotlin/features-0.json?v=df4277e8bc9b20bc"],
+            "results": ["/assets/coverage/kotlin/results-0.json?v=7214531a7e3211ad"]
           }
         },
         "measurements": {
@@ -17743,7 +18702,41 @@
               124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138,
               139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153,
               154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 169,
-              170, 171, 173
+              170, 171, 173, 287, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300,
+              301, 302, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316,
+              325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 339, 340,
+              341, 342, 343, 344, 345, 346, 347, 370, 379, 380, 381, 382, 383, 384, 385,
+              386, 387, 388, 389, 390, 391, 393, 394, 395, 396, 397, 398, 399, 400, 401,
+              402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416,
+              417, 420, 421, 422, 423, 425, 426, 427, 428, 435, 436, 437, 438, 439, 440,
+              441, 442, 443, 444, 445, 446, 447, 449, 450, 451, 452, 453, 454, 455, 456,
+              457, 458, 459, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470, 471,
+              472, 473, 476, 477, 478, 479, 481, 482, 483, 484, 487, 488, 489, 490, 491,
+              492, 493, 494, 495, 496, 497, 498, 499, 500, 502, 503, 504, 505, 506, 507,
+              508, 509, 510, 511, 512, 513, 514, 515, 516, 525, 526, 527, 528, 529, 530,
+              531, 532, 533, 534, 535, 536, 537, 538, 539, 541, 542, 543, 544, 545, 546,
+              547, 548, 549, 550, 551, 561, 562, 563, 564, 565, 566, 567, 568, 569, 570,
+              571, 572, 573, 574, 576, 577, 578, 579, 580, 581, 582, 583, 584, 585, 586,
+              587, 588, 589, 590, 599, 600, 601, 602, 603, 604, 605, 606, 607, 608, 609,
+              610, 611, 612, 613, 615, 616, 617, 618, 619, 620, 621, 622, 623, 624, 625,
+              648, 649, 650, 651, 652, 653, 654, 655, 656, 657, 658, 659, 660, 662, 663,
+              664, 665, 666, 667, 668, 669, 670, 671, 672, 673, 674, 683, 684, 685, 686,
+              687, 688, 689, 690, 691, 692, 693, 694, 695, 697, 698, 699, 700, 701, 702,
+              703, 704, 705, 710, 711, 1236, 1241, 1252, 1268, 1278, 1283, 1294, 1317,
+              1319, 1951, 1971, 1973, 1995, 1996, 1999, 2002, 2123, 2135, 2155, 2157,
+              2179, 2180, 2183, 2186, 2203, 2217, 2272, 2332, 2352, 2354, 2376, 2377,
+              2380, 2383, 2515, 2527, 2547, 2549, 2571, 2572, 2575, 2578, 2595, 2609,
+              2664, 2711, 2723, 2743, 2745, 2767, 2768, 2771, 2774, 2791, 2805, 2860,
+              2908, 2920, 2940, 2942, 2964, 2965, 2968, 2971, 2988, 3002, 3057, 3106,
+              3118, 3138, 3140, 3162, 3163, 3166, 3169, 3186, 3200, 3255, 3304, 3316,
+              3336, 3338, 3360, 3361, 3364, 3367, 3384, 3398, 3453, 5122, 5123, 5124,
+              5126, 5127, 5128, 5129, 5130, 5133, 5134, 5135, 5137, 5138, 5139, 5140,
+              5141, 5579, 5580, 5581, 5582, 5599, 5600, 5601, 5602, 5605, 5606, 5609,
+              5610, 5613, 5614, 5619, 5620, 5621, 5622, 5623, 5624, 5625, 5626, 5629,
+              5630, 5631, 5632, 5635, 5636, 5637, 5638, 5639, 5640, 5643, 5644, 5645,
+              5646, 5649, 5650, 6639, 6660, 6664, 6690, 6691, 6692, 6693, 6695, 6701,
+              6891, 6892, 6914, 6946, 6952, 6953, 6963, 6964, 6977, 6985, 6986, 6987,
+              6989, 6991, 6993, 7003, 7025, 7028, 7033, 7036
             ]
           }
         }
