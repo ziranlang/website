@@ -171,8 +171,8 @@
               <strong
                 >Archived run · earlier toolchain · current checkout unverified</strong
               >
-              · 2027-01-02 · <code>a9f18a41b12c</code><br />Compiler
-              <code>878711f6d68c</code> · Runner <code>756360336732</code>
+              · 2027-01-02 · <code>b1156f90329e</code><br />Compiler
+              <code>9dd9f4c743c1</code> · Runner <code>0ade7f7162a5</code>
             </p>
             <p>
               These checks measure behavior. They do not show whether it comes from
@@ -180,13 +180,13 @@
               <a href="/coverage/method">How to read the evidence</a>
             </p>
             <p>
-              <strong>8,304 / 52,852 inventory features passed.</strong> 4 failing ·
+              <strong>8,302 / 52,852 inventory features passed.</strong> 6 failing ·
               44,544 untested.
             </p>
 
             <nav class="report-links" aria-label="Rust evidence">
               <a href="#rust-features">Search inventory</a>
-              <a href="#rust-failures">Inventory failures (4)</a>
+              <a href="#rust-failures">Inventory failures (6)</a>
 
               <a href="#rust-inputs">Source hashes</a>
             </nav>
@@ -200,7 +200,7 @@
                 on both generated host C and ZX. Compilation alone earns no credit.
                 Unassigned entries stay untested.
               </p>
-              <p>8,313 / 8,317 cases passed, 4 failed.</p>
+              <p>8,311 / 8,317 cases passed, 6 failed.</p>
 
               <p class="depth-links">
                 <a href="/coverage/rust?depth=grammar#rust-features"
@@ -217,8 +217,10 @@
               </p>
               <p>Targets · rustc, compile, host, zx</p>
               <p>
-                Changes · 7,688 comparable cases since 2027-01-02 · 0 regressed · 0
-                recovered · 625 added · 0 removed
+                Changes · 8,317 comparable cases since 2027-01-02 ·
+                <a href="/coverage/rust?depth=regressed#rust-features">6 regressed</a> ·
+                <a href="/coverage/rust?depth=recovered#rust-features">4 recovered</a> ·
+                0 added · 0 removed
               </p>
               <details>
                 <summary>Validated frozen execution artifacts</summary>
@@ -249,30 +251,30 @@
                   <li>
                     compiler<code class="digest"
                       >SHA-256
-                      878711f6d68cd4dcad1de298c0cc1a88b6fa5ea37906b22a3e87507fe571e96d</code
+                      9dd9f4c743c169abe3cb97b981d93adacc79ee5b3ad514d0b72aa566434d0c6f</code
                     >
                   </li>
                   <li>
                     zx<code class="digest"
                       >SHA-256
-                      5dcf61d2315acc7ae033db49152e7fdf3538d9881be9f9bf054eaaa96fe01ad7</code
+                      10cbb1593b353d914b1d82c06c164a75a3ecd7c61691056eef5f94b3e7d80e2b</code
                     >
                   </li>
                   <li>
                     runner<code class="digest"
                       >SHA-256
-                      7563603367326fef53c83c5130834b8dd357823362365b234d72a4bff15b602f</code
+                      0ade7f7162a5196a58f6f004afbdb73c0c26e411d4ce73d80750f1233a2fde27</code
                     >
                   </li>
                 </ul>
                 <p class="digest">
                   Capture SHA-256
-                  26c4ab1c096d9e6242d797617d743e58700f13ee4f17164308b1a8f5bc7e70ea
+                  b2e9e1dd4e35e208d673f9a176b5819743712c32cc462ef69d48e10a983ec72d
                 </p>
               </details>
               <p class="measurement">
-                <time datetime="2027-01-02T05:07:14.133750+00:00"
-                  >2027-01-02 05:07:14.133750+00:00</time
+                <time datetime="2027-01-02T05:19:03.502761+00:00"
+                  >2027-01-02 05:19:03.502761+00:00</time
                 >
                 ·
                 <a
@@ -307,7 +309,7 @@
               aria-labelledby="rust-diagram-title"
             >
               <title id="rust-diagram-title">
-                Inventory · 8,304 passed, 4 failing, 44,544 untested
+                Inventory · 8,302 passed, 6 failing, 44,544 untested
               </title>
               <circle class="ring-track" cx="60" cy="60" r="44" />
               <circle
@@ -315,7 +317,7 @@
                 cx="60"
                 cy="60"
                 r="44"
-                stroke-dasharray="43.43686 276.46015"
+                stroke-dasharray="43.42640 276.46015"
                 transform="rotate(-90 60 60)"
               />
               <circle
@@ -323,8 +325,8 @@
                 cx="60"
                 cy="60"
                 r="44"
-                stroke-dasharray="0.02092 276.46015"
-                stroke-dashoffset="-43.43686"
+                stroke-dasharray="0.03139 276.46015"
+                stroke-dashoffset="-43.42640"
                 transform="rotate(-90 60 60)"
               />
               <text class="ring-value" x="60" y="58" text-anchor="middle">15.7%</text>
@@ -333,12 +335,12 @@
             <ul class="chart-key" aria-label="Inventory">
               <li>
                 <i class="swatch pass" aria-hidden="true"></i>Passed<strong
-                  ><a href="/coverage/rust?state=pass#rust-features">8,304</a></strong
+                  ><a href="/coverage/rust?state=pass#rust-features">8,302</a></strong
                 >
               </li>
               <li>
                 <i class="swatch fail" aria-hidden="true"></i>Failing<strong
-                  ><a href="/coverage/rust?state=fail#rust-features">4</a></strong
+                  ><a href="/coverage/rust?state=fail#rust-features">6</a></strong
                 >
               </li>
               <li>
@@ -394,14 +396,10 @@
                 </td>
                 <td data-label="Passing">
                   <a href="/coverage/rust?state=pass&amp;category=alloc#rust-features"
-                    >280</a
+                    >282</a
                   >
                 </td>
-                <td data-label="Failing">
-                  <a href="/coverage/rust?state=fail&amp;category=alloc#rust-features"
-                    >2</a
-                  >
-                </td>
+                <td data-label="Failing">0</td>
                 <td data-label="Untested">
                   <a
                     href="/coverage/rust?state=untested&amp;category=alloc#rust-features"
@@ -418,10 +416,14 @@
                 </td>
                 <td data-label="Passing">
                   <a href="/coverage/rust?state=pass&amp;category=core#rust-features"
-                    >3,698</a
+                    >3,692</a
                   >
                 </td>
-                <td data-label="Failing">0</td>
+                <td data-label="Failing">
+                  <a href="/coverage/rust?state=fail&amp;category=core#rust-features"
+                    >6</a
+                  >
+                </td>
                 <td data-label="Untested">
                   <a
                     href="/coverage/rust?state=untested&amp;category=core#rust-features"
@@ -438,14 +440,10 @@
                 </td>
                 <td data-label="Passing">
                   <a href="/coverage/rust?state=pass&amp;category=std#rust-features"
-                    >4,252</a
+                    >4,254</a
                   >
                 </td>
-                <td data-label="Failing">
-                  <a href="/coverage/rust?state=fail&amp;category=std#rust-features"
-                    >2</a
-                  >
-                </td>
+                <td data-label="Failing">0</td>
                 <td data-label="Untested">
                   <a href="/coverage/rust?state=untested&amp;category=std#rust-features"
                     >23,092</a
@@ -485,57 +483,47 @@
               <tr>
                 <th scope="row">host</th>
                 <td>
-                  <a href="/coverage/rust?outcome=host%3Apass#rust-features">8,313</a>
+                  <a href="/coverage/rust?outcome=host%3Apass#rust-features">8,317</a>
                 </td>
-                <td>
-                  <a href="/coverage/rust?outcome=host%3Afail#rust-features">4</a>
-                </td>
+                <td>0</td>
               </tr>
               <tr>
                 <th scope="row">zx</th>
                 <td>
-                  <a href="/coverage/rust?outcome=zx%3Apass#rust-features">8,313</a>
+                  <a href="/coverage/rust?outcome=zx%3Apass#rust-features">8,311</a>
                 </td>
-                <td><a href="/coverage/rust?outcome=zx%3Afail#rust-features">4</a></td>
+                <td><a href="/coverage/rust?outcome=zx%3Afail#rust-features">6</a></td>
               </tr>
             </tbody>
           </table>
         </div>
 
         <details id="rust-failures" class="case-failures">
-          <summary>Observed failures · 4</summary>
+          <summary>Observed failures · 6</summary>
           <ul>
             <li>
-              <code
-                >collections-BinaryHeap-std-reorder-std.rs/api/std::collections::BinaryHeap::peek_mut</code
-              >
-              <pre>
-host returned (0, b&#x27;DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n&#x27;)
-zx returned (0, b&#x27;DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n&#x27;)</pre>
+              <code>u8-roots-core.rs/api/core::u8::isqrt</code>
+              <pre>/proc/3363263/fd/6 exited -11</pre>
             </li>
             <li>
-              <code
-                >collections-binary_heap-BinaryHeap-std-reorder-std.rs/api/std::collections::binary_heap::BinaryHeap::peek_mut</code
-              >
-              <pre>
-host returned (0, b&#x27;DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n&#x27;)
-zx returned (0, b&#x27;DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n&#x27;)</pre>
+              <code>u16-roots-core.rs/api/core::u16::isqrt</code>
+              <pre>/proc/3363263/fd/6 exited -11</pre>
             </li>
             <li>
-              <code
-                >collections-BinaryHeap-alloc-reorder-std.rs/api/alloc::collections::BinaryHeap::peek_mut</code
-              >
-              <pre>
-host returned (0, b&#x27;DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n&#x27;)
-zx returned (0, b&#x27;DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n&#x27;)</pre>
+              <code>u32-roots-core.rs/api/core::u32::isqrt</code>
+              <pre>/proc/3363263/fd/6 exited -11</pre>
             </li>
             <li>
-              <code
-                >collections-binary_heap-BinaryHeap-alloc-reorder-std.rs/api/alloc::collections::binary_heap::BinaryHeap::peek_mut</code
-              >
-              <pre>
-host returned (0, b&#x27;DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n&#x27;)
-zx returned (0, b&#x27;DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n&#x27;)</pre>
+              <code>primitive-u8-roots-core.rs/api/core::primitive::u8::isqrt</code>
+              <pre>/proc/3363263/fd/6 exited -11</pre>
+            </li>
+            <li>
+              <code>primitive-u16-roots-core.rs/api/core::primitive::u16::isqrt</code>
+              <pre>/proc/3363263/fd/6 exited -11</pre>
+            </li>
+            <li>
+              <code>primitive-u32-roots-core.rs/api/core::primitive::u32::isqrt</code>
+              <pre>/proc/3363263/fd/6 exited -11</pre>
             </li>
           </ul>
         </details>
@@ -572,6 +560,8 @@ zx returned (0, b&#x27;DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n&#x27;)</pre>
                 <option value="grammar">Grammar productions (343)</option>
                 <option value="stdlib">Standard library entries (52,509)</option>
                 <option value="single">With one registered case (8,299)</option>
+                <option value="regressed">With regressed cases (6)</option>
+                <option value="recovered">With recovered cases (4)</option>
               </select></label
             >
             <label
@@ -582,7 +572,6 @@ zx returned (0, b&#x27;DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n&#x27;)</pre>
                 <option value="rustc:pass">rustc · passed</option>
                 <option value="compile:pass">compile · passed</option>
                 <option value="host:pass">host · passed</option>
-                <option value="host:fail">host · failed</option>
                 <option value="zx:pass">zx · passed</option>
                 <option value="zx:fail">zx · failed</option>
               </select></label
@@ -626,7 +615,7 @@ zx returned (0, b&#x27;DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n&#x27;)</pre>
         </details>
 
         <p class="muted">
-          Measured checkout base <code>a9f18a41b12c295cf2c7c4b525396cf045444417</code>.
+          Measured checkout base <code>b1156f90329ed8503a6d58b8661cea403b060062</code>.
           Local source changes, where present, are identified by exact input hashes
           below. This is a saved local measurement, not a CI result.
         </p>
@@ -635,7 +624,7 @@ zx returned (0, b&#x27;DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n&#x27;)</pre>
           <ul class="evidence">
             <li>
               <a
-                href="https://git.waozi.xyz/ziran/ziran/src/commit/a9f18a41b12c295cf2c7c4b525396cf045444417/Makefile"
+                href="https://git.waozi.xyz/ziran/ziran/src/commit/b1156f90329ed8503a6d58b8661cea403b060062/Makefile"
                 >Makefile</a
               ><code class="digest"
                 >SHA-256
@@ -646,13 +635,13 @@ zx returned (0, b&#x27;DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n&#x27;)</pre>
               <code>build/ziran-compile</code> · local source changes<code
                 class="digest"
                 >SHA-256
-                5dcf61d2315acc7ae033db49152e7fdf3538d9881be9f9bf054eaaa96fe01ad7</code
+                10cbb1593b353d914b1d82c06c164a75a3ecd7c61691056eef5f94b3e7d80e2b</code
               >
             </li>
             <li>
               <code>build/ziran-run</code> · local source changes<code class="digest"
                 >SHA-256
-                7563603367326fef53c83c5130834b8dd357823362365b234d72a4bff15b602f</code
+                0ade7f7162a5196a58f6f004afbdb73c0c26e411d4ce73d80750f1233a2fde27</code
               >
             </li>
             <li>
@@ -666,7 +655,7 @@ zx returned (0, b&#x27;DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n&#x27;)</pre>
             </li>
             <li>
               <a
-                href="https://git.waozi.xyz/ziran/ziran/src/commit/a9f18a41b12c295cf2c7c4b525396cf045444417/package-lock.json"
+                href="https://git.waozi.xyz/ziran/ziran/src/commit/b1156f90329ed8503a6d58b8661cea403b060062/package-lock.json"
                 >package-lock.json</a
               ><code class="digest"
                 >SHA-256
@@ -675,7 +664,7 @@ zx returned (0, b&#x27;DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n&#x27;)</pre>
             </li>
             <li>
               <a
-                href="https://git.waozi.xyz/ziran/ziran/src/commit/a9f18a41b12c295cf2c7c4b525396cf045444417/package.json"
+                href="https://git.waozi.xyz/ziran/ziran/src/commit/b1156f90329ed8503a6d58b8661cea403b060062/package.json"
                 >package.json</a
               ><code class="digest"
                 >SHA-256
@@ -684,7 +673,7 @@ zx returned (0, b&#x27;DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n&#x27;)</pre>
             </li>
             <li>
               <a
-                href="https://git.waozi.xyz/ziran/ziran/src/commit/a9f18a41b12c295cf2c7c4b525396cf045444417/scripts/site_coverage.py"
+                href="https://git.waozi.xyz/ziran/ziran/src/commit/b1156f90329ed8503a6d58b8661cea403b060062/scripts/site_coverage.py"
                 >scripts/site_coverage.py</a
               ><code class="digest"
                 >SHA-256
@@ -695,7 +684,7 @@ zx returned (0, b&#x27;DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n&#x27;)</pre>
               <code>src/compiler/frontends/rust/build/rust</code> · local source
               changes<code class="digest"
                 >SHA-256
-                878711f6d68cd4dcad1de298c0cc1a88b6fa5ea37906b22a3e87507fe571e96d</code
+                9dd9f4c743c169abe3cb97b981d93adacc79ee5b3ad514d0b72aa566434d0c6f</code
               >
             </li>
             <li>
@@ -1328,10 +1317,24 @@ zx returned (0, b&#x27;DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n&#x27;)</pre>
               >
             </li>
             <li>
+              <code>src/compiler/frontends/rust/tests/programs/deps/ffi-enum.c</code> ·
+              local source changes<code class="digest"
+                >SHA-256
+                ad873f048e8d624cb6746aba2425ff57a4711acf248f276ac8ae56c4a297fa78</code
+              >
+            </li>
+            <li>
               <code>src/compiler/frontends/rust/tests/programs/deps/helper.rs</code> ·
               local source changes<code class="digest"
                 >SHA-256
                 11fdd0c4e2408955ef751881727a311507f47e923aa39e3ac1e69249d1c3a2db</code
+              >
+            </li>
+            <li>
+              <code>src/compiler/frontends/rust/tests/programs/ffi-enum.rs</code> ·
+              local source changes<code class="digest"
+                >SHA-256
+                3fa0561fd2ee1f0d95401b1a673a93c11bc20e65f77631acfac284c28df31562</code
               >
             </li>
             <li>
@@ -1651,6 +1654,78 @@ zx returned (0, b&#x27;DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n&#x27;)</pre>
               >
             </li>
             <li>
+              <code
+                >src/compiler/frontends/rust/tests/programs/goals/132-where-supertrait.rs</code
+              >
+              · local source changes<code class="digest"
+                >SHA-256
+                793382f7997ce81886b59f8d624f34373dc63db29b7c26849ab2b8afa429d2cd</code
+              >
+            </li>
+            <li>
+              <code
+                >src/compiler/frontends/rust/tests/programs/goals/133-pin-inherent.rs</code
+              >
+              · local source changes<code class="digest"
+                >SHA-256
+                12d75c7041d48f2449ae76fdf9e0dc4e606853d7ed1d85fd0b9a023fe6d321d7</code
+              >
+            </li>
+            <li>
+              <code
+                >src/compiler/frontends/rust/tests/programs/goals/134-call-supertrait.rs</code
+              >
+              · local source changes<code class="digest"
+                >SHA-256
+                65d8377a4417a49a7829664e47ac51fd9e099b4207b034e357c6a36beedfa8d5</code
+              >
+            </li>
+            <li>
+              <code
+                >src/compiler/frontends/rust/tests/programs/goals/135-method-callable.rs</code
+              >
+              · local source changes<code class="digest"
+                >SHA-256
+                4adffabd22e83b8056b2501134dbc2b80192963ad93298bdf695a02376a7c0b1</code
+              >
+            </li>
+            <li>
+              <code
+                >src/compiler/frontends/rust/tests/programs/goals/136-cast-pointee.rs</code
+              >
+              · local source changes<code class="digest"
+                >SHA-256
+                8b1caff8c9e77484266d3d7b856212de21f4abd9dbef320db52de80f605ebf4c</code
+              >
+            </li>
+            <li>
+              <code
+                >src/compiler/frontends/rust/tests/programs/goals/137-range-pointer.rs</code
+              >
+              · local source changes<code class="digest"
+                >SHA-256
+                bb293e745b4b006ff1521e1fe64bea6fef54f7652ea7ace8778b15d1e5a5b946</code
+              >
+            </li>
+            <li>
+              <code
+                >src/compiler/frontends/rust/tests/programs/goals/138-dyn-inference.rs</code
+              >
+              · local source changes<code class="digest"
+                >SHA-256
+                cf3054e77607210d24a299ba42bcafe4a2e2176763a1e413546bd663a4b74691</code
+              >
+            </li>
+            <li>
+              <code
+                >src/compiler/frontends/rust/tests/programs/goals/139-qualified-constant.rs</code
+              >
+              · local source changes<code class="digest"
+                >SHA-256
+                e1ecdb3278ff5321dccbd624a35562ed3cd126088acba76e3f80b4afbe228222</code
+              >
+            </li>
+            <li>
               <code>src/compiler/frontends/rust/tests/programs/goals/40-format.rs</code>
               · local source changes<code class="digest"
                 >SHA-256
@@ -1867,6 +1942,15 @@ zx returned (0, b&#x27;DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n&#x27;)</pre>
             </li>
             <li>
               <code
+                >src/compiler/frontends/rust/tests/programs/goals/borrow-deref-temporary.rs</code
+              >
+              · local source changes<code class="digest"
+                >SHA-256
+                c52cb8502b2e332f63acf19b3a9365a288e824893f6c7e188485acf9ad2ee5a2</code
+              >
+            </li>
+            <li>
+              <code
                 >src/compiler/frontends/rust/tests/programs/goals/heap-guard.rs</code
               >
               · local source changes<code class="digest"
@@ -2034,7 +2118,7 @@ zx returned (0, b&#x27;DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n&#x27;)</pre>
             </li>
             <li>
               <a
-                href="https://git.waozi.xyz/ziran/ziran/src/commit/a9f18a41b12c295cf2c7c4b525396cf045444417/ziran"
+                href="https://git.waozi.xyz/ziran/ziran/src/commit/b1156f90329ed8503a6d58b8661cea403b060062/ziran"
                 >ziran</a
               ><code class="digest"
                 >SHA-256
@@ -2065,10 +2149,10 @@ zx returned (0, b&#x27;DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n&#x27;)</pre>
           ],
           "summary": {
             "cases": 8317,
-            "passed": 8313,
-            "failed": 4,
+            "passed": 8311,
+            "failed": 6,
             "unresolved": 0,
-            "case_pass_percent": 99.95,
+            "case_pass_percent": 99.93,
             "features": 52852,
             "tested_features": 8308,
             "untested_features": 44544,
@@ -2084,19 +2168,19 @@ zx returned (0, b&#x27;DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n&#x27;)</pre>
                 "failed": 0
               },
               "host": {
-                "passed": 8313,
-                "failed": 4
+                "passed": 8317,
+                "failed": 0
               },
               "zx": {
-                "passed": 8313,
-                "failed": 4
+                "passed": 8311,
+                "failed": 6
               }
             }
           },
           "measurement": {
             "capture": {
               "suite": "rust",
-              "commit": "a9f18a41b12c295cf2c7c4b525396cf045444417",
+              "commit": "b1156f90329ed8503a6d58b8661cea403b060062",
               "inputs": [
                 {
                   "path": "Makefile",
@@ -2106,13 +2190,13 @@ zx returned (0, b&#x27;DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n&#x27;)</pre>
                 },
                 {
                   "path": "build/ziran-compile",
-                  "sha256": "5dcf61d2315acc7ae033db49152e7fdf3538d9881be9f9bf054eaaa96fe01ad7",
+                  "sha256": "10cbb1593b353d914b1d82c06c164a75a3ecd7c61691056eef5f94b3e7d80e2b",
                   "modified": true,
                   "tracked": false
                 },
                 {
                   "path": "build/ziran-run",
-                  "sha256": "7563603367326fef53c83c5130834b8dd357823362365b234d72a4bff15b602f",
+                  "sha256": "0ade7f7162a5196a58f6f004afbdb73c0c26e411d4ce73d80750f1233a2fde27",
                   "modified": true,
                   "tracked": false
                 },
@@ -2143,7 +2227,7 @@ zx returned (0, b&#x27;DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n&#x27;)</pre>
                 },
                 {
                   "path": "src/compiler/frontends/rust/build/rust",
-                  "sha256": "878711f6d68cd4dcad1de298c0cc1a88b6fa5ea37906b22a3e87507fe571e96d",
+                  "sha256": "9dd9f4c743c169abe3cb97b981d93adacc79ee5b3ad514d0b72aa566434d0c6f",
                   "modified": true,
                   "tracked": false
                 },
@@ -2646,8 +2730,20 @@ zx returned (0, b&#x27;DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n&#x27;)</pre>
                   "tracked": false
                 },
                 {
+                  "path": "src/compiler/frontends/rust/tests/programs/deps/ffi-enum.c",
+                  "sha256": "ad873f048e8d624cb6746aba2425ff57a4711acf248f276ac8ae56c4a297fa78",
+                  "modified": true,
+                  "tracked": false
+                },
+                {
                   "path": "src/compiler/frontends/rust/tests/programs/deps/helper.rs",
                   "sha256": "11fdd0c4e2408955ef751881727a311507f47e923aa39e3ac1e69249d1c3a2db",
+                  "modified": true,
+                  "tracked": false
+                },
+                {
+                  "path": "src/compiler/frontends/rust/tests/programs/ffi-enum.rs",
+                  "sha256": "3fa0561fd2ee1f0d95401b1a673a93c11bc20e65f77631acfac284c28df31562",
                   "modified": true,
                   "tracked": false
                 },
@@ -2868,6 +2964,54 @@ zx returned (0, b&#x27;DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n&#x27;)</pre>
                   "tracked": false
                 },
                 {
+                  "path": "src/compiler/frontends/rust/tests/programs/goals/132-where-supertrait.rs",
+                  "sha256": "793382f7997ce81886b59f8d624f34373dc63db29b7c26849ab2b8afa429d2cd",
+                  "modified": true,
+                  "tracked": false
+                },
+                {
+                  "path": "src/compiler/frontends/rust/tests/programs/goals/133-pin-inherent.rs",
+                  "sha256": "12d75c7041d48f2449ae76fdf9e0dc4e606853d7ed1d85fd0b9a023fe6d321d7",
+                  "modified": true,
+                  "tracked": false
+                },
+                {
+                  "path": "src/compiler/frontends/rust/tests/programs/goals/134-call-supertrait.rs",
+                  "sha256": "65d8377a4417a49a7829664e47ac51fd9e099b4207b034e357c6a36beedfa8d5",
+                  "modified": true,
+                  "tracked": false
+                },
+                {
+                  "path": "src/compiler/frontends/rust/tests/programs/goals/135-method-callable.rs",
+                  "sha256": "4adffabd22e83b8056b2501134dbc2b80192963ad93298bdf695a02376a7c0b1",
+                  "modified": true,
+                  "tracked": false
+                },
+                {
+                  "path": "src/compiler/frontends/rust/tests/programs/goals/136-cast-pointee.rs",
+                  "sha256": "8b1caff8c9e77484266d3d7b856212de21f4abd9dbef320db52de80f605ebf4c",
+                  "modified": true,
+                  "tracked": false
+                },
+                {
+                  "path": "src/compiler/frontends/rust/tests/programs/goals/137-range-pointer.rs",
+                  "sha256": "bb293e745b4b006ff1521e1fe64bea6fef54f7652ea7ace8778b15d1e5a5b946",
+                  "modified": true,
+                  "tracked": false
+                },
+                {
+                  "path": "src/compiler/frontends/rust/tests/programs/goals/138-dyn-inference.rs",
+                  "sha256": "cf3054e77607210d24a299ba42bcafe4a2e2176763a1e413546bd663a4b74691",
+                  "modified": true,
+                  "tracked": false
+                },
+                {
+                  "path": "src/compiler/frontends/rust/tests/programs/goals/139-qualified-constant.rs",
+                  "sha256": "e1ecdb3278ff5321dccbd624a35562ed3cd126088acba76e3f80b4afbe228222",
+                  "modified": true,
+                  "tracked": false
+                },
+                {
                   "path": "src/compiler/frontends/rust/tests/programs/goals/40-format.rs",
                   "sha256": "45f326ba5d7afc3ede1c1aef5a3614884dd6065fef3c5da857bc2504b21a40f4",
                   "modified": true,
@@ -3018,6 +3162,12 @@ zx returned (0, b&#x27;DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n&#x27;)</pre>
                   "tracked": false
                 },
                 {
+                  "path": "src/compiler/frontends/rust/tests/programs/goals/borrow-deref-temporary.rs",
+                  "sha256": "c52cb8502b2e332f63acf19b3a9365a288e824893f6c7e188485acf9ad2ee5a2",
+                  "modified": true,
+                  "tracked": false
+                },
+                {
                   "path": "src/compiler/frontends/rust/tests/programs/goals/heap-guard.rs",
                   "sha256": "a9c108935a89c5ea3c507a985528f0f5b195c909ecc8808357cbd85c129ec26b",
                   "modified": true,
@@ -3154,14 +3304,14 @@ zx returned (0, b&#x27;DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n&#x27;)</pre>
                 }
               ]
             },
-            "capture_sha256": "26c4ab1c096d9e6242d797617d743e58700f13ee4f17164308b1a8f5bc7e70ea",
+            "capture_sha256": "b2e9e1dd4e35e208d673f9a176b5819743712c32cc462ef69d48e10a983ec72d",
             "artifacts": {
               "reference": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6",
               "host": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
               "library": "87945f7af502ee34dc002e4d44c85d4af546dc135f080eb5b8d37490fa69ba11",
-              "compiler": "878711f6d68cd4dcad1de298c0cc1a88b6fa5ea37906b22a3e87507fe571e96d",
-              "zx": "5dcf61d2315acc7ae033db49152e7fdf3538d9881be9f9bf054eaaa96fe01ad7",
-              "runner": "7563603367326fef53c83c5130834b8dd357823362365b234d72a4bff15b602f"
+              "compiler": "9dd9f4c743c169abe3cb97b981d93adacc79ee5b3ad514d0b72aa566434d0c6f",
+              "zx": "10cbb1593b353d914b1d82c06c164a75a3ecd7c61691056eef5f94b3e7d80e2b",
+              "runner": "0ade7f7162a5196a58f6f004afbdb73c0c26e411d4ce73d80750f1233a2fde27"
             },
             "validated_before_and_after_freeze": true,
             "artifacts_stable": true,
@@ -3180,53 +3330,53 @@ zx returned (0, b&#x27;DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n&#x27;)</pre>
             "alloc": {
               "total": 861,
               "tested": 282,
-              "passing": 280,
-              "failing": 2,
+              "passing": 282,
+              "failing": 0,
               "untested": 579,
               "tested_percent": 32.75
             },
             "core": {
               "total": 24302,
               "tested": 3698,
-              "passing": 3698,
-              "failing": 0,
+              "passing": 3692,
+              "failing": 6,
               "untested": 20604,
               "tested_percent": 15.22
             },
             "std": {
               "total": 27346,
               "tested": 4254,
-              "passing": 4252,
-              "failing": 2,
+              "passing": 4254,
+              "failing": 0,
               "untested": 23092,
               "tested_percent": 15.56
             }
           },
           "shards": {
             "features": [
-              "/assets/coverage/rust/features-0.json?v=09c44d29c52705bd",
+              "/assets/coverage/rust/features-0.json?v=e4f3f6af131cdaac",
               "/assets/coverage/rust/features-1.json?v=aa1e800e31d0f4cf",
-              "/assets/coverage/rust/features-2.json?v=1de1c749639e591c",
-              "/assets/coverage/rust/features-3.json?v=ae6f9ce5d05208e1",
+              "/assets/coverage/rust/features-2.json?v=fdd277badb4d2ca2",
+              "/assets/coverage/rust/features-3.json?v=69c56be9c86ae101",
               "/assets/coverage/rust/features-4.json?v=aa77c6ab7f106dc8",
-              "/assets/coverage/rust/features-5.json?v=91e1cf5e86e591b4",
+              "/assets/coverage/rust/features-5.json?v=a524db528ecd3dfd",
               "/assets/coverage/rust/features-6.json?v=6ad9454335116967"
             ],
             "results": [
-              "/assets/coverage/rust/results-0.json?v=9c6aa49b37b6ac17",
+              "/assets/coverage/rust/results-0.json?v=6973253317cb668b",
               "/assets/coverage/rust/results-1.json?v=a116cf8dba909c74",
-              "/assets/coverage/rust/results-2.json?v=5a094e50e25b6fb5",
-              "/assets/coverage/rust/results-3.json?v=29641178b4d4b157",
+              "/assets/coverage/rust/results-2.json?v=f264dc8b7ead943a",
+              "/assets/coverage/rust/results-3.json?v=3957c2172059ed8c",
               "/assets/coverage/rust/results-4.json?v=d6e0239e68047cf9",
               "/assets/coverage/rust/results-5.json?v=3a135fd7a158f276",
-              "/assets/coverage/rust/results-6.json?v=34f7cdd3e6b9c390"
+              "/assets/coverage/rust/results-6.json?v=af0f812a2b1dfd64"
             ]
           }
         },
         "measurements": {
           "rust": {
             "suite": "rust",
-            "commit": "a9f18a41b12c295cf2c7c4b525396cf045444417",
+            "commit": "b1156f90329ed8503a6d58b8661cea403b060062",
             "inputs": [
               {
                 "path": "Makefile",
@@ -3236,13 +3386,13 @@ zx returned (0, b&#x27;DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n&#x27;)</pre>
               },
               {
                 "path": "build/ziran-compile",
-                "sha256": "5dcf61d2315acc7ae033db49152e7fdf3538d9881be9f9bf054eaaa96fe01ad7",
+                "sha256": "10cbb1593b353d914b1d82c06c164a75a3ecd7c61691056eef5f94b3e7d80e2b",
                 "modified": true,
                 "tracked": false
               },
               {
                 "path": "build/ziran-run",
-                "sha256": "7563603367326fef53c83c5130834b8dd357823362365b234d72a4bff15b602f",
+                "sha256": "0ade7f7162a5196a58f6f004afbdb73c0c26e411d4ce73d80750f1233a2fde27",
                 "modified": true,
                 "tracked": false
               },
@@ -3273,7 +3423,7 @@ zx returned (0, b&#x27;DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n&#x27;)</pre>
               },
               {
                 "path": "src/compiler/frontends/rust/build/rust",
-                "sha256": "878711f6d68cd4dcad1de298c0cc1a88b6fa5ea37906b22a3e87507fe571e96d",
+                "sha256": "9dd9f4c743c169abe3cb97b981d93adacc79ee5b3ad514d0b72aa566434d0c6f",
                 "modified": true,
                 "tracked": false
               },
@@ -3776,8 +3926,20 @@ zx returned (0, b&#x27;DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n&#x27;)</pre>
                 "tracked": false
               },
               {
+                "path": "src/compiler/frontends/rust/tests/programs/deps/ffi-enum.c",
+                "sha256": "ad873f048e8d624cb6746aba2425ff57a4711acf248f276ac8ae56c4a297fa78",
+                "modified": true,
+                "tracked": false
+              },
+              {
                 "path": "src/compiler/frontends/rust/tests/programs/deps/helper.rs",
                 "sha256": "11fdd0c4e2408955ef751881727a311507f47e923aa39e3ac1e69249d1c3a2db",
+                "modified": true,
+                "tracked": false
+              },
+              {
+                "path": "src/compiler/frontends/rust/tests/programs/ffi-enum.rs",
+                "sha256": "3fa0561fd2ee1f0d95401b1a673a93c11bc20e65f77631acfac284c28df31562",
                 "modified": true,
                 "tracked": false
               },
@@ -3998,6 +4160,54 @@ zx returned (0, b&#x27;DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n&#x27;)</pre>
                 "tracked": false
               },
               {
+                "path": "src/compiler/frontends/rust/tests/programs/goals/132-where-supertrait.rs",
+                "sha256": "793382f7997ce81886b59f8d624f34373dc63db29b7c26849ab2b8afa429d2cd",
+                "modified": true,
+                "tracked": false
+              },
+              {
+                "path": "src/compiler/frontends/rust/tests/programs/goals/133-pin-inherent.rs",
+                "sha256": "12d75c7041d48f2449ae76fdf9e0dc4e606853d7ed1d85fd0b9a023fe6d321d7",
+                "modified": true,
+                "tracked": false
+              },
+              {
+                "path": "src/compiler/frontends/rust/tests/programs/goals/134-call-supertrait.rs",
+                "sha256": "65d8377a4417a49a7829664e47ac51fd9e099b4207b034e357c6a36beedfa8d5",
+                "modified": true,
+                "tracked": false
+              },
+              {
+                "path": "src/compiler/frontends/rust/tests/programs/goals/135-method-callable.rs",
+                "sha256": "4adffabd22e83b8056b2501134dbc2b80192963ad93298bdf695a02376a7c0b1",
+                "modified": true,
+                "tracked": false
+              },
+              {
+                "path": "src/compiler/frontends/rust/tests/programs/goals/136-cast-pointee.rs",
+                "sha256": "8b1caff8c9e77484266d3d7b856212de21f4abd9dbef320db52de80f605ebf4c",
+                "modified": true,
+                "tracked": false
+              },
+              {
+                "path": "src/compiler/frontends/rust/tests/programs/goals/137-range-pointer.rs",
+                "sha256": "bb293e745b4b006ff1521e1fe64bea6fef54f7652ea7ace8778b15d1e5a5b946",
+                "modified": true,
+                "tracked": false
+              },
+              {
+                "path": "src/compiler/frontends/rust/tests/programs/goals/138-dyn-inference.rs",
+                "sha256": "cf3054e77607210d24a299ba42bcafe4a2e2176763a1e413546bd663a4b74691",
+                "modified": true,
+                "tracked": false
+              },
+              {
+                "path": "src/compiler/frontends/rust/tests/programs/goals/139-qualified-constant.rs",
+                "sha256": "e1ecdb3278ff5321dccbd624a35562ed3cd126088acba76e3f80b4afbe228222",
+                "modified": true,
+                "tracked": false
+              },
+              {
                 "path": "src/compiler/frontends/rust/tests/programs/goals/40-format.rs",
                 "sha256": "45f326ba5d7afc3ede1c1aef5a3614884dd6065fef3c5da857bc2504b21a40f4",
                 "modified": true,
@@ -4148,6 +4358,12 @@ zx returned (0, b&#x27;DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n&#x27;)</pre>
                 "tracked": false
               },
               {
+                "path": "src/compiler/frontends/rust/tests/programs/goals/borrow-deref-temporary.rs",
+                "sha256": "c52cb8502b2e332f63acf19b3a9365a288e824893f6c7e188485acf9ad2ee5a2",
+                "modified": true,
+                "tracked": false
+              },
+              {
                 "path": "src/compiler/frontends/rust/tests/programs/goals/heap-guard.rs",
                 "sha256": "a9c108935a89c5ea3c507a985528f0f5b195c909ecc8808357cbd85c129ec26b",
                 "modified": true,
@@ -4283,28 +4499,40 @@ zx returned (0, b&#x27;DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n&#x27;)</pre>
                 "tracked": true
               }
             ],
-            "generated_at": "2027-01-02T05:07:14.133750+00:00",
+            "generated_at": "2027-01-02T05:19:03.502761+00:00",
             "archived_toolchain": true,
             "freeze": {
-              "capture_sha256": "26c4ab1c096d9e6242d797617d743e58700f13ee4f17164308b1a8f5bc7e70ea",
+              "capture_sha256": "b2e9e1dd4e35e208d673f9a176b5819743712c32cc462ef69d48e10a983ec72d",
               "artifacts": {
                 "reference": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6",
                 "host": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
                 "library": "87945f7af502ee34dc002e4d44c85d4af546dc135f080eb5b8d37490fa69ba11",
-                "compiler": "878711f6d68cd4dcad1de298c0cc1a88b6fa5ea37906b22a3e87507fe571e96d",
-                "zx": "5dcf61d2315acc7ae033db49152e7fdf3538d9881be9f9bf054eaaa96fe01ad7",
-                "runner": "7563603367326fef53c83c5130834b8dd357823362365b234d72a4bff15b602f"
+                "compiler": "9dd9f4c743c169abe3cb97b981d93adacc79ee5b3ad514d0b72aa566434d0c6f",
+                "zx": "10cbb1593b353d914b1d82c06c164a75a3ecd7c61691056eef5f94b3e7d80e2b",
+                "runner": "0ade7f7162a5196a58f6f004afbdb73c0c26e411d4ce73d80750f1233a2fde27"
               },
               "validated_before_and_after_freeze": true,
               "artifacts_stable": true,
               "imports_stable": true
             },
             "comparison": {
-              "previous": "2027-01-02T03:20:59.093703+00:00",
-              "compared": 7688,
-              "regressed": [],
-              "recovered": [],
-              "added": 625,
+              "previous": "2027-01-02T05:07:14.133750+00:00",
+              "compared": 8317,
+              "regressed": [
+                "primitive-u16-roots-core.rs/api/core::primitive::u16::isqrt",
+                "primitive-u32-roots-core.rs/api/core::primitive::u32::isqrt",
+                "primitive-u8-roots-core.rs/api/core::primitive::u8::isqrt",
+                "u16-roots-core.rs/api/core::u16::isqrt",
+                "u32-roots-core.rs/api/core::u32::isqrt",
+                "u8-roots-core.rs/api/core::u8::isqrt"
+              ],
+              "recovered": [
+                "collections-BinaryHeap-alloc-reorder-std.rs/api/alloc::collections::BinaryHeap::peek_mut",
+                "collections-BinaryHeap-std-reorder-std.rs/api/std::collections::BinaryHeap::peek_mut",
+                "collections-binary_heap-BinaryHeap-alloc-reorder-std.rs/api/alloc::collections::binary_heap::BinaryHeap::peek_mut",
+                "collections-binary_heap-BinaryHeap-std-reorder-std.rs/api/std::collections::binary_heap::BinaryHeap::peek_mut"
+              ],
+              "added": 0,
               "removed": 0
             }
           }
@@ -10244,6 +10472,14 @@ zx returned (0, b&#x27;DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n&#x27;)</pre>
               52811, 52815, 52819, 52824, 52826, 52827, 52828, 52830, 52832, 52835,
               52845, 52846, 52849
             ]
+          },
+          "regressed": {
+            "title": "with regressed cases",
+            "indices": [23458, 23576, 23825, 24938, 25056, 25305]
+          },
+          "recovered": {
+            "title": "with recovered cases",
+            "indices": [474, 576, 43537, 43704]
           }
         }
       }
