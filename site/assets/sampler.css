@@ -1,4 +1,5 @@
 .sampler {
+  container-type: inline-size;
   min-width: 0;
   background: var(--site-surface);
   color: var(--site-ink);
@@ -56,11 +57,21 @@
   border: 1px solid var(--site-line);
   background: var(--site-surface);
 }
+.sample-requirement {
+  margin: 0 var(--inset) 1rem;
+  overflow-wrap: anywhere;
+  color: var(--site-muted);
+}
 .sample-langs {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(10, minmax(0, 1fr));
   border-bottom: 1px solid var(--site-line);
   padding: 0 0.5rem;
+}
+@container (max-width: 32rem) {
+  .sample-langs {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
 }
 .sample-langs label {
   position: relative;
@@ -147,9 +158,6 @@
   margin-bottom: 1rem;
 }
 @media (max-width: 600px) {
-  .sample-langs {
-    grid-template-columns: repeat(3, 1fr);
-  }
   .sampler pre,
   .sampler code,
   .sampler samp {

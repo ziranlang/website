@@ -3,6 +3,8 @@ import { execFileSync } from "node:child_process";
 import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, resolve, sep } from "node:path";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { chromium } from "playwright-core";
 
 const root = resolve("website/site");
@@ -26,17 +28,65 @@ const server = createServer((request, response) => {
   );
   createReadStream(path).pipe(response);
 });
-const files = ["main.ts", "main.js", "main.py", "main.lua", "Main.java", "main.c"];
+const files = [
+  "main.ts",
+  "main.js",
+  "main.py",
+  "main.lua",
+  "Main.java",
+  "main.c",
+  "main.go",
+  "Main.kt",
+  "main.ps",
+  "main.rs"
+];
+const labels = ["TS", "JS", "PY", "Lua", "Java", "C99", "Go", "KT", "PS", "RS"];
+const names = [
+  "TypeScript",
+  "JavaScript",
+  "Python",
+  "Lua",
+  "Java",
+  "C99",
+  "Go",
+  "Kotlin",
+  "Pascal Script",
+  "Rust"
+];
 const tasks = ["color", "time", "csv"];
 const outputs = new Map();
-for (const name of tasks) {
-  for (const file of files) {
-    const path = `examples/core/${name}/${file}`;
-    outputs.set(
-      path,
-      execFileSync("./ziran", ["run", path], { encoding: "utf8" }).trimEnd()
-    );
+const commands = new Map();
+execFileSync("make", ["-sC", "src/compiler/frontends/rust", "build/rust"]);
+const scratch = mkdtempSync(resolve(tmpdir(), "ziran-explorer-"));
+try {
+  for (const name of tasks) {
+    for (const file of files) {
+      const path = `examples/core/${name}/${file}`;
+      const rust = file === "main.rs";
+      const entry = rust ? "build/sample-rust.c" : path;
+      const generated = resolve(scratch, "sample-rust.c");
+      const steps = [];
+      if (rust) {
+        const frontend = "src/compiler/frontends/rust/build/rust";
+        const args = [path, "--edition", "2021", "-o", entry];
+        execFileSync(frontend, [...args.slice(0, -1), generated]);
+        steps.push(
+          "make -sC src/compiler/frontends/rust build/rust",
+          [frontend, ...args].join(" ")
+        );
+      }
+      steps.push(`./ziran run ${entry}`);
+      commands.set(path, steps.join(" &&\n"));
+      outputs.set(
+        path,
+        execFileSync("./ziran", ["run", rust ? generated : entry], {
+          encoding: "utf8"
+        }).trimEnd()
+      );
+    }
   }
+} finally {
+  rmSync(scratch, { recursive: true });
 }
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM ?? "/usr/bin/chromium"
@@ -78,10 +128,31 @@ try {
     for (const route of ["index", "get-started", "examples"]) {
       await page.goto(`${base}/${route}.html`);
       const picker = page.locator(".sampler");
+      assert.deepEqual(
+        await picker.locator(".sample-langs span").allTextContents(),
+        labels
+      );
+      assert.deepEqual(
+        await picker.locator(".compare option").allTextContents(),
+        labels
+      );
+      assert.deepEqual(
+        await picker
+          .locator(".sample-langs input")
+          .evaluateAll((nodes) => nodes.map((node) => node.ariaLabel)),
+        names
+      );
+      const rows = await picker
+        .locator(".sample-langs label")
+        .evaluateAll((nodes) => new Set(nodes.map((node) => node.offsetTop)).size);
+      assert.equal(rows, width === 390 ? 2 : 1);
       if (route === "index") {
         await checkLandscape(page);
       } else {
-        assert.equal(await picker.locator("input:checked").inputValue(), "java");
+        assert.equal(
+          await picker.locator("input:checked").inputValue(),
+          "pascalscript"
+        );
         assert.equal(await picker.locator("#sample-task").inputValue(), "csv");
       }
       for (const task of tasks) {
@@ -104,7 +175,15 @@ try {
           );
           assert.equal(
             await picker.locator(".sample-run").textContent(),
-            `./ziran run ${path}`
+            commands.get(path)
+          );
+          assert(
+            await picker.locator('pre[aria-label="Source code"] .token').count(),
+            path
+          );
+          assert.equal(
+            await picker.locator(".sample-requirement").isVisible(),
+            file === "main.rs"
           );
           for (const code of await page
             .locator("[data-command],[data-check],[data-build]")
@@ -121,7 +200,18 @@ try {
           }
         }
       }
-      await picker.locator(".compare summary").click();
+      if (!(await picker.locator(".compare").evaluate((node) => node.open))) {
+        await picker.locator(".compare summary").click();
+      }
+      for (const file of files.slice(0, -1)) {
+        await picker
+          .locator(".compare select")
+          .selectOption({ index: files.indexOf(file) });
+        assert.equal(
+          await picker.locator(".compare code").textContent(),
+          readFileSync(`examples/core/csv/${file}`, "utf8").trimEnd()
+        );
+      }
       await picker.locator(".compare select").selectOption("python");
       assert.equal(
         await picker.locator(".compare code").textContent(),
@@ -139,11 +229,23 @@ try {
         );
       }
       await picker.locator("input:checked").press("ArrowLeft");
-      assert.equal(await picker.locator("input:checked").inputValue(), "java");
+      assert.equal(await picker.locator("input:checked").inputValue(), "pascalscript");
       console.log(
         `${route}, ${width}px: ${outputs.size} examples, copy and keyboard checks passed`
       );
     }
+    await page.goto(`${base}/benchmarks.html`);
+    await page.waitForSelector("#paired-table tbody tr");
+    assert.deepEqual(
+      await page
+        .locator("#framework option")
+        .evaluateAll((nodes) => nodes.slice(0, 2).map((node) => node.value)),
+      ["luajit", "uxn"]
+    );
+    assert.equal(await page.locator("#framework").inputValue(), "luajit");
+    await page.goto(`${base}/benchmarks.html?compare=uxn`);
+    await page.waitForSelector("#paired-table tbody tr");
+    assert.equal(await page.locator("#framework").inputValue(), "uxn");
     assert.deepEqual(errors, []);
     await page.close();
   }

@@ -48,10 +48,10 @@ const suites = {
   }
 };
 const runtimes = {
+  luajit: "LuaJIT",
   uxn: "Uxn",
   c: "Native C",
   "wasm-node": "Wasm (Node.js)",
-  luajit: "LuaJIT",
   jvm: "JVM"
 };
 const workloads = {
@@ -2513,6 +2513,10 @@ function showPairs(data, id, url, platform) {
       element(
         "p",
         "Run time spans launch through exit. Startup uses the matching zero-round program. Hello world and the fixed input test do the same work in both modes. Peak memory is the process’s maximum resident set. File sizes cover the program alone, with gzip at level 9."
+      ),
+      element(
+        "p",
+        "The function calls test runs recursive Fibonacci for inputs 10, 11 and 12 in rotation. The result includes startup and any work the runtime saves by reusing earlier results."
       ),
       element(
         "p",
