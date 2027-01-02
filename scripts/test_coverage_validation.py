@@ -600,7 +600,7 @@ class CoverageEvidenceTest(unittest.TestCase):
         paths = [*evidence.RUST_TOOLS.values(), 'tests/coverage/rust/library_probes.py']
         baseline = dict(suite='rust', commit=revision,
                         inputs=[dict(path=path, sha256='a' * 64) for path in paths])
-        artifacts = dict.fromkeys(['compiler', 'zx', 'host', 'library', 'reference'], 'a' * 64)
+        artifacts = dict.fromkeys([*evidence.RUST_TOOLS, 'host', 'library', 'reference'], 'a' * 64)
         digest = hashlib.sha256(json.dumps(baseline, separators=(',', ':')).encode()).hexdigest()
         measurement = dict(capture=baseline, capture_sha256=digest, artifacts=artifacts,
                            imports_stable=True, validated_before_and_after_freeze=True, artifacts_stable=True)
