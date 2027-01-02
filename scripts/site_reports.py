@@ -60,7 +60,7 @@ SUITES = {
     "pascalscript": ("Pascal Script", "Pascal Script tokens and standard library", "The total includes built-in functions, procedures, types and constants across conditional builds. Each named token in the pinned RemObjects TPSPasToken declaration counts once, excluding the end-of-file sentinel. Hand-written programs exercise selected behaviors through both .ps and .script. Each assigned program must build and print the expected output from both source and the saved ZX image. One program may exercise several tokens. Unassigned entries remain untested. This measures examples of language behavior, not full grammar or library compatibility."),
     "go": ("Go", "Go grammar and standard library", "Each named grammar production and each selected standard library function or method counts once. All assigned examples must match Go on ZX, portable JavaScript and native execution. Untested entries stay in the total. Third-party packages are listed in the package evidence and excluded from this score."),
     "go-stdlib": ("Go libraries", "Go functions and methods in 59 packages", "Each exported function counts once, and so does each exported method of an exported type. The inventory includes the 16 public packages most imported by Go 1.27.4 standard library and command packages on Linux amd64, plus context, encoding/json, path, cmp and every other library that the Waozi server imports. Four of those are third-party: zeroconf, zstd, go-sqlite3 and chacha20poly1305. Every assigned program must match Go stdout on ZX, portable JavaScript and native execution. Untested entries stay in the total. Interface methods, types and other packages are outside this inventory."),
-    "rust": ("Rust", "Rust grammar and standard library", "Each Rust Reference production and stable public path in core, alloc and std counts once. Assigned programs must match rustc 1.95.0 stdout and exit status on both generated host C and ZX. Compilation alone earns no credit. Unassigned entries stay untested."),
+    "rust": ("Rust", "Rust grammar and standard library", "Each Rust Reference production and each stable public path documented in the Rust 1.95.0 Linux x86-64 distribution of core, alloc and std counts once. Assigned programs must match rustc 1.95.0 stdout and exit status on both generated host C and ZX. Compilation alone earns no credit. Unassigned entries stay untested."),
     "kotlin": ("Kotlin", "Kotlin grammar and standard library", "Each named parser rule and each public common or JVM declaration in kotlin-stdlib 2.2.0 counts once. An entry passes when its assigned programs match Kotlin/JVM 2.2.0 on the ZX interpreter, portable JavaScript interpreter and native executable. Grammar examples earn no library credit. Untested declarations stay in the total."),
     "java": ("Java", "Java language","The inventory counts the most specific sections of chapters 3–18 of the Java SE 21 Language Specification. Each example runs on a reference JDK. Ziran compiles the same source to ZX and compares output on the ZX interpreter, portable JavaScript interpreter and native executable. A passing example covers only the behavior it exercises. Exported JDK types and their public and protected declarations count separately. libGDX has its own inventory."),
     "lua": ("Lua", "Lua language", "Each case compares output and exit status on ZX, native and browser C/Wasm with its reference interpreter. The inventory includes manual sections, grammar alternatives, metamethods, standard libraries and additional names registered by Lua 5.1.5. LuaJIT adds separate extension checks. Exercising every entry does not establish full conformance or C ABI compatibility."),
@@ -1367,12 +1367,17 @@ def catalog_suite_card(name, suite, measured=None):
 
     scopes = {'rust': 'Grammar + core + alloc + std', 'c': 'Clauses 5–7 + Annex B', 'java': 'JLS + JDK',
               'javascript': 'Test262 + ESNext + DOM', 'typescript': 'Syntax + conformance + ESNext + DOM',
-              'python': 'Grammar + builtins + library + packages', 'lua': 'Language + libraries + extensions',
+              'python': 'Grammar + builtins + selected library APIs + packages', 'lua': 'Language + libraries + extensions',
               'kotlin': 'Grammar + kotlin-stdlib 2.2.0', 'pascalscript': 'Tokens + standard library'}
     if name in scopes:
         scope = scopes[name] + ' · ' + scope
+    if name == 'kotlin' and measured and suite['library_measurement']:
+        library_date = suite['library_measurement']['measured_at'][:10]
+        if library_date != measured['generated_at'][:10]:
+            scope += f' / library {library_date}'
     if name == 'go':
-        scope = 'Grammar + standard library · ' + scope
+        package_count = sum("." not in s["name"].partition("/")[0] for s in packages["go-stdlib"]["sources"])
+        scope = f'Grammar + functions and methods in {package_count} standard packages · ' + scope
         if measured:
             library_date = packages['measurements']['go-stdlib']['generated_at'][:10]
             if library_date != measured['generated_at'][:10]:
