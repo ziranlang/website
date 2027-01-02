@@ -1478,6 +1478,12 @@ class CoverageEvidenceTest(unittest.TestCase):
             site.validated_capture(suite)
         measurement['frozen_imports_sha256'] = digest(imports)
         self.assertEqual(site.validated_capture(suite), capture)
+        capture['inputs'].append(dict(path='tests/coverage/inputs.mk', sha256='5' * 64))
+        measurement['capture_sha256'] = digest(capture)
+        with self.assertRaisesRegex(ValueError, 'frozen coverage measurement'):
+            site.validated_capture(suite)
+        measurement['artifacts']['zx-modules.so'] = '6' * 64
+        self.assertEqual(site.validated_capture(suite), capture)
         del capture['inputs'][2]
         measurement['capture_sha256'] = digest(capture)
         with self.assertRaisesRegex(ValueError, 'Missing Java SDK imports'):
