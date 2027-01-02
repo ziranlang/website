@@ -60,6 +60,7 @@ SUITES = {
     "pascalscript": ("Pascal Script", "Pascal Script tokens and standard library", "The total includes built-in functions, procedures, types and constants across conditional builds. Each named token in the pinned RemObjects TPSPasToken declaration counts once, excluding the end-of-file sentinel. Hand-written programs exercise selected behaviors through both .ps and .script. Each assigned program must build and print the expected output from both source and the saved ZX image. One program may exercise several tokens. Unassigned entries remain untested. This measures examples of language behavior, not full grammar or library compatibility."),
     "go": ("Go", "Go grammar and standard library", "Each named grammar production and each selected standard library function or method counts once. All assigned examples must match Go on ZX, portable JavaScript and native execution. Untested entries stay in the total. Third-party packages are listed in the package evidence and excluded from this score."),
     "go-stdlib": ("Go libraries", "Go functions and methods in 59 packages", "Each exported function counts once, and so does each exported method of an exported type. The inventory includes the 16 public packages most imported by Go 1.27.4 standard library and command packages on Linux amd64, plus context, encoding/json, path, cmp and every other library that the Waozi server imports. Four of those are third-party: zeroconf, zstd, go-sqlite3 and chacha20poly1305. Every assigned program must match Go stdout on ZX, portable JavaScript and native execution. Untested entries stay in the total. Interface methods, types and other packages are outside this inventory."),
+    "rust": ("Rust", "Rust grammar and standard library", "Each Rust Reference production and stable public path in core, alloc and std counts once. Assigned programs must match rustc 1.95.0 stdout and exit status on both generated host C and ZX. Compilation alone earns no credit. Unassigned entries stay untested."),
     "kotlin": ("Kotlin", "Kotlin grammar and standard library", "Each named parser rule and each public common or JVM declaration in kotlin-stdlib 2.2.0 counts once. An entry passes when its assigned programs match Kotlin/JVM 2.2.0 on the ZX interpreter, portable JavaScript interpreter and native executable. Grammar examples earn no library credit. Untested declarations stay in the total."),
     "java": ("Java", "Java language","The inventory counts the most specific sections of chapters 3–18 of the Java SE 21 Language Specification. Each example runs on a reference JDK. Ziran compiles the same source to ZX and compares output on the ZX interpreter, portable JavaScript interpreter and native executable. A passing example covers only the behavior it exercises. Exported JDK types and their public and protected declarations count separately. libGDX has its own inventory."),
     "lua": ("Lua", "Lua language", "Each case compares output and exit status on ZX, native and browser C/Wasm with its reference interpreter. The manual inventory covers language sections, grammar alternatives, metamethods and standard libraries. LuaJIT adds separate extension checks. Exercising every entry does not establish full conformance or C ABI compatibility."),
@@ -203,7 +204,7 @@ GROUPS = {
     'ui': ('UI', tuple(json.loads((ROOT / 'tests/coverage/ui.json').read_text()))),
     'gpu': ('GPU', tuple(evidence_ui.GPU_APIS)),
     'shaders': ('Shaders', ('glsl', 'wgsl')),
-    'languages': ('Languages', ('c', 'javascript', 'typescript', 'python', 'java', 'go', 'kotlin', 'lua', 'pascalscript')),
+    'languages': ('Languages', ('c', 'javascript', 'typescript', 'python', 'java', 'go', 'kotlin', 'rust', 'lua', 'pascalscript')),
     'assembly': ('Assembly', site_assembly.KEYS),
     'system': ('System & platforms', ('argparse', 'android', 'android-ndk', 'linux', 'windows')),
 }
@@ -221,7 +222,7 @@ REPORTS.update(android='Android', linux='Linux', behavior='Behavior checks', con
 REFERENCE_TAGS = {
     'glsl': 'Khronos', 'wgsl': 'W3C',
     'tcpip': 'IETF', 'ip': 'IETF', 'json': 'RFC 8259', 'xml': 'XML 1.0', 'c': 'C99', 'javascript': 'Test262',
-    'typescript': 'TypeScript', 'python': 'CPython', 'java': 'Java SE', 'go': 'Go', 'go-stdlib': 'Go', 'kotlin': 'Kotlin 2.2', 'pascalscript': 'RemObjects',
+    'typescript': 'TypeScript', 'python': 'CPython', 'java': 'Java SE', 'go': 'Go', 'go-stdlib': 'Go', 'kotlin': 'Kotlin 2.2', 'rust': 'Rust', 'pascalscript': 'RemObjects',
     'lua': 'Lua', 'libgdx': 'libGDX', 'raygui': 'raygui', 'direct2d': 'Direct2D',
     'raylib': 'raylib', 'love': 'LÖVE', 'xterm': 'xterm.js', 'marked': 'Marked',
     'three': 'three.js', 'html': 'HTML', 'css': 'CSS', 'react': 'React',
@@ -1364,7 +1365,7 @@ def catalog_suite_card(name, suite, measured=None):
             kind = 'Archived' if measured.get('archived_toolchain') else 'Measured'
             scope += f" · {kind} {measured['generated_at'][:10]}"
 
-    scopes = {'c': 'Clauses 5–7 + Annex B', 'java': 'JLS + JDK',
+    scopes = {'rust': 'Grammar + core + alloc + std', 'c': 'Clauses 5–7 + Annex B', 'java': 'JLS + JDK',
               'javascript': 'Test262 + ESNext + DOM', 'typescript': 'Syntax + conformance + ESNext + DOM',
               'python': 'Grammar + builtins + library + packages', 'lua': 'Language + libraries + extensions',
               'kotlin': 'Grammar + kotlin-stdlib 2.2.0', 'pascalscript': 'Tokens + standard library'}

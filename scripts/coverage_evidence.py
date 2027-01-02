@@ -127,7 +127,7 @@ def groups(name, suite, measured):
     if name == 'pascalscript':
         select('tokens', 'tokens', lambda f: not f['id'].startswith('stdlib-'))
         select('stdlib', 'standard library entries', lambda f: f['id'].startswith('stdlib-'))
-    if name == 'go':
+    if name in {'go', 'rust'}:
         select('grammar', 'grammar productions', lambda f: f['category'] == 'grammar')
         select('stdlib', 'standard library entries', lambda f: f['category'] != 'grammar')
     if name == 'go-stdlib':

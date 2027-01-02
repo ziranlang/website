@@ -407,7 +407,7 @@
         </div>
         <div class="catalog-panel">
           <div class="catalog-stats">
-            <div><strong>122</strong><span>entries</span></div>
+            <div><strong>123</strong><span>entries</span></div>
             <div><strong>15</strong><span>categories</span></div>
             <div><strong>77</strong><span>references</span></div>
           </div>
@@ -509,7 +509,7 @@
             </select>
           </label>
           <output id="catalog-count" class="catalog-count" aria-live="polite"
-            >122 entries</output
+            >123 entries</output
           >
         </div>
         <div class="category-chips" role="group" aria-label="Capability category">
@@ -9357,7 +9357,7 @@
         <section class="catalog-group" id="languages">
           <span id="frontends" class="catalog-anchor" aria-hidden="true"></span>
           <h2 class="coverage-category">
-            Languages<span aria-label="9 entries">9</span>
+            Languages<span aria-label="10 entries">10</span>
           </h2>
           <div class="catalog-grid">
             <article
@@ -9943,6 +9943,86 @@
                   class="card-link"
                   href="/coverage/kotlin"
                   aria-label="Kotlin details"
+                  >Details</a
+                >
+              </div>
+            </article>
+            <article
+              id="rust-card"
+              class="standard-card catalog-card"
+              data-category="Languages"
+              data-tags="Rust"
+              data-search="rust rust languages rust grammar + core + alloc + std · 1.95.0 · measured 2027-01-02"
+            >
+              <div class="card-heading">
+                <h3 id="rust-card-title">Rust</h3>
+                <a
+                  class="card-tag"
+                  href="https://static.rust-lang.org/dist/2026-04-16/rust-docs-1.95.0-x86_64-unknown-linux-gnu.tar.xz"
+                  title="reference: Rust · Rust 1.95.0"
+                  aria-label="reference: Rust · Rust 1.95.0"
+                  ><span class="tag-prefix">reference:</span> Rust<span
+                    class="tag-arrow"
+                    aria-hidden="true"
+                    >↗</span
+                  ></a
+                >
+              </div>
+              <svg
+                class="coverage-ring"
+                viewBox="0 0 120 120"
+                role="img"
+                aria-labelledby="rust-diagram-title"
+              >
+                <title id="rust-diagram-title">
+                  Rust · 90 passed, 0 failing, 52,762 untested
+                </title>
+                <circle class="ring-track" cx="60" cy="60" r="44" />
+                <circle
+                  class="ring-pass"
+                  cx="60"
+                  cy="60"
+                  r="44"
+                  stroke-dasharray="0.47078 276.46015"
+                  transform="rotate(-90 60 60)"
+                />
+                <circle
+                  class="ring-fail"
+                  cx="60"
+                  cy="60"
+                  r="44"
+                  stroke-dasharray="0.00000 276.46015"
+                  stroke-dashoffset="-0.47078"
+                  transform="rotate(-90 60 60)"
+                />
+                <text class="ring-value" x="60" y="58" text-anchor="middle">0.2%</text>
+                <text class="ring-label" x="60" y="73" text-anchor="middle">
+                  passed
+                </text>
+              </svg>
+              <ul class="chart-key" aria-label="Rust">
+                <li>
+                  <i class="swatch pass" aria-hidden="true"></i>Passed<strong
+                    ><a href="/coverage/rust?state=pass#rust-features">90</a></strong
+                  >
+                </li>
+                <li>
+                  <i class="swatch fail" aria-hidden="true"></i>Failing<strong
+                    >0</strong
+                  >
+                </li>
+                <li>
+                  <i class="swatch untested" aria-hidden="true"></i>Untested<strong
+                    ><a href="/coverage/rust?state=untested#rust-features"
+                      >52,762</a
+                    ></strong
+                  >
+                </li>
+              </ul>
+              <div class="card-actions">
+                <small
+                  >Grammar + core + alloc + std · 1.95.0 · Measured 2027-01-02</small
+                ><a class="card-link" href="/coverage/rust" aria-label="Rust details"
                   >Details</a
                 >
               </div>
