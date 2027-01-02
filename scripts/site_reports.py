@@ -1328,7 +1328,7 @@ def lua_references(suite):
 def lua_breakdown(suite):
     manual, interpreter, jit = lua_references(suite)
     rows = []
-    for extension, label in ((False, f'{manual} manual ({interpreter})'), (True, f'{jit} extensions')):
+    for extension, label in ((False, f'{manual} manual and registrations ({interpreter})'), (True, f'{jit} extensions')):
         states = Counter(f['status'] for f in suite['features'] if (f['category'] == 'LuaJIT') == extension)
         rows.append(f'<strong>{escape(label)}</strong> · {states["pass"]} / {sum(states.values())} passed · '
                     f'{states["fail"]} failing · {states["untested"]} untested')

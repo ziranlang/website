@@ -376,6 +376,8 @@ class CoverageEvidenceTest(unittest.TestCase):
                 card = index.split(f'id="{name}-card"', 1)[1].split('</article>', 1)[0]
                 if name == 'go':
                     suite, _ = site.go_inventory(suite)
+                if name == 'kotlin':
+                    suite = site.coverage_go.kotlin(suite)
                 passed, failed, untested = site.catalog_counts(name, suite)
                 self.assertIn(f'{passed:,} passed, {failed:,} failing, {untested:,} untested', card)
                 scope, = re.findall(r'<small\s*>([^<]*)</small\s*>', card)
@@ -426,6 +428,13 @@ class CoverageEvidenceTest(unittest.TestCase):
                         self.assertCountEqual([f['id'] for f in suite['features']
                                                if f.get('part', 'C API') == 'C API'], ids)
                         self.assertEqual(suite['source_sha256'], client['sha256'])
+                    continue
+                if name == 'kotlin-stdlib':
+                    grammar = site.read_snapshot('kotlin')['kotlin']
+                    combined = site.coverage_go.kotlin(grammar)
+                    library = combined['features'][len(grammar['features']):]
+                    self.assertEqual([f['id'] for f in library], [f['id'] for f in inventory['features']])
+                    self.assertFalse(any(f['status'] == 'pass' and not f['cases'] for f in library))
                     continue
                 data = site.read_snapshot(name)
                 suite = data[name]
@@ -583,8 +592,18 @@ class CoverageEvidenceTest(unittest.TestCase):
         for feature in suite['features']:
             feature['status'] = 'fail' if feature['category'] == 'LuaJIT' else 'pass'
         summary = site.lua_breakdown(suite)
-        self.assertIn('Lua 5.1 manual (Lua 5.1.5)</strong> · 266 / 266 passed', summary)
+        self.assertIn('Lua 5.1 manual and registrations (Lua 5.1.5)</strong> · 275 / 275 passed', summary)
         self.assertIn('LuaJIT 2.1.1737090214 extensions</strong> · 0 / 73 passed · 73 failing', summary)
+
+    def test_rust_execution_required(self):
+        suite = site.read_snapshot('rust')['rust']
+        evidence.validate_scores(suite)
+        row = next(r for r in suite['results'] if r['status'] == 'pass')
+        for stage in ('rustc', 'host', 'zx', 'compile'):
+            value = row['backends'].pop(stage)
+            with self.assertRaisesRegex(ValueError, 'Rust execution'):
+                evidence.validate_scores(suite)
+            row['backends'][stage] = value
 
     def test_inconsistent_observations(self):
         suite = site.read_snapshot('lua')['lua']
