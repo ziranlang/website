@@ -611,6 +611,8 @@ class CoverageEvidenceTest(unittest.TestCase):
         current['inputs'].append(dict(path='src/compiler/frontends/rust/tests/programs/goals/new.rs',
                                       sha256='c' * 64))
         self.assertTrue(evidence.archived_toolchain(suite, baseline, current))
+        current['inputs'][-1]['path'] = 'src/compiler/frontends/rust/tests/programs/new.rs'
+        self.assertTrue(evidence.archived_toolchain(suite, baseline, current))
         suite['results'] = [{'id': 'new.rs/api/std::u8::MAX'}]
         self.assertFalse(evidence.archived_toolchain(suite, baseline, current))
         current['inputs'].pop()
